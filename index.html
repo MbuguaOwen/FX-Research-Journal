@@ -6,20 +6,21 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file:; style-src 'self' 'unsafe-inline' file:; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>FX Research Journal</title>
-<link rel="stylesheet" href="./journal.css"><script defer src="./data/snapshot.js"></script><script defer src="./journal.js"></script>
+<link rel="stylesheet" href="./journal.css"><script defer src="./data/snapshot.js"></script><script defer src="./journal.js"></script><script defer src="./alerts.js"></script>
 </head>
 <body>
 <aside id="rail">
  <div class="brand"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><rect fill="#6fdec5" width="40" height="40" rx="10"/><path d="M10 29V16m7 13V9m7 20V20m7 9V13" stroke="#132d3a" stroke-width="3.4"/></svg><span>FX Research<br><b>Journal</b></span></div>
  <nav aria-label="Journal pages">
- <a href="#overview">Overview</a><a href="#results">Calendar study</a><a href="#tests">Exploration ledger</a><a href="#archive">Research archive</a><a href="#ops">Operations</a><a href="#protocol">Protocol</a>
+ <a href="#overview">Overview</a><a href="#alerts">Alerts <span id="alertCount" hidden></span></a><a href="#results">Calendar study</a><a href="#tests">Exploration ledger</a><a href="#archive">Research archive</a><a href="#ops">Operations</a><a href="#protocol">Protocol</a>
  </nav>
  <div class="sideinfo"><span id="connection">Historical snapshot</span><p>Exploratory research<br>Times in East Africa Time</p></div>
 </aside>
 <main>
 <noscript>This offline journal needs JavaScript to display the historical tables. Summary CSVs are available in the data folder.</noscript>
-<header><div><small>FOREIGN EXCHANGE &nbsp; / &nbsp; RESEARCH</small><h1 id="title">Overview</h1></div><div class="tools"><div id="fresh">Historical snapshot</div><button id="refresh" hidden>Refresh</button></div></header>
+<header><div><small>FOREIGN EXCHANGE &nbsp; / &nbsp; RESEARCH</small><h1 id="title">Overview</h1></div><div class="tools"><a href="#alerts" id="alertPill" class="monitorPill" aria-label="Open alert log"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10a7 7 0 1 1 14 0c0 6 2 6 2 7H3c0-1 2-1 2-7M10 20q2 3 4 0"/></svg><span id="alertState">Alerts</span></a><div id="fresh">Historical snapshot</div><button id="refresh" hidden>Refresh</button></div></header>
 <div id="overview" class="page"></div>
+<div id="alerts" class="page" hidden></div>
 <div id="results" class="page" hidden></div>
 <div id="tests" class="page" hidden></div>
 <div id="archive" class="page" hidden></div>
@@ -27,4 +28,8 @@
 <div id="protocol" class="page" hidden></div>
 <footer>Historical replays use Dukascopy bids. No live signals or order access. All results are exploratory.</footer>
 </main>
+<div id="noticeToast" role="status" aria-live="polite" aria-atomic="true" hidden>
+ <div><small id="toastType">Health notification</small><strong id="toastTitle"></strong><span id="toastStamp"></span></div>
+ <a href="#alerts">View log</a><button id="dismissNotice" aria-label="Dismiss notice">&#215;</button>
+</div>
 </body></html>

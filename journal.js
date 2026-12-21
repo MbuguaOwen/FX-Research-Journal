@@ -11,7 +11,7 @@ const badge=(v,cl='')=>'<span class="badge '+cl+'">'+esc(v)+'</span>';
 const options=(arr)=>arr.map(k=>'<option>'+esc(k)+'</option>').join('');
 const sel=(key,arr,label)=>'<select id="'+key+'" aria-label="'+label+'">'+options(arr)+'</select>';
 const market=['USD/CAD','EUR/USD','XAU/USD'],toSym=s=>s.replace('/','');
-const names={'overview':'Overview','results':'Calendar study','tests':'Exploration ledger','archive':'Research archive','ops':'Operations','protocol':'Protocol'};
+const names={'overview':'Overview','alerts':'Alerts','results':'Calendar study','tests':'Exploration ledger','archive':'Research archive','ops':'Operations','protocol':'Protocol'};
 function route(){
  let key=location.hash.slice(1);if(!Object.hasOwn(names,key))key='overview';
  all('.page').forEach(p=>p.hidden=p.id!==key);
@@ -27,7 +27,7 @@ function overview(){
  const q=H.paired.filter(r=>r.screen==='extended'&&r.metric==='AUC');
  id('overview').innerHTML=tiles([['Trial clock',x?esc(x.trial):'On hold','V2 and v3 unapproved'],['2025 paired hours',num(v.paired),chosen+' · extended exclusions'],['Model AUC',fmt(v.model),'Hour baseline '+fmt(v.benchmark)],['Exploration',num(H.family.length),'Historical comparisons']])+
  '<div class="twin">'+box('Historical threshold crossings',bars,'2025 · complete windows only. Each qualifying hour counts once. No notifications were sent.',sel('ticker',market,'Select market'))+
- box('Journal status','<div class="stack">'+(x?'<div>Minute recorder '+badge(x.monitor?'Healthy at check':'Check feed',x.monitor?'green':'amber')+'</div><div>Sealed archive '+badge(x.pending.length?x.pending.length+' files pending':'No current gaps',x.pending.length?'amber':'green')+'</div>':'<div>Published view '+badge('Historical only')+'</div>')+'<a href="#ops">Monitoring and history <span>→</span></a><a href="#archive">Previous research <span>→</span></a><a href="#protocol">Proposed protocol <span>→</span></a></div>','EUR/USD and USD/CAD were chosen after reviewing 2025. Both still need prospective evidence.')+'</div>'+
+ box('Journal status','<div class="stack">'+(x?'<div>Minute recorder '+badge(x.monitor?'Healthy at check':'Check feed',x.monitor?'green':'amber')+'</div><div>Sealed archive '+badge(x.pending.length?x.pending.length+' files pending':'No current gaps',x.pending.length?'amber':'green')+'</div>':'<div>Published view '+badge('Historical only')+'</div>')+'<a href="#alerts">Live alerts and recent crossings <span>&#8594;</span></a><a href="#ops">Monitoring and history <span>→</span></a><a href="#archive">Previous research <span>→</span></a><a href="#protocol">Proposed protocol <span>→</span></a></div>','EUR/USD and USD/CAD were chosen after reviewing 2025. Both still need prospective evidence.')+'</div>'+
  box('Outside major releases',table('Market|Paired hours|Model AUC|Hour AUC|AUC difference|95% interval|Holm p',q.map(r=>[pair(r.instrument),num(r.paired),'<b>'+fmt(r.model)+'</b>',fmt(r.benchmark),signed(r.difference),fmt(r.difference_lo)+' to '+fmt(r.difference_hi),esc(pval(r.holm_p))]))+
  '<p>All three paired intervals include zero. The historical AUC includes substantial time-of-week information.</p>','The extended screen excludes eleven categories of scheduled releases and policy announcements.','<a href="#results">Detailed estimates →</a>')+
  '<div class="callout">These 2025 results use the original hour-only benchmark. <a href="#protocol">Draft v3</a> compares both FX pairs with a 2024 rate trained on non-release hours. The sole decision would be at week 24.</div>';
@@ -78,7 +78,7 @@ function ops(){
  (lag>20?'<div class="callout">This local snapshot is over 20 minutes old. Check the scheduled journal task.</div>':'')+
  box('Commissioning status','<div class="stack"><div>Last recorder cycle<span>'+eat(x.lastCycle)+'</span></div><div>Minute timestamp<span>'+eat(x.lastBar)+'</span></div><div>Health check<span>'+eat(x.healthCheck)+'</span></div>'+Object.entries(x.feed).map(([s,v])=>'<div>'+pair(s)+badge(v)+'</div>').join('')+'</div>','Local metadata only. No trial probabilities or outcomes are read.')+
  box('Separate EUR/USD session holdout','<p>'+(x.pending.length?'Pending UTC archive dates · '+x.pending.map(esc).join(', '):'No outstanding files in the most recent source report.')+'</p><p class="muted">No sealed observations, quotes or performance measures are included. Existing source collection continues independently.</p>')+
- box('Health notification history',table('EAT|Check|Delivery',x.heartbeats.map(r=>[eat(r.time),esc(r.kind),r.ok?'Confirmed':'Unconfirmed']),'text'))+
+ box('Health notification history','<a href="#alerts">Check recent notices, delivery and test records &#8594;</a>')+
  box('Recent local refreshes',table('Updated in EAT|Clock|Recorder|Pending files',x.healthHistory.slice().reverse().map(r=>[eat(r.time),esc(r.trial),r.monitor?'Healthy at check':'Check',r.pending.length])),'Up to 144 most recent local snapshots. The full activity log is in the research archive.');
 }
 function protocol(){
@@ -110,10 +110,11 @@ function localRefresh(){
  const s=document.createElement('script');s.src='./private/local.js?at='+Date.now();s.onload=()=>{
   const next=window.FX_LOCAL;s.remove();
   if(!next||privateState?.time===next.time)return;
-  privateState=next;id('connection').textContent='Private local view';id('fresh').textContent='Checked '+eat(privateState.time);id('refresh').hidden=false;
+  privateState=next;id('connection').textContent='Private local view';id('fresh').textContent='Journal '+eat(privateState.time);id('refresh').hidden=false;
   overview();archive();ops();
  };s.onerror=()=>s.remove();document.head.append(s);
 }
 overview();resultPanel();comparisons();archive();ops();protocol();
 window.addEventListener('hashchange',route);route();
+if(location.hash==='#alerts')window.addEventListener('load',()=>requestAnimationFrame(()=>window.scrollTo(0,0)),{once:true});
 id('refresh').onclick=localRefresh;if(local){localRefresh();setInterval(localRefresh,60000);}

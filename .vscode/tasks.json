@@ -17,6 +17,21 @@
       "problemMatcher": []
     },
     {
+      "label": "Open alert log",
+      "type": "process",
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-NonInteractive",
+        "-Command",
+        "Invoke-Item -LiteralPath (Join-Path (Get-Location) 'alerts.html')"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
       "label": "Refresh private status on the research PC",
       "type": "process",
       "command": "${workspaceFolder}\\..\\Expansion Review and Shadow\\Shadow_trial\\runtime\\python.exe",

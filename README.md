@@ -10,6 +10,18 @@ On the research PC, the separate **FX Research Local Journal** Windows task upda
 
 The page can show historic research and current health while the trial is held. It does not connect to a broker, calculate new trial scores, reveal holdout observations, access account credentials or enable the trial. The published view does not contact the research PC. Updated public snapshots require an explicit rebuild, review, commit and push. Nothing in this project publishes automatically.
 
+## Local alerts
+
+Open [Alerts](alerts.html) or run **Open alert log** in VS Code. The bell on every journal page opens the same view. Choose **Last 10** or **Last 5**, browse older pages and save the visible rows as a CSV. Time displays include EAT and UTC. Real health notices and setup tests have separate lists. “Log only” means no desktop delivery was requested or recorded.
+
+The **FX Research Journal Alerts** Windows task checks the existing health logs once per minute while signed in. It runs the reviewed local copy of `tools/alert_feed.py` stored beside the existing hold monitor. It reads the two health notification logs and the health summary. No trial ledger or broker connection is needed. It updates the private local display file atomically and stops refreshing on the hold monitor's stop flags, a trial start record or a local `STOP_ALERTS` marker in the hold folder. The Windows task can also be disabled separately from the recorder.
+
+An open local journal checks the file every 15 seconds. The badge warns after three minutes without a current health check. An unread count and a temporary banner appear for new real notices. The optional sound is off by default and lasts for the current tab. **Test banner** and **Preview latest crossing** never write a log entry. A sleeping PC or a suspended tab can delay display. The existing desktop heartbeat works independently.
+
+**Model notifications remain off.** The trial is held and the page reads no live forecast or result. A passive display for future, separately authorized notifications is disconnected. Its source is unset in this build. The draft protocol provides no permission for performance alerts. The display does not calculate market signals. Old messages never ring on first load.
+
+The historical list contains 759 hypothetical 2025 crossings with filters for EUR/USD, USD/CAD and XAU/USD. The 14–18 December 2026 replay had zero crossings across 693 forecasts. The archived table preserves the original hour benchmark. The CSV includes the retrospective calendar and no outcomes. To rebuild it from verified local history, run `python -B tools/alert_feed.py --history` on the research PC. Local files in `private/` stay outside Git. The hosted journal has no access to this computer.
+
 ## Working on the project
 
 - Open the workspace and use the named VS Code tasks. The research PC tasks use the existing adjacent study installation. Elsewhere, run `python -B tools/build.py --check` with Python 3.10 or newer to validate the bundled snapshot.

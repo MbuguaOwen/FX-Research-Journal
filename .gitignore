@@ -5,6 +5,8 @@
 !index.html
 !journal.css
 !journal.js
+!alerts.js
+!alerts.html
 !README.md
 !FX Research Journal.code-workspace
 !/.vscode/
@@ -13,6 +15,7 @@
 !/tools/
 tools/*
 !tools/build.py
+!tools/alert_feed.py
 !/data/
 data/*
 !data/snapshot.js
