@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file:; style-src 'self' 'unsafe-inline' file:; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>FX Research Journal</title>
+<link rel="stylesheet" href="./journal.css"><script defer src="./data/snapshot.js"></script><script defer src="./journal.js"></script>
+</head>
+<body>
+<aside id="rail">
+ <div class="brand"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><rect fill="#6fdec5" width="40" height="40" rx="10"/><path d="M10 29V16m7 13V9m7 20V20m7 9V13" stroke="#132d3a" stroke-width="3.4"/></svg><span>FX Research<br><b>Journal</b></span></div>
+ <nav aria-label="Journal pages">
+ <a href="#overview">Overview</a><a href="#results">Calendar study</a><a href="#tests">Comparison ledger</a><a href="#archive">Research archive</a><a href="#ops">Operations</a><a href="#protocol">Protocol</a>
+ </nav>
+ <div class="sideinfo"><span id="connection">Historical snapshot</span><p>Exploratory research<br>Times in East Africa Time</p></div>
+</aside>
+<main>
+<noscript>This offline journal needs JavaScript to display the historical tables. Summary CSVs are available in the data folder.</noscript>
+<header><div><small>FOREIGN EXCHANGE &nbsp; / &nbsp; RESEARCH</small><h1 id="title">Overview</h1></div><div class="tools"><div id="fresh">Historical snapshot</div><button id="refresh" hidden>Refresh</button></div></header>
+<div id="overview" class="page"></div>
+<div id="results" class="page" hidden></div>
+<div id="tests" class="page" hidden></div>
+<div id="archive" class="page" hidden></div>
+<div id="ops" class="page" hidden></div>
+<div id="protocol" class="page" hidden></div>
+<footer>Historical replays use Dukascopy bids. No live signals or order access. All results are exploratory.</footer>
+</main>
+</body></html>

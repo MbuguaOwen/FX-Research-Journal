@@ -1,0 +1,247 @@
+comparison_id,stage,instrument,target,metric,method,reference,effect,weeks,weekly_se,raw_p,test,prior_maxT,holm_rank,holm_p,reject_05
+C001,01 Gold designs,XAUUSD,expansion,AUC,E0 baseline,constant training prevalence,0.14041687600644126,53,0.017474693657801885,2.0000000000000002e-05,original one-sided weekly randomization,2.0000000000000002e-05,66,0.0036200000000000004,1
+C002,01 Gold designs,XAUUSD,expansion,Brier reduction,E0 baseline,constant training prevalence,0.007788000120979831,53,0.0056631099567383842,0.17496060123812199,two-sided weekly jackknife t,,172,1,0
+C003,01 Gold designs,XAUUSD,expansion,AUC,E1 distance_5,E0,-0.00018318840579711893,53,8.3722295750848815e-05,0.98562000000000005,original one-sided weekly randomization,1,246,1,0
+C004,01 Gold designs,XAUUSD,expansion,Brier reduction,E1 distance_5,E0,-3.6430912406186732e-05,53,2.7118354337895532e-05,0.18497468583935869,two-sided weekly jackknife t,,177,1,0
+C005,01 Gold designs,XAUUSD,expansion,AUC,E2 distance_25,E0,-0.00013784219001611309,53,0.0011523892141216544,0.54901999999999995,original one-sided weekly randomization,0.99994000000000005,212,1,0
+C006,01 Gold designs,XAUUSD,expansion,Brier reduction,E2 distance_25,E0,-0.00052331790087459609,53,0.00032723001801297097,0.11582737077420349,two-sided weekly jackknife t,,156,1,0
+C007,01 Gold designs,XAUUSD,expansion,AUC,E3 distance_50,E0,3.0402576489452215e-05,53,0.0010943276551383719,0.49112,original one-sided weekly randomization,0.99961999999999995,209,1,0
+C008,01 Gold designs,XAUUSD,expansion,Brier reduction,E3 distance_50,E0,-0.00016265439818921392,53,0.00031341379407026453,0.605978924377224,two-sided weekly jackknife t,,216,1,0
+C009,01 Gold designs,XAUUSD,expansion,AUC,E4 prior_range,E0,-4.5088566827722332e-05,53,0.0031312619914667028,0.50507999999999997,original one-sided weekly randomization,0.99973999999999996,211,1,0
+C010,01 Gold designs,XAUUSD,expansion,Brier reduction,E4 prior_range,E0,-0.00040775015791740226,53,0.00073754861471634031,0.58273840837714375,two-sided weekly jackknife t,,214,1,0
+C011,01 Gold designs,XAUUSD,expansion,AUC,E5 session,E0,0.0001630917874395621,53,0.00035367876918678849,0.32052000000000003,original one-sided weekly randomization,0.98985999999999996,197,1,0
+C012,01 Gold designs,XAUUSD,expansion,Brier reduction,E5 session,E0,2.7769761600951736e-06,53,8.6995586752531195e-05,0.97465735153241029,two-sided weekly jackknife t,,245,1,0
+C013,01 Gold designs,XAUUSD,expansion,AUC,E6 all,E0,0.00031561996779383428,53,0.0036585404476440642,0.46472000000000002,original one-sided weekly randomization,0.99936000000000003,208,1,0
+C014,01 Gold designs,XAUUSD,expansion,Brier reduction,E6 all,E0,-0.0012483829938618829,53,0.00089767796047499906,0.170245521604172,two-sided weekly jackknife t,,170,1,0
+C015,01 Gold designs,XAUUSD,direction,AUC,D0 baseline,constant training prevalence,-0.0075505136354888092,53,0.016270748576676642,0.64658000000000004,original one-sided weekly randomization,1,221,1,0
+C016,01 Gold designs,XAUUSD,direction,Brier reduction,D0 baseline,constant training prevalence,-0.003819151999307911,53,0.0014524985867741516,0.011223502258765573,two-sided weekly jackknife t,,109,1,0
+C017,01 Gold designs,XAUUSD,direction,AUC,D1 distance_5,D0,-0.0006985928312278622,53,0.001964365373581611,0.63958000000000004,original one-sided weekly randomization,1,219,1,0
+C018,01 Gold designs,XAUUSD,direction,Brier reduction,D1 distance_5,D0,-8.2436247500674003e-05,53,0.00016907297895791797,0.62789824466235011,two-sided weekly jackknife t,,217,1,0
+C019,01 Gold designs,XAUUSD,direction,AUC,D2 distance_25,D0,0.00070691208927597948,53,0.00084230404524654901,0.20416000000000001,original one-sided weekly randomization,0.93340000000000001,181,1,0
+C020,01 Gold designs,XAUUSD,direction,Brier reduction,D2 distance_25,D0,2.2096772155721663e-05,53,7.8388857380730292e-05,0.77914927249817423,two-sided weekly jackknife t,,235,1,0
+C021,01 Gold designs,XAUUSD,direction,AUC,D3 distance_50,D0,-0.0013497434071004233,53,0.0025176870686136792,0.70189999999999997,original one-sided weekly randomization,1,226,1,0
+C022,01 Gold designs,XAUUSD,direction,Brier reduction,D3 distance_50,D0,-0.000237783032098836,53,0.0002321831441359907,0.31052014161807751,two-sided weekly jackknife t,,195,1,0
+C023,01 Gold designs,XAUUSD,direction,AUC,D4 prior_range,D0,-0.0012501371553353402,53,0.00063488672217624402,0.97238000000000002,original one-sided weekly randomization,1,244,1,0
+C024,01 Gold designs,XAUUSD,direction,Brier reduction,D4 prior_range,D0,-0.00013294338926875338,53,6.4979360772975516e-05,0.045835721373873241,two-sided weekly jackknife t,,130,1,0
+C025,01 Gold designs,XAUUSD,direction,AUC,D5 session,D0,-2.2484481210782725e-06,53,0.0032145327366028243,0.502,original one-sided weekly randomization,0.99970000000000003,210,1,0
+C026,01 Gold designs,XAUUSD,direction,Brier reduction,D5 session,D0,-0.00028758640498456058,53,0.00030332305579592559,0.34745434701831107,two-sided weekly jackknife t,,199,1,0
+C027,01 Gold designs,XAUUSD,direction,AUC,D6 all,D0,-0.0013947123695225438,53,0.0041953558455371347,0.63273999999999997,original one-sided weekly randomization,1,218,1,0
+C028,01 Gold designs,XAUUSD,direction,Brier reduction,D6 all,D0,-0.00073123649650133138,53,0.00041837844300623067,0.086403686468621399,two-sided weekly jackknife t,,147,1,0
+C029,02 Free checks,XAUUSD,expansion,AUC,volatility,prevalence,0.065570885668276957,53,0.016145201794066231,0.0041799999999999997,original one-sided weekly randomization,0.096540000000000001,102,0.60609999999999997,0
+C030,02 Free checks,XAUUSD,expansion,Brier reduction,volatility,prevalence,-0.0025252892546642858,53,0.003138169209254383,0.42465598535344845,two-sided weekly jackknife t,,206,1,0
+C031,03 Ablations,XAUUSD,expansion,AUC,volatility,fixed,-0.074845990338164303,53,0.014102186277051567,2.3289852827927477e-06,two-sided weekly jackknife t,,62,0.00043086227731665831,1
+C032,03 Ablations,XAUUSD,expansion,Brier reduction,volatility,fixed,-0.010313289375644118,53,0.0042842177431265281,0.019656891930880098,two-sided weekly jackknife t,,115,1,0
+C033,02 Free checks,XAUUSD,expansion,AUC,hour,prevalence,0.12357977455716584,53,0.016631157293132633,2.0000000000000002e-05,original one-sided weekly randomization,6.0000000000000002e-05,67,0.0036200000000000004,1
+C034,02 Free checks,XAUUSD,expansion,Brier reduction,hour,prevalence,0.0069664953390153059,53,0.0040695572750702631,0.092882022957799085,two-sided weekly jackknife t,,151,1,0
+C035,03 Ablations,XAUUSD,expansion,AUC,hour,fixed,-0.016837101449275416,53,0.0090555463529796952,0.068644869180480322,two-sided weekly jackknife t,,136,1,0
+C036,03 Ablations,XAUUSD,expansion,Brier reduction,hour,fixed,-0.000821504781964532,53,0.0032760102999557527,0.80298495150849003,two-sided weekly jackknife t,,236,1,0
+C037,02 Free checks,XAUUSD,expansion,AUC,weekday,prevalence,-0.016098937198067653,53,0.016103144063186171,0.75688,original one-sided weekly randomization,1,230,1,0
+C038,02 Free checks,XAUUSD,expansion,Brier reduction,weekday,prevalence,-0.0012386446328861106,53,0.0008697826409685245,0.16039528552652874,two-sided weekly jackknife t,,166,1,0
+C039,03 Ablations,XAUUSD,expansion,AUC,weekday,fixed,-0.15651581320450891,53,0.022506502617448798,5.85394009721715e-09,two-sided weekly jackknife t,,47,1.1707880194434299e-06,1
+C040,03 Ablations,XAUUSD,expansion,Brier reduction,weekday,fixed,-0.0090266447538659388,53,0.0057651753985070294,0.12348033288382231,two-sided weekly jackknife t,,158,1,0
+C041,02 Free checks,XAUUSD,expansion,AUC,events,prevalence,0.024982415458937202,53,0.0069489443419236772,0.19012000000000001,original one-sided weekly randomization,0.98465999999999998,178,1,0
+C042,02 Free checks,XAUUSD,expansion,Brier reduction,events,prevalence,0.0012232904236901257,53,0.0026076800421558125,0.640951522091457,two-sided weekly jackknife t,,220,1,0
+C043,03 Ablations,XAUUSD,expansion,AUC,events,fixed,-0.11543446054750406,53,0.017059798047592761,1.1665966269455996e-08,two-sided weekly jackknife t,,51,2.2865293888133752e-06,1
+C044,03 Ablations,XAUUSD,expansion,Brier reduction,events,fixed,-0.0065647096972896992,53,0.0048188903317858403,0.17897932279725473,two-sided weekly jackknife t,,175,1,0
+C045,02 Free checks,XAUUSD,expansion,AUC,fixed,prevalence,0.14041687600644126,53,0.017474693657801885,2.0000000000000002e-05,original one-sided weekly randomization,4.0000000000000003e-05,68,0.0036200000000000004,1
+C046,02 Free checks,XAUUSD,expansion,Brier reduction,fixed,prevalence,0.007788000120979831,53,0.0056631099567383842,0.17496060123812199,two-sided weekly jackknife t,,173,1,0
+C047,02 Free checks,XAUUSD,expansion,AUC,rolling,fixed,-0.015051336553945305,53,0.010776893492321278,0.85818000000000005,original one-sided weekly randomization,1,238,1,0
+C048,02 Free checks,XAUUSD,expansion,Brier reduction,rolling,fixed,0.0012113582379067996,53,0.0036429970678129426,0.74083573928513968,two-sided weekly jackknife t,,229,1,0
+C049,02 Free checks,XAUUSD,expansion,AUC,calibrated,fixed,-0.025745829307568524,53,0.013940092968248252,0.94016,original one-sided weekly randomization,1,243,1,0
+C050,02 Free checks,XAUUSD,expansion,Brier reduction,calibrated,fixed,-0.0014764693789812398,53,0.0043756964950741302,0.73715483482281752,two-sided weekly jackknife t,,228,1,0
+C051,02 Free checks,EURUSD,expansion,AUC,volatility,prevalence,0.12485534530989073,53,0.017419279997821672,2.0000000000000002e-05,original one-sided weekly randomization,0.00029999999999999997,69,0.0036200000000000004,1
+C052,02 Free checks,EURUSD,expansion,Brier reduction,volatility,prevalence,0.0068679340704593242,53,0.0034380191494415998,0.050999161766939152,two-sided weekly jackknife t,,132,1,0
+C053,03 Ablations,EURUSD,expansion,AUC,volatility,fixed,-0.094373358009721686,53,0.014562178219120446,3.3275838391183917e-08,two-sided weekly jackknife t,,53,6.4555126478896795e-06,1
+C054,03 Ablations,EURUSD,expansion,Brier reduction,volatility,fixed,-0.02085886518774302,53,0.0036804898142554121,6.419185509499898e-07,two-sided weekly jackknife t,,60,0.0001200387690276481,1
+C055,02 Free checks,EURUSD,expansion,AUC,hour,prevalence,0.16682381909654642,53,0.014145280457666377,2.0000000000000002e-05,original one-sided weekly randomization,2.0000000000000002e-05,70,0.0036200000000000004,1
+C056,02 Free checks,EURUSD,expansion,Brier reduction,hour,prevalence,0.0158005729774017,53,0.0032623190411541301,1.1883729671386744e-05,two-sided weekly jackknife t,,64,0.002174722529863774,1
+C057,03 Ablations,EURUSD,expansion,AUC,hour,fixed,-0.052404884223065995,53,0.010849166060078821,1.2432933978802281e-05,two-sided weekly jackknife t,,65,0.0022627939841420152,1
+C058,03 Ablations,EURUSD,expansion,Brier reduction,hour,fixed,-0.011926226280800641,53,0.004088947737942719,0.0052117067005147937,two-sided weekly jackknife t,,107,0.72963893807207114,0
+C059,02 Free checks,EURUSD,expansion,AUC,weekday,prevalence,0.029539737494282958,53,0.022482413291227448,0.15198,original one-sided weekly randomization,0.96143999999999996,165,1,0
+C060,02 Free checks,EURUSD,expansion,Brier reduction,weekday,prevalence,-0.00050197510477061481,53,0.0017352541938902635,0.77351701681355367,two-sided weekly jackknife t,,233,1,0
+C061,03 Ablations,EURUSD,expansion,AUC,weekday,fixed,-0.18968896582532946,53,0.024673353852848672,3.972375440771364e-10,two-sided weekly jackknife t,,41,8.1830934079890095e-08,1
+C062,03 Ablations,EURUSD,expansion,Brier reduction,weekday,fixed,-0.028228774362972959,53,0.0048590800206383192,3.8429842800415658e-07,two-sided weekly jackknife t,,56,7.3400999748793905e-05,1
+C063,02 Free checks,EURUSD,expansion,AUC,events,prevalence,0.046868651414106011,53,0.0086380321924673809,0.032660000000000002,original one-sided weekly randomization,0.51700000000000002,124,1,0
+C064,02 Free checks,EURUSD,expansion,Brier reduction,events,prevalence,0.010708167616156464,53,0.0028166801859669504,0.00037890216675710072,two-sided weekly jackknife t,,92,0.058729835847350614,0
+C065,03 Ablations,EURUSD,expansion,AUC,events,fixed,-0.17236005190550641,53,0.014753240934275786,3.6946050316948411e-16,two-sided weekly jackknife t,,14,8.6084297238489792e-14,1
+C066,03 Ablations,EURUSD,expansion,Brier reduction,events,fixed,-0.017018631642045888,53,0.0038907698438816287,5.8827321483067771e-05,two-sided weekly jackknife t,,80,0.0098241626876723175,1
+C067,02 Free checks,EURUSD,expansion,AUC,fixed,prevalence,0.21922870331961242,53,0.01543802081122915,2.0000000000000002e-05,original one-sided weekly randomization,2.0000000000000002e-05,71,0.0036200000000000004,1
+C068,02 Free checks,EURUSD,expansion,Brier reduction,fixed,prevalence,0.027726799258202348,53,0.0048594465836935474,5.5905181306824458e-07,two-sided weekly jackknife t,,58,0.00010566079266989823,1
+C069,02 Free checks,EURUSD,expansion,AUC,rolling,fixed,-0.01236106236106238,53,0.0080773513855422422,0.86429999999999996,original one-sided weekly randomization,1,240,1,0
+C070,02 Free checks,EURUSD,expansion,Brier reduction,rolling,fixed,-0.0023337771101121334,53,0.0030110537155110324,0.44180877572027694,two-sided weekly jackknife t,,207,1,0
+C071,02 Free checks,EURUSD,expansion,AUC,calibrated,fixed,-0.0083290787836242108,53,0.0081505665338042644,0.76232,original one-sided weekly randomization,1,232,1,0
+C072,02 Free checks,EURUSD,expansion,Brier reduction,calibrated,fixed,-0.0031695566524031302,53,0.0031076870160222474,0.3124936238058667,two-sided weekly jackknife t,,196,1,0
+C073,02 Free checks,AUDUSD,expansion,AUC,volatility,prevalence,0.10919878706027097,53,0.017903119627405848,2.0000000000000002e-05,original one-sided weekly randomization,0.00029999999999999997,72,0.0036200000000000004,1
+C074,02 Free checks,AUDUSD,expansion,Brier reduction,volatility,prevalence,0.0046466647539130457,53,0.0026675895026007134,0.087439302594672239,two-sided weekly jackknife t,,148,1,0
+C075,03 Ablations,AUDUSD,expansion,AUC,volatility,fixed,-0.049542973416105807,53,0.013241263995771097,0.00045770616499851989,two-sided weekly jackknife t,,94,0.070029043244773548,0
+C076,03 Ablations,AUDUSD,expansion,Brier reduction,volatility,fixed,-0.012212393932608876,53,0.0030455140957163346,0.00019489583453741581,two-sided weekly jackknife t,,87,0.031183333525986529,1
+C077,02 Free checks,AUDUSD,expansion,AUC,hour,prevalence,0.091557190031487323,53,0.014588716486709952,6.0000000000000002e-05,original one-sided weekly randomization,0.00048000000000000001,81,0.0099600000000000001,1
+C078,02 Free checks,AUDUSD,expansion,Brier reduction,hour,prevalence,0.0037413593309177911,53,0.0017752331268423148,0.039911542144338737,two-sided weekly jackknife t,,125,1,0
+C079,03 Ablations,AUDUSD,expansion,AUC,hour,fixed,-0.067184570444889458,53,0.015179748094505296,4.9442011285578177e-05,two-sided weekly jackknife t,,78,0.0083556999072627123,1
+C080,03 Ablations,AUDUSD,expansion,Brier reduction,hour,fixed,-0.013117699355604131,53,0.0031903028905373842,0.00014004670162324259,two-sided weekly jackknife t,,86,0.022679999999999999,1
+C081,02 Free checks,AUDUSD,expansion,AUC,weekday,prevalence,0.037093683095835495,53,0.020102095434605494,0.088400000000000006,original one-sided weekly randomization,0.84540000000000004,149,1,0
+C082,02 Free checks,AUDUSD,expansion,Brier reduction,weekday,prevalence,-0.00024458493507170778,53,0.0011028062183908198,0.82535062640690138,two-sided weekly jackknife t,,237,1,0
+C083,03 Ablations,AUDUSD,expansion,AUC,weekday,fixed,-0.12164807738054129,53,0.020221129515605868,1.8173215726929871e-07,two-sided weekly jackknife t,,55,3.4892574195705351e-05,1
+C084,03 Ablations,AUDUSD,expansion,Brier reduction,weekday,fixed,-0.017103643621593629,53,0.003472524159036326,8.9354973573827427e-06,two-sided weekly jackknife t,,63,0.0016441315137584248,1
+C085,02 Free checks,AUDUSD,expansion,AUC,events,prevalence,0.050028488224867051,53,0.0091711998476351267,0.059139999999999998,original one-sided weekly randomization,0.72821999999999998,133,1,0
+C086,02 Free checks,AUDUSD,expansion,Brier reduction,events,prevalence,0.010683908314851186,53,0.0028573294930367078,0.00046120838568872874,two-sided weekly jackknife t,,95,0.070103674624686765,0
+C087,03 Ablations,AUDUSD,expansion,AUC,events,fixed,-0.10871327225150973,53,0.015991706175849239,1.0386477226691308e-08,two-sided weekly jackknife t,,50,2.0461360136581877e-06,1
+C088,03 Ablations,AUDUSD,expansion,Brier reduction,events,fixed,-0.0061751503716707366,53,0.0025881641226616478,0.020712784081881489,two-sided weekly jackknife t,,116,1,0
+C089,02 Free checks,AUDUSD,expansion,AUC,fixed,prevalence,0.15874176047637678,53,0.016249919739351634,2.0000000000000002e-05,original one-sided weekly randomization,2.0000000000000002e-05,73,0.0036200000000000004,1
+C090,02 Free checks,AUDUSD,expansion,Brier reduction,fixed,prevalence,0.016859058686521929,53,0.0036643012052918942,2.7347430936066515e-05,two-sided weekly jackknife t,,77,0.0046490632591313077,1
+C091,02 Free checks,AUDUSD,expansion,AUC,rolling,fixed,-0.0060602223808098321,53,0.0098152803588277288,0.71328000000000003,original one-sided weekly randomization,1,227,1,0
+C092,02 Free checks,AUDUSD,expansion,Brier reduction,rolling,fixed,-0.0022894820237611404,53,0.0016728444395534261,0.17700322499932239,two-sided weekly jackknife t,,174,1,0
+C093,02 Free checks,AUDUSD,expansion,AUC,calibrated,fixed,-0.012261127353555779,53,0.015882287910730354,0.77592000000000005,original one-sided weekly randomization,1,234,1,0
+C094,02 Free checks,AUDUSD,expansion,Brier reduction,calibrated,fixed,-0.0032282157977158083,53,0.0023753989334125728,0.18000558101942857,two-sided weekly jackknife t,,176,1,0
+C095,02 Free checks,USDJPY,expansion,AUC,volatility,prevalence,0.10334753043099487,53,0.018143027423778435,6.0000000000000002e-05,original one-sided weekly randomization,0.0012800000000000001,82,0.0099600000000000001,1
+C096,02 Free checks,USDJPY,expansion,Brier reduction,volatility,prevalence,0.0053482420187040474,53,0.0014251669589364902,0.00044199166038853246,two-sided weekly jackknife t,,93,0.068066715699833996,0
+C097,03 Ablations,USDJPY,expansion,AUC,volatility,fixed,-0.03635433051811332,53,0.020495003029177995,0.081949310653062213,two-sided weekly jackknife t,,143,1,0
+C098,03 Ablations,USDJPY,expansion,Brier reduction,volatility,fixed,-0.0082792825267150802,53,0.0035874777188532104,0.025020159840556336,two-sided weekly jackknife t,,120,1,0
+C099,02 Free checks,USDJPY,expansion,AUC,hour,prevalence,0.078632843694794619,53,0.016102386470515841,0.00024000000000000001,original one-sided weekly randomization,0.0076800000000000002,89,0.037920000000000002,1
+C100,02 Free checks,USDJPY,expansion,Brier reduction,hour,prevalence,0.0027474399041837092,53,0.0021315622630077961,0.20312625761630895,two-sided weekly jackknife t,,180,1,0
+C101,03 Ablations,USDJPY,expansion,AUC,hour,fixed,-0.061069017254313573,53,0.014703940912497944,0.00012226894219587162,two-sided weekly jackknife t,,84,0.019929837577927073,1
+C102,03 Ablations,USDJPY,expansion,Brier reduction,hour,fixed,-0.010880084641235421,53,0.0030209576890521559,0.00070669385369538488,two-sided weekly jackknife t,,96,0.10671077190800311,0
+C103,02 Free checks,USDJPY,expansion,AUC,weekday,prevalence,0.033629213755051679,53,0.018895673888302999,0.099360000000000004,original one-sided weekly randomization,0.87968000000000002,152,1,0
+C104,02 Free checks,USDJPY,expansion,Brier reduction,weekday,prevalence,-0.00018543333802949834,53,0.0016740033531051992,0.91222329039917183,two-sided weekly jackknife t,,242,1,0
+C105,03 Ablations,USDJPY,expansion,AUC,weekday,fixed,-0.10607264719405651,53,0.01595100991134216,1.7894149976446766e-08,two-sided weekly jackknife t,,52,3.4893592454071195e-06,1
+C106,03 Ablations,USDJPY,expansion,Brier reduction,weekday,fixed,-0.013812957883448624,53,0.0031524938436490956,5.7370309255479984e-05,two-sided weekly jackknife t,,79,0.009638211954920638,1
+C107,02 Free checks,USDJPY,expansion,AUC,events,prevalence,0.038212496672555218,53,0.0075707144844827691,0.090440000000000006,original one-sided weekly randomization,0.85487999999999997,150,1,0
+C108,02 Free checks,USDJPY,expansion,Brier reduction,events,prevalence,0.0070290944774830649,53,0.0027299688804493325,0.012915626233308906,two-sided weekly jackknife t,,112,1,0
+C109,03 Ablations,USDJPY,expansion,AUC,events,fixed,-0.10148936427655297,53,0.013553246187909491,8.2525822530654668e-10,two-sided weekly jackknife t,,42,1.6917793618784206e-07,1
+C110,03 Ablations,USDJPY,expansion,Brier reduction,events,fixed,-0.0065984300679360576,53,0.0020556325219280897,0.0022768735256692542,two-sided weekly jackknife t,,97,0.34153102885038811,0
+C111,02 Free checks,USDJPY,expansion,AUC,fixed,prevalence,0.13970186094910819,53,0.015110210737553901,2.0000000000000002e-05,original one-sided weekly randomization,2.0000000000000002e-05,74,0.0036200000000000004,1
+C112,02 Free checks,USDJPY,expansion,Brier reduction,fixed,prevalence,0.013627524545419128,53,0.0035274967809430834,0.00031185076240118604,two-sided weekly jackknife t,,90,0.048960569696986207,1
+C113,02 Free checks,USDJPY,expansion,AUC,rolling,fixed,-0.0028746702804732793,53,0.010575319381689893,0.59352000000000005,original one-sided weekly randomization,1,215,1,0
+C114,02 Free checks,USDJPY,expansion,Brier reduction,rolling,fixed,-0.0027058435138884551,53,0.0020753786965872155,0.19805007611460276,two-sided weekly jackknife t,,179,1,0
+C115,02 Free checks,USDJPY,expansion,AUC,calibrated,fixed,-0.0095588413232340352,53,0.013224380303976623,0.75941999999999998,original one-sided weekly randomization,1,231,1,0
+C116,02 Free checks,USDJPY,expansion,Brier reduction,calibrated,fixed,-0.0019421876669202184,53,0.002362119801683681,0.41470474771190707,two-sided weekly jackknife t,,203,1,0
+C117,02 Free checks,USDCAD,expansion,AUC,volatility,prevalence,0.084659760347953195,53,0.016166911893790537,0.00013999999999999999,original one-sided weekly randomization,0.0018400000000000001,85,0.022679999999999999,1
+C118,02 Free checks,USDCAD,expansion,Brier reduction,volatility,prevalence,0.0029044051568763649,53,0.0028352666226647673,0.31039536266331264,two-sided weekly jackknife t,,194,1,0
+C119,03 Ablations,USDCAD,expansion,AUC,volatility,fixed,-0.18846413206270796,53,0.016485651584250305,8.3731948887571441e-16,two-sided weekly jackknife t,,15,1.9425812141916575e-13,1
+C120,03 Ablations,USDCAD,expansion,Brier reduction,volatility,fixed,-0.039664805954582716,53,0.0044124131897332339,3.6049035783744815e-12,two-sided weekly jackknife t,,31,7.7865917292888804e-10,1
+C121,02 Free checks,USDCAD,expansion,AUC,hour,prevalence,0.25494884049534239,53,0.013365438643506285,2.0000000000000002e-05,original one-sided weekly randomization,2.0000000000000002e-05,75,0.0036200000000000004,1
+C122,02 Free checks,USDCAD,expansion,Brier reduction,hour,prevalence,0.033707046197817163,53,0.0036889485881039059,2.1309829772108744e-12,two-sided weekly jackknife t,,29,4.6455428903197064e-10,1
+C123,03 Ablations,USDCAD,expansion,AUC,hour,fixed,-0.018175051915318763,53,0.010369656537620557,0.085545223250000857,two-sided weekly jackknife t,,146,1,0
+C124,03 Ablations,USDCAD,expansion,Brier reduction,hour,fixed,-0.008862164913641904,53,0.0029759023057272173,0.004399523517543677,two-sided weekly jackknife t,,104,0.6291318630087458,0
+C125,02 Free checks,USDCAD,expansion,AUC,weekday,prevalence,0.036372885462531479,53,0.018158484913021359,0.074179999999999996,original one-sided weekly randomization,0.78956000000000004,142,1,0
+C126,02 Free checks,USDCAD,expansion,Brier reduction,weekday,prevalence,0.00018652343653516657,53,0.0013806294926006289,0.89305419061443747,two-sided weekly jackknife t,,241,1,0
+C127,03 Ablations,USDCAD,expansion,AUC,weekday,fixed,-0.23675100694812967,53,0.019465828954124759,7.9084807479739739e-17,two-sided weekly jackknife t,,11,1.8664014565218579e-14,1
+C128,03 Ablations,USDCAD,expansion,Brier reduction,weekday,fixed,-0.042382687674923931,53,0.0042243863780637237,9.2806023831473026e-14,two-sided weekly jackknife t,,18,2.1252579457407324e-11,1
+C129,02 Free checks,USDCAD,expansion,AUC,events,prevalence,0.041214920307171443,53,0.0076219260263212154,0.045019999999999998,original one-sided weekly randomization,0.62622,128,1,0
+C130,02 Free checks,USDCAD,expansion,Brier reduction,events,prevalence,0.0080988938614858976,53,0.0021137082199414272,0.00034474246734240901,two-sided weekly jackknife t,,91,0.053779824905415802,0
+C131,03 Ablations,USDCAD,expansion,AUC,events,fixed,-0.23190897210348971,53,0.015508566097150851,1.7939332306991663e-20,two-sided weekly jackknife t,,5,4.3413184182919826e-18,1
+C132,03 Ablations,USDCAD,expansion,Brier reduction,events,fixed,-0.034470317249973188,53,0.0041269554919603482,3.5447644100180259e-11,two-sided weekly jackknife t,,37,7.4440052610378546e-09,1
+C133,02 Free checks,USDCAD,expansion,AUC,fixed,prevalence,0.27312389241066115,53,0.014267345625198805,2.0000000000000002e-05,original one-sided weekly randomization,2.0000000000000002e-05,76,0.0036200000000000004,1
+C134,02 Free checks,USDCAD,expansion,Brier reduction,fixed,prevalence,0.042569211111459081,53,0.0044060731281959434,3.3679832541052779e-13,two-sided weekly jackknife t,,21,7.6116421542779284e-11,1
+C135,02 Free checks,USDCAD,expansion,AUC,rolling,fixed,-0.0030626553841304194,53,0.0062045470719541669,0.67693999999999999,original one-sided weekly randomization,1,223,1,0
+C136,02 Free checks,USDCAD,expansion,Brier reduction,rolling,fixed,-0.0033820454674150756,53,0.0018465074880365012,0.072743373717610957,two-sided weekly jackknife t,,141,1,0
+C137,02 Free checks,USDCAD,expansion,AUC,calibrated,fixed,-0.0048669606301238177,53,0.009830616079285549,0.69074000000000002,original one-sided weekly randomization,1,224,1,0
+C138,02 Free checks,USDCAD,expansion,Brier reduction,calibrated,fixed,-0.0039615453607822039,53,0.0024926189958742041,0.11805258280121224,two-sided weekly jackknife t,,157,1,0
+C139,04 Annual lift,EURUSD,expansion,precision minus base,model top 10%,all hours,0.33921228410392501,53,0.04154417477108039,6.9874946669063642e-11,two-sided weekly jackknife t,,39,1.4533988907165238e-08,1
+C140,04 Annual lift,EURUSD,expansion,precision minus base,A top 10%,all hours,0.21064085553249645,53,0.032758056817316625,4.0040052787741041e-08,two-sided weekly jackknife t,,54,7.7277301880340206e-06,1
+C141,05 Static A,EURUSD,expansion,precision,model top 10%,A,0.12857142857142856,53,0.043575355711140233,0.0047471912348887582,two-sided weekly jackknife t,,106,0.67202100605992654,0
+C142,05 Static A,EURUSD,expansion,recall,model top 10%,A,0.041698841698841693,53,0.022664799012536711,0.07150779770590697,two-sided weekly jackknife t,,139,1,0
+C143,06 Event day,EURUSD,expansion,precision,model top 10%,B,0.061904761904761907,53,0.041538856621698893,0.14219034889976137,two-sided weekly jackknife t,,163,1,0
+C144,06 Event day,EURUSD,expansion,recall,model top 10%,B,0.020077220077220098,53,0.021164401382967386,0.34719604407489418,two-sided weekly jackknife t,,198,1,0
+C145,07 Release timing,EURUSD,expansion,precision,model top 10%,B_window,0.023809523809523836,53,0.040151586679038877,0.55575762501367887,two-sided weekly jackknife t,,213,1,0
+C146,07 Release timing,EURUSD,expansion,recall,model top 10%,B_window,0.0077220077220077343,53,0.019726699660305835,0.69706448932419318,two-sided weekly jackknife t,,225,1,0
+C147,04 Annual lift,EURUSD,expansion,precision minus base,model top 20%,all hours,0.2773075221991631,53,0.027515092941141111,7.9330191245675644e-14,two-sided weekly jackknife t,,17,1.8245943986505398e-11,1
+C148,04 Annual lift,EURUSD,expansion,precision minus base,A top 20%,all hours,0.17135514124678214,53,0.020783806012213125,5.2368299094422896e-11,two-sided weekly jackknife t,,38,1.0944974510734386e-08,1
+C149,05 Static A,EURUSD,expansion,precision,model top 20%,A,0.10595238095238096,53,0.026645424539650485,0.00021717818348065038,two-sided weekly jackknife t,,88,0.034531331173423413,1
+C150,05 Static A,EURUSD,expansion,recall,model top 20%,A,0.068725868725868722,53,0.028896556527670893,0.021099526033664939,two-sided weekly jackknife t,,117,1,0
+C151,06 Event day,EURUSD,expansion,precision,model top 20%,B,0.070238095238095322,53,0.023796046257631692,0.0047325422961966655,two-sided weekly jackknife t,,105,0.67202100605992654,0
+C152,06 Event day,EURUSD,expansion,recall,model top 20%,B,0.045559845559845547,53,0.027208053647405049,0.10003763228651369,two-sided weekly jackknife t,,153,1,0
+C153,07 Release timing,EURUSD,expansion,precision,model top 20%,B_window,0.058333333333333348,53,0.024535928555972291,0.021144607454431193,two-sided weekly jackknife t,,118,1,0
+C154,07 Release timing,EURUSD,expansion,recall,model top 20%,B_window,0.037837837837837784,53,0.02584329018924042,0.14917905714949362,two-sided weekly jackknife t,,164,1,0
+C155,04 Annual lift,EURUSD,expansion,precision minus base,model top 30%,all hours,0.21460910950075041,53,0.020300583873513672,1.4721591703715421e-14,two-sided weekly jackknife t,,16,3.4006876835582622e-12,1
+C156,04 Annual lift,EURUSD,expansion,precision minus base,A top 30%,all hours,0.15905355394519483,53,0.016903326782302719,8.1435819977267734e-13,two-sided weekly jackknife t,,26,1.799731621497617e-10,1
+C157,05 Static A,EURUSD,expansion,precision,model top 30%,A,0.05555555555555558,53,0.019495455040157234,0.0062584659928848442,two-sided weekly jackknife t,,108,0.8699267730109933,0
+C158,05 Static A,EURUSD,expansion,recall,model top 30%,A,0.054054054054054057,53,0.026256647134465527,0.044550622371637018,two-sided weekly jackknife t,,127,1,0
+C159,06 Event day,EURUSD,expansion,precision,model top 30%,B,0.042857142857142871,53,0.017763344535824517,0.019397759208531734,two-sided weekly jackknife t,,114,1,0
+C160,06 Event day,EURUSD,expansion,recall,model top 30%,B,0.041698841698841693,53,0.027703002927587282,0.13832057716894233,two-sided weekly jackknife t,,161,1,0
+C161,07 Release timing,EURUSD,expansion,precision,model top 30%,B_window,0.034920634920634963,53,0.018152483779112785,0.059869279131715351,two-sided weekly jackknife t,,134,1,0
+C162,07 Release timing,EURUSD,expansion,recall,model top 30%,B_window,0.033976833976833987,53,0.026725638632266031,0.20927225113843156,two-sided weekly jackknife t,,182,1,0
+C163,08 Non-event review,EURUSD,expansion,AUC,fixed,chance,0.19429589857671492,53,0.016225976431021274,1.4422898727518259e-16,two-sided weekly jackknife t,,13,3.3749583022392726e-14,1
+C164,08 Non-event review,EURUSD,expansion,precision minus base,reranked 10%,non-event base,0.22973693827148384,53,0.03292150736156154,5.3585864251442871e-09,two-sided weekly jackknife t,,45,1.082434457879146e-06,1
+C165,08 Non-event review,EURUSD,expansion,precision minus base,intersection 10%,non-event base,0.25439493842264399,53,0.044495273196872021,5.3614506453059683e-07,two-sided weekly jackknife t,,57,0.00010186756226081339,1
+C166,08 Non-event review,EURUSD,expansion,precision minus base,reranked 20%,non-event base,0.23716268084574127,53,0.024525917273663173,3.2707091639200036e-13,two-sided weekly jackknife t,,20,7.4245098020984076e-11,1
+C167,08 Non-event review,EURUSD,expansion,precision minus base,intersection 20%,non-event base,0.24182197030409885,53,0.027646695537341417,8.5720107957568187e-12,two-sided weekly jackknife t,,33,1.8344103102919592e-09,1
+C168,08 Non-event review,EURUSD,expansion,precision minus base,reranked 30%,non-event base,0.18023198777643434,53,0.019464893570889791,1.3834082537573044e-12,two-sided weekly jackknife t,,28,3.0296640757284965e-10,1
+C169,08 Non-event review,EURUSD,expansion,precision minus base,intersection 30%,non-event base,0.19055228210094871,53,0.020167013960266794,7.0971601272262735e-13,two-sided weekly jackknife t,,25,1.5755695482442327e-10,1
+C170,08 Non-event review,EURUSD,expansion,precision minus base,frozen threshold,non-event base,0.5188618185014422,53,0.12194226382479344,8.7451061017189321e-05,two-sided weekly jackknife t,,83,0.014341974006819049,1
+C171,09 Same-window core,EURUSD,expansion,AUC,fixed,hour of week,0.037028801127031885,53,0.011548953784867042,0.0023012698814070857,two-sided weekly jackknife t,,98,0.34288921232965575,0
+C172,09 Same-window core,EURUSD,expansion,precision,fixed top 10%,hour of week,0.039603960396039639,53,0.035387067430787116,0.26821300973862067,two-sided weekly jackknife t,,190,1,0
+C173,09 Same-window extended,EURUSD,expansion,AUC,fixed,hour of week,0.035424686752389301,53,0.01183599035495676,0.0042196856976011001,two-sided weekly jackknife t,,103,0.60763474045455845,0
+C174,09 Same-window extended,EURUSD,expansion,precision,fixed top 10%,hour of week,0.052054794520547953,53,0.037373363040899492,0.16959744849321712,two-sided weekly jackknife t,,169,1,0
+C175,04 Annual lift,USDCAD,expansion,precision minus base,model top 10%,all hours,0.41141552511415519,53,0.033917281343940384,8.769059143460476e-17,two-sided weekly jackknife t,,12,2.0607288987132119e-14,1
+C176,04 Annual lift,USDCAD,expansion,precision minus base,A top 10%,all hours,0.29269406392694058,53,0.032274228757275522,2.7159712803709073e-12,two-sided weekly jackknife t,,30,5.8936576784048689e-10,1
+C177,05 Static A,USDCAD,expansion,precision,model top 10%,A,0.11872146118721461,53,0.037703862077179962,0.0027156572339642393,two-sided weekly jackknife t,,99,0.4019172706267074,0
+C178,05 Static A,USDCAD,expansion,recall,model top 10%,A,0.044905008635578558,53,0.025378229904467302,0.082685911124085465,two-sided weekly jackknife t,,145,1,0
+C179,06 Event day,USDCAD,expansion,precision,model top 10%,B,0.11187214611872143,53,0.036564306365592304,0.0035001166313350972,two-sided weekly jackknife t,,100,0.51451714480625932,0
+C180,06 Event day,USDCAD,expansion,recall,model top 10%,B,0.042314335060449043,53,0.027814072146714094,0.1342356040542057,two-sided weekly jackknife t,,160,1,0
+C181,07 Release timing,USDCAD,expansion,precision,model top 10%,B_window,0.082191780821917804,53,0.035940790104599288,0.026304750961051494,two-sided weekly jackknife t,,121,1,0
+C182,07 Release timing,USDCAD,expansion,recall,model top 10%,B_window,0.031088082901554376,53,0.027065096438734733,0.25596039961665368,two-sided weekly jackknife t,,187,1,0
+C183,04 Annual lift,USDCAD,expansion,precision minus base,model top 20%,all hours,0.32922374429223739,53,0.022538374094531223,4.8209288347734256e-20,two-sided weekly jackknife t,,7,1.1570229203456222e-17,1
+C184,04 Annual lift,USDCAD,expansion,precision minus base,A top 20%,all hours,0.26757990867579912,53,0.021986513440762832,7.7146925433203908e-17,two-sided weekly jackknife t,,10,1.8283821327669327e-14,1
+C185,05 Static A,USDCAD,expansion,precision,model top 20%,A,0.061643835616438269,53,0.023492134621895953,0.01137984752779597,two-sided weekly jackknife t,,110,1,0
+C186,05 Static A,USDCAD,expansion,recall,model top 20%,A,0.046632124352331605,53,0.031279741700063139,0.14205318404842648,two-sided weekly jackknife t,,162,1,0
+C187,06 Event day,USDCAD,expansion,precision,model top 20%,B,0.067351598173515992,53,0.02207321595929149,0.0035832112573913632,two-sided weekly jackknife t,,101,0.52314884357913904,0
+C188,06 Event day,USDCAD,expansion,recall,model top 20%,B,0.050949913644214195,53,0.030989392178407356,0.10618705588498159,two-sided weekly jackknife t,,154,1,0
+C189,07 Release timing,USDCAD,expansion,precision,model top 20%,B_window,0.046803652968036458,53,0.02279436830614438,0.045089275219536255,two-sided weekly jackknife t,,129,1,0
+C190,07 Release timing,USDCAD,expansion,recall,model top 20%,B_window,0.035405872193436994,53,0.031558176725045364,0.26704882778006261,two-sided weekly jackknife t,,189,1,0
+C191,04 Annual lift,USDCAD,expansion,precision minus base,model top 30%,all hours,0.25616438356164378,53,0.014841166661258339,3.5338835256115256e-23,two-sided weekly jackknife t,,1,8.6933534730043531e-21,1
+C192,04 Annual lift,USDCAD,expansion,precision minus base,A top 30%,all hours,0.22496194824961946,53,0.015263128841048986,3.3051313105470033e-20,two-sided weekly jackknife t,,6,7.9653664584182783e-18,1
+C193,05 Static A,USDCAD,expansion,precision,model top 30%,A,0.031202435312024324,53,0.015602738833388379,0.050757664144262832,two-sided weekly jackknife t,,131,1,0
+C194,05 Static A,USDCAD,expansion,recall,model top 30%,A,0.035405872193436938,53,0.025011106797783948,0.16285262523989733,two-sided weekly jackknife t,,168,1,0
+C195,06 Event day,USDCAD,expansion,precision,model top 30%,B,0.038051750380517502,53,0.01473369440823805,0.012658876319476368,two-sided weekly jackknife t,,111,1,0
+C196,06 Event day,USDCAD,expansion,recall,model top 30%,B,0.043177892918825567,53,0.028053192707468783,0.12983280745064302,two-sided weekly jackknife t,,159,1,0
+C197,07 Release timing,USDCAD,expansion,precision,model top 30%,B_window,0.019786910197869045,53,0.013948093308602784,0.16197860589488899,two-sided weekly jackknife t,,167,1,0
+C198,07 Release timing,USDCAD,expansion,recall,model top 30%,B_window,0.022452504317789335,53,0.027843094053242329,0.42368843827727382,two-sided weekly jackknife t,,205,1,0
+C199,08 Non-event review,USDCAD,expansion,AUC,fixed,chance,0.25937693659188676,53,0.015467856389499384,1.2684126210120515e-22,two-sided weekly jackknife t,,2,3.1076109214795264e-20,1
+C200,08 Non-event review,USDCAD,expansion,precision minus base,reranked 10%,non-event base,0.36684655951431733,53,0.038183276755352893,4.0669859937023961e-13,two-sided weekly jackknife t,,23,9.1100486258933675e-11,1
+C201,08 Non-event review,USDCAD,expansion,precision minus base,intersection 10%,non-event base,0.38825492288291785,53,0.040584352310350263,4.6929002872949467e-13,two-sided weekly jackknife t,,24,1.0465167640667732e-10,1
+C202,08 Non-event review,USDCAD,expansion,precision minus base,reranked 20%,non-event base,0.30485207100591716,53,0.021553228579156855,1.8495999758366518e-19,two-sided weekly jackknife t,,8,4.4205439422495974e-17,1
+C203,08 Non-event review,USDCAD,expansion,precision minus base,intersection 20%,non-event base,0.31485964883994655,53,0.023824651163958557,2.9694108864825762e-18,two-sided weekly jackknife t,,9,7.0671979098285315e-16,1
+C204,08 Non-event review,USDCAD,expansion,precision minus base,reranked 30%,non-event base,0.2340505478505964,53,0.014438702515117531,5.5978399995049986e-22,two-sided weekly jackknife t,,3,1.3658729598792196e-19,1
+C205,08 Non-event review,USDCAD,expansion,precision minus base,intersection 30%,non-event base,0.24575158087208268,53,0.015444830209556065,1.2545028173438411e-21,two-sided weekly jackknife t,,4,3.0484418461455337e-19,1
+C206,08 Non-event review,USDCAD,expansion,precision minus base,frozen threshold,non-event base,0.4480957818609641,53,0.050970918292299446,7.3135625260522602e-12,two-sided weekly jackknife t,,32,1.5724159431012359e-09,1
+C207,09 Same-window core,USDCAD,expansion,AUC,fixed,hour of week,0.01261974559049206,53,0.010483432654372918,0.23412602494436685,two-sided weekly jackknife t,,184,1,0
+C208,09 Same-window core,USDCAD,expansion,precision,fixed top 10%,hour of week,0.085714285714285743,53,0.037832811598002003,0.027667122774840999,two-sided weekly jackknife t,,123,1,0
+C209,09 Same-window extended,USDCAD,expansion,AUC,fixed,hour of week,0.010795408658124672,53,0.010320917493065247,0.30041105289552444,two-sided weekly jackknife t,,191,1,0
+C210,09 Same-window extended,USDCAD,expansion,precision,fixed top 10%,hour of week,0.062992125984251968,53,0.038416164137895552,0.10709794075423709,two-sided weekly jackknife t,,155,1,0
+C211,04 Annual lift,XAUUSD,expansion,precision minus base,model top 10%,all hours,0.30222278176451661,53,0.04343392426525846,5.7691896277680465e-09,two-sided weekly jackknife t,,46,1.1596071151813772e-06,1
+C212,04 Annual lift,XAUUSD,expansion,precision minus base,A top 10%,all hours,0.21475233259193977,53,0.031455117182103899,9.3319256649856001e-09,two-sided weekly jackknife t,,49,1.8477212816671489e-06,1
+C213,05 Static A,XAUUSD,expansion,precision,model top 10%,A,0.087470449172576847,53,0.038282494731946205,0.026430216235771312,two-sided weekly jackknife t,,122,1,0
+C214,05 Static A,XAUUSD,expansion,recall,model top 10%,A,0.027407407407407408,53,0.024421558958146617,0.26690606578393933,two-sided weekly jackknife t,,188,1,0
+C215,06 Event day,XAUUSD,expansion,precision,model top 10%,B,0.09219858156028371,53,0.036822252535893066,0.015460158414603494,two-sided weekly jackknife t,,113,1,0
+C216,06 Event day,XAUUSD,expansion,recall,model top 10%,B,0.028888888888888881,53,0.024027991523078673,0.23469320015670012,two-sided weekly jackknife t,,185,1,0
+C217,07 Release timing,XAUUSD,expansion,precision,model top 10%,B_window,0.070921985815602828,53,0.038476875852112645,0.070997194921740656,two-sided weekly jackknife t,,138,1,0
+C218,07 Release timing,XAUUSD,expansion,recall,model top 10%,B_window,0.022222222222222199,53,0.024854965424368224,0.37540095113697347,two-sided weekly jackknife t,,202,1,0
+C219,04 Annual lift,XAUUSD,expansion,precision minus base,model top 20%,all hours,0.22485207100591714,53,0.023964481070633415,8.9517043674765032e-13,two-sided weekly jackknife t,,27,1.9693749608448308e-10,1
+C220,04 Annual lift,XAUUSD,expansion,precision minus base,A top 20%,all hours,0.18461538461538457,53,0.022944768350837065,1.076632252433108e-10,two-sided weekly jackknife t,,40,2.2286287625365336e-08,1
+C221,05 Static A,XAUUSD,expansion,precision,model top 20%,A,0.040236686390532572,53,0.021538314708403158,0.067381051972659145,two-sided weekly jackknife t,,135,1,0
+C222,05 Static A,XAUUSD,expansion,recall,model top 20%,A,0.025185185185185199,53,0.027345779644306081,0.36130893651036955,two-sided weekly jackknife t,,201,1,0
+C223,06 Event day,XAUUSD,expansion,precision,model top 20%,B,0.047337278106508895,53,0.019990039222648633,0.021635444460392384,two-sided weekly jackknife t,,119,1,0
+C224,06 Event day,XAUUSD,expansion,recall,model top 20%,B,0.029629629629629617,53,0.025730809830937316,0.25478413035135555,two-sided weekly jackknife t,,186,1,0
+C225,07 Release timing,XAUUSD,expansion,precision,model top 20%,B_window,0.039053254437869778,53,0.018703768227761763,0.041714263605886419,two-sided weekly jackknife t,,126,1,0
+C226,07 Release timing,XAUUSD,expansion,recall,model top 20%,B_window,0.024444444444444435,53,0.025966228045877917,0.35085610718426236,two-sided weekly jackknife t,,200,1,0
+C227,04 Annual lift,XAUUSD,expansion,precision minus base,model top 30%,all hours,0.16470050211860449,53,0.016541677109568446,1.2073297484573105e-13,two-sided weekly jackknife t,,19,2.7527118264826679e-11,1
+C228,04 Annual lift,XAUUSD,expansion,precision minus base,A top 30%,all hours,0.13788662199242152,53,0.018540416488026346,9.9522136968188154e-10,two-sided weekly jackknife t,,43,2.0302515941510382e-07,1
+C229,05 Static A,XAUUSD,expansion,precision,model top 30%,A,0.026813880126182965,53,0.014576274625139385,0.07154511942637902,two-sided weekly jackknife t,,140,1,0
+C230,05 Static A,XAUUSD,expansion,recall,model top 30%,A,0.025185185185185199,53,0.024408226399109539,0.30692624741800612,two-sided weekly jackknife t,,192,1,0
+C231,06 Event day,XAUUSD,expansion,precision,model top 30%,B,0.025236593059936918,53,0.01425473278400907,0.082522341356665169,two-sided weekly jackknife t,,144,1,0
+C232,06 Event day,XAUUSD,expansion,recall,model top 30%,B,0.023703703703703727,53,0.023131891120144164,0.31023897748653101,two-sided weekly jackknife t,,193,1,0
+C233,07 Release timing,XAUUSD,expansion,precision,model top 30%,B_window,0.019716088328075698,53,0.014270043962367132,0.17298936031743162,two-sided weekly jackknife t,,171,1,0
+C234,07 Release timing,XAUUSD,expansion,recall,model top 30%,B_window,0.018518518518518545,53,0.022938282077316678,0.42316005083133384,two-sided weekly jackknife t,,204,1,0
+C235,08 Non-event review,XAUUSD,expansion,AUC,fixed,chance,0.12593023815796556,53,0.018319362628064145,7.8556111517528721e-09,two-sided weekly jackknife t,,48,1.5632666191988216e-06,1
+C236,08 Non-event review,XAUUSD,expansion,precision minus base,reranked 10%,non-event base,0.25201273124595808,53,0.044646598015709936,6.9686753503357165e-07,two-sided weekly jackknife t,,61,0.00012961736151624432,1
+C237,08 Non-event review,XAUUSD,expansion,precision minus base,intersection 10%,non-event base,0.29895902819225501,53,0.05240941729015295,5.6198918262017033e-07,two-sided weekly jackknife t,,59,0.00010566079266989823,1
+C238,08 Non-event review,XAUUSD,expansion,precision minus base,reranked 20%,non-event base,0.19427317350640033,53,0.022949894464899787,2.3603997928978178e-11,two-sided weekly jackknife t,,36,4.9804435630143954e-09,1
+C239,08 Non-event review,XAUUSD,expansion,precision minus base,intersection 20%,non-event base,0.21851169774492457,53,0.02574026244948556,2.1647367832521307e-11,two-sided weekly jackknife t,,35,4.589241980494517e-09,1
+C240,08 Non-event review,XAUUSD,expansion,precision minus base,reranked 30%,non-event base,0.15209463132785817,53,0.015816618423489338,3.9463677273933647e-13,two-sided weekly jackknife t,,22,8.879327386635071e-11,1
+C241,08 Non-event review,XAUUSD,expansion,precision minus base,intersection 30%,non-event base,0.15728702306733511,53,0.018297767763914504,1.4733804660930217e-11,two-sided weekly jackknife t,,34,3.1383003927781362e-09,1
+C242,08 Non-event review,XAUUSD,expansion,precision minus base,frozen threshold,non-event base,0.3965141576265791,53,0.055897088180542231,3.5086047801694586e-09,two-sided weekly jackknife t,,44,7.1224677037440008e-07,1
+C243,09 Same-window core,XAUUSD,expansion,AUC,fixed,hour of week,0.0044940382605148654,53,0.010292610449796886,0.66418910576987789,two-sided weekly jackknife t,,222,1,0
+C244,09 Same-window core,XAUUSD,expansion,precision,fixed top 10%,hour of week,0.076167076167076131,53,0.041240943818932368,0.070458225639893526,two-sided weekly jackknife t,,137,1,0
+C245,09 Same-window extended,XAUUSD,expansion,AUC,fixed,hour of week,-0.0020061047797812481,53,0.011646129463233656,0.86390568082635144,two-sided weekly jackknife t,,239,1,0
+C246,09 Same-window extended,XAUUSD,expansion,precision,fixed top 10%,hour of week,0.051630434782608647,53,0.040750433043053598,0.21080378635848299,two-sided weekly jackknife t,,183,1,0

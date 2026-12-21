@@ -1,0 +1,32 @@
+# Only the reviewed, public-facing project files are eligible for tracking.
+/*
+!.gitignore
+!.gitattributes
+!index.html
+!journal.css
+!journal.js
+!README.md
+!FX Research Journal.code-workspace
+!/.vscode/
+.vscode/*
+!.vscode/tasks.json
+!/tools/
+tools/*
+!tools/build.py
+!/data/
+data/*
+!data/snapshot.js
+!data/comparisons_holm.csv
+!data/non_event_comparison.csv
+!data/release_calendar.csv
+!data/PROTOCOL_USDCAD_V2.md
+!data/timing_2024.csv
+!data/comparison_inventory.md
+!data/scope.md
+**/.env*
+**/local.js
+**/private/
+**/*.sqlite*
+**/*.bi5
+**/node_modules/
+**/__pycache__/

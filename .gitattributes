@@ -1,0 +1,4 @@
+* text=auto eol=lf
+data/PROTOCOL_USDCAD_V2.md -text
+data/timing_2024.csv -text
+data/*.csv -text

@@ -1,0 +1,20 @@
+{
+  "folders": [
+    {
+      "path": "."
+    }
+  ],
+  "settings": {
+    "files.eol": "\n",
+    "files.exclude": {
+      "private": true
+    },
+    "search.exclude": {
+      "private/**": true,
+      "data/snapshot.js": true
+    },
+    "git.openRepositoryInParentFolders": "never",
+    "task.allowAutomaticTasks": "off",
+    "workbench.editor.enablePreview": false
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Open local research journal",
+      "type": "process",
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-NonInteractive",
+        "-Command",
+        "Invoke-Item -LiteralPath (Join-Path (Get-Location) 'index.html')"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Refresh private status on the research PC",
+      "type": "process",
+      "command": "${workspaceFolder}\\..\\Expansion Review and Shadow\\Shadow_trial\\runtime\\python.exe",
+      "args": [
+        "-E",
+        "-s",
+        "-B",
+        "..\\Expansion Review and Shadow\\TRIAL_HOLD_20261221\\refresh.py"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Rebuild historical snapshot on the research PC",
+      "type": "process",
+      "command": "${workspaceFolder}\\..\\Expansion Review and Shadow\\Shadow_trial\\runtime\\python.exe",
+      "args": [
+        "-E",
+        "-s",
+        "-B",
+        "tools\\build.py"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Check publishable snapshot",
+      "type": "process",
+      "command": "python",
+      "args": [
+        "-B",
+        "tools/build.py",
+        "--check"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "windows": {
+        "command": "${workspaceFolder}\\..\\Expansion Review and Shadow\\Shadow_trial\\runtime\\python.exe"
+      },
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "Review Git contents",
+      "type": "process",
+      "command": "git",
+      "args": [
+        "ls-files"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    }
+  ]
+}
