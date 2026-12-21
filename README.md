@@ -1,5 +1,7 @@
 # FX Research Journal
 
+Read [Start here](START_HERE.md) for the map and the one-command update. The working Windows folder uses **UPDATE.cmd**. Downloaded static copies have no broker access.
+
 Open [index.html](index.html) locally, or open **FX Research Journal.code-workspace** in VS Code. No package installation, login or service is required for the historical dashboard. In VS Code use **Terminal → Run Task → Open local research journal**.
 
 ## What updates
@@ -12,19 +14,21 @@ The page can show historic research and current health while the trial is held. 
 
 ## Live forecast view
 
-Open [Live forecasts](forecasts.html) for EUR/USD, USD/CAD and XAU/USD. Overview and Alerts also show the latest probability for each instrument. The top cards include values below the frozen 2024 thresholds. The log filters by market, source and high activity and exports the whole filtered selection. Times use East Africa Time and UTC. The rolling display keeps 31 days of issues plus the dated review. Every original hourly record remains in the private research folder.
+Open [Live forecasts](forecasts.html) for EUR/USD, USD/CAD and XAU/USD. Overview and Alerts also show the latest probability for each instrument. The top cards include values below the frozen 2024 thresholds. The log filters by market, source and high activity and exports the whole filtered selection. Times use East Africa Time and UTC. The complete scheduled history stays visible. [All predictions](history.html) combines the active register with the 2024 training and 2025–26 archives. The immutable files remain in the private research folder.
 
 The research computer runs **FX Research Journal Forecast View** once a minute while signed in. The installed copy of `tools/forecast_feed.py` runs in `JOURNAL_FORECASTS` beside the study installation. It reads the existing investor-only demo feed. Every run checks the original registration, code and input hashes and requires the demo investor session with account and algorithmic trading disabled. The frozen schedule ends in December 2027. Forecasts use completed bid minutes from before their UTC start, the same model and original payrolls, CPI and FOMC inputs, plus the original hour-of-week rate for comparison.
 
 Each scheduled start has a 120-second issue deadline. The first planned start was 21 December 2026 at 17:00 EAT. Earlier hours that day carry a replay label. A missing issue stays missed. The writer creates each hourly file once and refreshes `private/forecast_view.js` atomically. The dashboard reloads it every 15 seconds while visible and marks it stale after three minutes. Latest bid and forecast start bid have separate times. Leave the PC awake and the investor terminal signed in. An unavailable session can produce missing hours. A `STOP` file in `JOURNAL_FORECASTS`, the hold monitor stop flags or a formal trial start halt this job. The task is independent of the held trial, has no order functions and sends no notifications.
 
-## Dated expiry reports
+## Dated expiry reports and strike research
 
-Open [FX expiries](expiries.html) or the [21 December 2026 standalone HTML](expiry-2026-12-21.html). The Monday board, publication time and original sources are in `expiry.js`. The dated article and board must be verified before adding another report. No future board is inferred from a preview. The December 10 comparison is a separate, expired example.
+[Expiry archive](expiries.html) and the [standalone board](expiry-2026-12-21.html) retain the source facts. The marker for a high probability estimates distance in either direction. The [separate historical strike study](study.html) checks actual price reactions and an equally distant control. It provides no signal for reports. Previous snapshots are preserved separately.
 
-For an hourly forecast to match, publication must have occurred by the start, the instrument must have its own listed strike, the New York cut must be strictly inside the six-hour window, and the score must reach the original full-precision cutoff. The second label checks whether a strike is within one expansion move of the last completed starting bid. Distance has no effect on classification. No assumption is made about direction, time of the move, a touch, or price action after the cut. Select a window to see start prices, size and distances. The CSV includes below-cutoff and unavailable hours for audit.
+The [frozen study rules](PROTOCOL_expiry_research.md) and [registration](expiry_registration.json) precede path scoring. Private local data contains the reviewed date list, locked selections, paths and verification. The update verifies hashes rather than selecting or testing a new candidate automatically. To rebuild the static source report run `python -B tools/build_expiry.py`. Check the archived study and log with `node tools/test_desk.js --private` and `node tools/check_records.js` on the research computer.
 
-Run `python -B tools/build_expiry.py` after editing the shared scripts or styles. Use `--check` to verify the portable public file or `--snapshot` locally to also save a self-contained private snapshot in `private/`. The snapshot only includes the two dated EUR/USD comparisons. Run `node tools/test_desk.js` for deterministic boundary tests and add `--private` to check the local export. No local quotes or forecasts are included in the public HTML. A published site never attempts to load the private feed.
+## Prediction register
+
+The archive includes each fixed-model score once per instrument, feed and UTC start. The separate December 14–18 replay is reconciled to the larger November–December window. Training, other historical models without a cutoff, replay scores, live issues and unavailable windows are distinct. Each Windows minute check reads the private hourly files and refreshes the journal. The combined CSV exports and ZIPs are snapshots made by UPDATE.cmd. The private hourly_issues.csv updates as issue files arrive. Each click of Save all filtered rows uses the current in-browser records.
 
 ## Local alerts
 

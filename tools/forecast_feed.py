@@ -183,15 +183,11 @@ def export(model,slots,last,config,state,quotes):
     now=int(time.time())
     anchor=now//3600*3600
     rows=[r for item in obj(D/'replay.json') for r in item['rows']]
-    # Raw hourly records remain available indefinitely. Keep the browser feed bounded.
-    # Retain the first scheduled issue (the last pre-cut window on 21 December)
-    # alongside the 39 reconstructed rows even when the log rolls forward.
+    # Include the complete scheduled history. Earlier files are never overwritten.
     first=instant(config['firstLiveHour'])
-    pinned=instant('2026-12-21T14:00:00+00:00')
-    times=set(range(max(anchor-31*86400,first),anchor+1,3600))
-    if first<=pinned<=anchor:
-        times.add(pinned)
-    for t in sorted(times):
+    for t in slots:
+        if t<first or t>anchor:
+            continue
         if file_for(t).is_file():
             batch=obj(file_for(t))
             require(batch['model']==MODEL and batch['registration']==REGISTRATION and
@@ -204,6 +200,22 @@ def export(model,slots,last,config,state,quotes):
         model=MODEL,until=stamp(last),next=upcoming,current=slots.get(anchor,[]),quotes=quotes,
         rows=project(rows),reference=project(obj(D/'reference.json')),created=config['created'])
     safe_write(DEST/'forecast_view.js','window.FX_FORECAST_VIEW='+packed(view)+';\n')
+    # Keep the downloadable issue register in sync, including missing slots.
+    import io
+    output=DEST/'hourly_issues.csv'
+    last_file=max((instant(r['start']) for r in rows if r['kind']!='replay'),default=None)
+    tag=D/'export_receipt.json'
+    marker=[last_file,len(rows)]
+    if not output.exists() or not tag.exists() or obj(tag)!=marker:
+        stream=io.StringIO(newline='')
+        cols=['symbol','kind','start','end','start_eat','end_eat','computed','score','cutoff','high','benchmark','bid','move','lastBar','reason','model']
+        writer=csv.DictWriter(stream,fieldnames=cols,extrasaction='ignore')
+        writer.writeheader()
+        for r in rows:
+            writer.writerow(dict(r,model=MODEL,start_eat=dt.datetime.fromisoformat(r['start']).astimezone(EAT).isoformat(),
+                end_eat=dt.datetime.fromisoformat(r['end']).astimezone(EAT).isoformat()))
+        safe_write(output,'\ufeff'+stream.getvalue())
+        safe_write(tag,packed(marker))
 
 def tick(model,connect,slots,last):
     cfg=obj(CONFIG)

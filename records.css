@@ -1,0 +1,25 @@
+#history p,#study p{font-size:14px;line-height:1.58}
+#history .summary{margin:16px 0 12px}
+#history .summary em{overflow-wrap:anywhere}
+#history .hQuick{display:flex;gap:7px;flex-wrap:wrap;margin:17px 0 13px}
+#history .hQuick button[aria-pressed=true]{background:var(--dark);color:#fff;border-color:var(--dark)}
+#history .under,#study .under{font-size:11.5px}
+#history td div>.under{white-space:normal;max-width:220px}
+#history #matchCount{scroll-margin:20px}
+#history .deskControls,#study .deskControls{gap:10px 12px}
+#history .deskControls label{flex:1 1 115px}
+#history .deskControls input,#history .deskControls select{width:100%;min-width:0}
+#history .deskControls input{padding:7px}
+#study .deskControls label{flex:0 1 250px}
+#history .dNav button:disabled{opacity:.45;cursor:default}
+#rail{gap:22px}#rail nav a{padding-block:9px}
+#study .links{margin-top:16px}
+#study .dCut b{color:#b3eada}
+#study #auditDay h3{margin-top:20px}
+#study #auditDay .dVerdict{margin:10px 0}
+.dBoardLink .dInline{gap:15px}
+@media(max-height:785px) and (min-width:861px){#rail{gap:12px;padding-top:17px;padding-bottom:9px}#rail nav a{padding-block:6px}.sideinfo{padding:4px}}
+@media(max-width:860px){#rail{gap:8px}#rail nav a{padding-block:6px}}
+@media(max-width:650px){#history .deskControls{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#study .deskControls{grid-template-columns:1fr}#history .summary{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#study .dCut{text-align:left}#history .hQuick button{padding:7px 9px}#history #navigate button{padding:6px 8px}}
+
+.startGuide{margin:0;padding:14px 21px}.startGuide ol{font-size:14px;padding-left:22px}.startGuide li{margin:8px 0}

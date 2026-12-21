@@ -2,6 +2,14 @@
   "version": "2.0.0",
   "tasks": [
     {
+      "label": "Update FX journal and check demo investor access",
+      "type": "process",
+      "command": "${workspaceFolder}\\..\\Expansion Review and Shadow\\Shadow_trial\\runtime\\python.exe",
+      "args": ["-E","-s","-B","tools\\update.py"],
+      "options": {"cwd": "${workspaceFolder}"},
+      "problemMatcher": []
+    },
+    {
       "label": "Open local research journal",
       "type": "process",
       "command": "powershell.exe",

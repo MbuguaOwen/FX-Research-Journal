@@ -11,21 +11,21 @@ const badge=(v,cl='')=>'<span class="badge '+cl+'">'+esc(v)+'</span>';
 const options=(arr)=>arr.map(k=>'<option>'+esc(k)+'</option>').join('');
 const sel=(key,arr,label)=>'<select id="'+key+'" aria-label="'+label+'">'+options(arr)+'</select>';
 const market=['USD/CAD','EUR/USD','XAU/USD'],toSym=s=>s.replace('/','');
-const names={'overview':'Overview','forecasts':'Live forecasts','expiries':'FX option expiries','alerts':'Alerts','results':'Calendar study','tests':'Exploration ledger','archive':'Research archive','ops':'Operations','protocol':'Protocol'};
+const names={'overview':'Overview','forecasts':'Live forecasts','history':'All predictions','study':'Strike study','expiries':'Expiry archive','alerts':'Alerts','results':'Calendar study','tests':'Exploration ledger','archive':'Research archive','ops':'Operations','protocol':'Protocol'};
 function route(){
  let key=location.hash.slice(1);if(!Object.hasOwn(names,key))key='overview';
  all('.page').forEach(p=>p.hidden=p.id!==key);
  all('nav a').forEach(a=>{if(a.hash==='#'+key)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  id('title').textContent=names[key];document.title=names[key]+' · FX Research Journal';window.scrollTo(0,0);
 }
-const local=location.protocol==='file:'||['localhost','127.0.0.1','[::1]'].includes(location.hostname);
+const local=(!document.body.hasAttribute('data-public')&&(location.protocol==='file:'||['localhost','127.0.0.1','[::1]'].includes(location.hostname)));
 let privateState=null,chosen=market[0],screen='extended',archiveFilter='All';
 function overview(){
  const x=privateState,h=H.paired.filter(a=>a.screen==='extended'&&a.instrument===toSym(chosen)),v=h[0];
  const values=H.months.filter(r=>r.instrument===toSym(chosen)).sort((a,b)=>a.month_utc.localeCompare(b.month_utc)),max=Math.max(...values.map(m=>+m.alerts));
  const bars='<div class="timeline" role="img" aria-label="2025 qualifying forecast counts by month">'+values.map((m,i)=>'<div class="month" title="'+m.month_utc+' · '+m.alerts+' of '+m.eligible_hours+'"><div class="column">'+m.alerts+'<i style="height:'+Math.round(m.alerts/max*136)+'px"></i></div><span>'+('Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[i])+'</span></div>').join('')+'</div>';
  const q=H.paired.filter(r=>r.screen==='extended'&&r.metric==='AUC');
- id('overview').innerHTML='<div class="todayView" id="nowOverview"></div>'+tiles([['Trial clock',x?esc(x.trial):'On hold','V2 and v3 unapproved'],['2025 paired hours',num(v.paired),chosen+' · extended exclusions'],['Model AUC',fmt(v.model),'Hour baseline '+fmt(v.benchmark)],['Exploration',num(H.family.length),'Historical comparisons']])+
+ id('overview').innerHTML='<div class="todayView" id="nowOverview"></div><details class="box startGuide"><summary>How the journal works and how to refresh it</summary><ol><li><a href="#forecasts">Live forecasts</a> shows the six-hour probability for EUR/USD, USD/CAD and gold. The model uses finished bid minutes and known release times. A higher probability gives no buy or sell direction.</li><li><a href="#history" data-all-predictions>All predictions</a> separates issued, reconstructed, training and missed hours. Filter by date, market or feed, or <a href="#history" data-all-high>view crossings</a>.</li><li><a href="#study">Strike study</a> compares published levels with equally distant prices. Candidate levels stay out of forecasts. The <a href="#expiries">expiry archive</a> preserves the original source facts.</li><li>On the research PC, double-click <b>UPDATE.cmd</b> in this folder. The command opens the verified terminal once if closed and checks investor access. Leave it signed in and the computer awake. Refresh in this page only reloads existing files.</li></ol><p class="dMeta">Log-only research. The trial is on hold. No orders or model notifications.</p></details>'+tiles([['Trial clock',x?esc(x.trial):'On hold','V2 and v3 unapproved'],['2025 paired hours',num(v.paired),chosen+' · extended exclusions'],['Model AUC',fmt(v.model),'Hour baseline '+fmt(v.benchmark)],['Exploration',num(H.family.length),'Historical comparisons']])+
  '<div class="twin">'+box('Historical threshold crossings',bars,'2025 · complete windows only. Each qualifying hour counts once. No notifications were sent.',sel('ticker',market,'Select market'))+
  box('Journal status','<div class="stack">'+(x?'<div>Minute recorder '+badge(x.monitor?'Healthy at check':'Check feed',x.monitor?'green':'amber')+'</div><div>Sealed archive '+badge(x.pending.length?x.pending.length+' files pending':'No current gaps',x.pending.length?'amber':'green')+'</div>':'<div>Published view '+badge('Historical only')+'</div>')+'<a href="#alerts">Live alerts and recent crossings <span>&#8594;</span></a><a href="#ops">Monitoring and history <span>→</span></a><a href="#archive">Previous research <span>→</span></a><a href="#protocol">Proposed protocol <span>→</span></a></div>','EUR/USD and USD/CAD were chosen after reviewing 2025. Both still need prospective evidence.')+'</div>'+
  box('Outside major releases',table('Market|Paired hours|Model AUC|Hour AUC|AUC difference|95% interval|Holm p',q.map(r=>[pair(r.instrument),num(r.paired),'<b>'+fmt(r.model)+'</b>',fmt(r.benchmark),signed(r.difference),fmt(r.difference_lo)+' to '+fmt(r.difference_hi),esc(pval(r.holm_p))]))+
@@ -117,5 +117,5 @@ function localRefresh(){
 }
 overview();resultPanel();comparisons();archive();ops();protocol();
 window.addEventListener('hashchange',route);route();
-if(['#alerts','#forecasts','#expiries'].includes(location.hash))window.addEventListener('load',()=>requestAnimationFrame(()=>window.scrollTo(0,0)),{once:true});
+if(['#alerts','#forecasts','#history','#study','#expiries'].includes(location.hash))window.addEventListener('load',()=>requestAnimationFrame(()=>window.scrollTo(0,0)),{once:true});
 id('refresh').onclick=localRefresh;if(local){localRefresh();setInterval(localRefresh,60000);}
