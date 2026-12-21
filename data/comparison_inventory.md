@@ -1,19 +1,20 @@
-# 2025 comparison inventory
+# What the 246 historical comparisons disclose
 
-Exploratory. The scope is all available 2025 range-expansion model reviews, including the initial gold direction branch and the USD/CAD selection process. The holdout, commissioning minutes, unrelated FX research and the December 2026 replay were excluded. See [the full 246-row list](comparisons_holm.csv) and [analysis rules](scope.md).
+**Exploration record · 2025 range-expansion reviews · Reframed 21 December 2026 EAT**
 
-| Stage | Count | Included comparisons |
+The [full ledger](comparisons_holm.csv) documents the scope of the search that preceded the choice of EUR/USD, USD/CAD and a broad non-release window. It includes designs that looked worse as well as those that looked better. Its adjusted p-values give context for the search. They carry **no decision authority**. No row selects a pair, validates an edge, changes prospective alpha or controls continuation, stopping, approval or trading. The only proposed decision is the joint week-24 rule in [v3](PROTOCOL_COPRIMARY_V3.md).
+
+| Stage | Count | Comparison history |
 |---|---:|---|
-| 01 | 28 | Gold expansion and direction. The baseline versus prevalence and six feature additions versus the baseline, each for AUC and Brier loss. |
-| 02 | 70 | Five markets and seven models. Single-input and full fixed models versus prevalence, rolling and recalibrated models versus fixed, both metrics. The gold baseline replication is retained conservatively. |
-| 03 | 40 | Four single-input models versus the full fixed fit on five instruments, for AUC and Brier loss. The rolling comparisons above are not repeated. |
-| 04 | 18 | Model and static hour precision versus the full base rate at 10%, 20% and 30% for the three reviewed markets. These are the same null hypotheses as lift equal to one. |
-| 05–07 | 54 | Precision and recall at three sizes for three instruments, model versus hour, event day and release timing. |
-| 08 | 24 | Per instrument, non-event AUC versus 0.5 and seven precision comparisons versus non-event prevalence. Includes three reranked buckets, three intersections and the frozen cutoff. |
-| 09 | 12 | Three instruments, two calendar exclusions, model versus hour on exactly matched hours for AUC and top-decile precision. |
+| 01 | 28 | Gold expansion and direction. Baseline against prevalence, then six additions against baseline, each for AUC and Brier loss. |
+| 02 | 70 | Five markets and seven models, two metrics. Single-input and full fits against prevalence, rolling and recalibrated fits against fixed. Includes the gold baseline replication. |
+| 03 | 40 | Four single-input designs against the fixed full model on five instruments, two metrics. |
+| 04 | 18 | Model and hour-only precision against prevalence at three bucket sizes for three instruments. |
+| 05–07 | 54 | Precision and recall at three bucket sizes for three instruments against hour, event-day and release-timing benchmarks. |
+| 08 | 24 | For each of three markets, non-event AUC against chance plus seven precision contrasts against non-event prevalence. |
+| 09 | 12 | Three markets, two calendar screens, two metrics on matched hours against the unsplit hour-of-week benchmark. |
+| Total | **246** | **49 original one-sided AUC randomizations and 197 reconstructed two-sided week-based tests.** |
 
-All 49 original one-sided AUC p-values are preserved. The remaining 197 comparisons use approximate two-sided delete-week jackknife t tests reconstructed from paired predictions. The number of ISO weeks can overstate effective information for a sparse selection. Results are conditional on the observed rankings and repeated hours can describe one price move. Previous max-statistic results are preserved in a separate column. The Holm step-down uses the unadjusted p-values once. At 5%, 90 contrasts pass the numerical cutoff, including both directions of effect across the collection. Zero of the 12 new contrasts do. A small adjusted p-value does not imply a better model when the sign favors its comparator.
+The count covers recoverable 2025 contrasts. Descriptive summaries, equivalent displays, self-comparisons, case inspections and planning projections have no extra comparison p-value. Unrelated studies, other calendar years and prospective data are outside the inventory. Undocumented choices cannot be counted. Dependent hours and common market moves also limit what the count tells us.
 
-The historical reviews also tabulated single estimates and distributions without a specified null. These include calibration, counts, data coverage, static training support, category shares, event concentration, move percentiles, spreads and ratios, direction, continuation, calendar frequency and blind-review case inspections. They have no unique comparison p-value. Repeated charts, constant self-differences, equivalent transformations and the same result displayed in multiple reviews do not create extra tests. No deleted experiments or undocumented prior choices can be recovered from this inventory.
-
-Effects in the CSV use 0–1 units. Positive values favor the named method. Brier reduction is reference loss minus method loss. Both scores are always computed on the same supported hours for the new comparisons. The percentile intervals are unadjusted. The p-values and intervals use different resampling approximations.
+The [methods](scope.md) explain the calculation. The displayed ledger preserves the original IDs, effect signs, raw and adjusted values and omits the old binary verdict column. Positive effects favor the named method. Brier reduction equals reference loss minus method loss. Effects are in 0–1 units. Historical intervals and adjusted p-values come from different calculations.

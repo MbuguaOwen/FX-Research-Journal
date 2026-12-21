@@ -23,6 +23,13 @@ data/*
 !data/timing_2024.csv
 !data/comparison_inventory.md
 !data/scope.md
+!data/PROTOCOL_COPRIMARY_V3.md
+!data/broad_timing_2024.csv
+!data/broad_calendar_2024.csv
+!data/power_2025.csv
+!data/POWER_NOTE.md
+!data/proposal_manifest.json
+!data/planning_checks.json
 **/.env*
 **/local.js
 **/private/

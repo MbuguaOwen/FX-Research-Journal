@@ -1,0 +1,117 @@
+release,local,timezone,utc,source,additional_source
+ISM manufacturing,2024-01-03T10:00:00-05:00,America/New_York,2024-01-03T15:00:00+00:00,https://www.ismworld.org/supply-management-news-and-reports/reports/rob-report-calendar/,https://www.prnewswire.com/news-releases/manufacturing-pmi-at-47-4-december-2023-manufacturing-ism-report-on-business-302024715.html
+Canadian jobs,2024-01-05T08:30:00-05:00,America/Toronto,2024-01-05T13:30:00+00:00,https://www150.statcan.gc.ca/n1/daily-quotidien/240105/dq240105a-eng.htm,
+payrolls,2024-01-05T08:30:00-05:00,America/New_York,2024-01-05T13:30:00+00:00,https://www.bls.gov/schedule/2024/,
+ISM services,2024-01-05T10:00:00-05:00,America/New_York,2024-01-05T15:00:00+00:00,https://www.ismworld.org/supply-management-news-and-reports/reports/rob-report-calendar/,https://www.prnewswire.com/news-releases/services-pmi-at-50-6-december-2023-services-ism-report-on-business-302026587.html
+CPI,2024-01-11T08:30:00-05:00,America/New_York,2024-01-11T13:30:00+00:00,https://www.bls.gov/schedule/2024/,
+Canadian CPI,2024-01-16T08:30:00-05:00,America/Toronto,2024-01-16T13:30:00+00:00,https://www150.statcan.gc.ca/n1/daily-quotidien/240116/dq240116a-eng.htm,
+US advance retail sales,2024-01-17T08:30:00-05:00,America/New_York,2024-01-17T13:30:00+00:00,https://www.census.gov/economic-indicators/calendar-listview-2024.html,
+BoC rate decision,2024-01-24T09:45:00-05:00,America/Toronto,2024-01-24T14:45:00+00:00,https://www.bankofcanada.ca/2023/07/2024-schedule-policy-interest-rate-announcements-major-publications/,https://www.bankofcanada.ca/2023/12/bank-canada-announces-changes-communications-interest-rate-decisions/
+ECB rate decision,2024-01-25T14:15:00+01:00,Europe/Berlin,2024-01-25T13:15:00+00:00,https://www.ecb.europa.eu/press/tvservices/webcast/html/index.en.html,https://www.ecb.europa.eu/press/govcdec/mopo/html/index.en.html
+FOMC,2024-01-31T14:00:00-05:00,America/New_York,2024-01-31T19:00:00+00:00,https://www.federalreserve.gov/newsevents/pressreleases/monetary20230623a.htm,
+BoE rate decision,2024-02-01T12:00:00+00:00,Europe/London,2024-02-01T12:00:00+00:00,https://www.bankofengland.co.uk/news/2023/september/mpc-confirmed-dates-for-2024,https://www.bankofengland.co.uk/monetary-policy
+ISM manufacturing,2024-02-01T10:00:00-05:00,America/New_York,2024-02-01T15:00:00+00:00,https://www.ismworld.org/supply-management-news-and-reports/reports/rob-report-calendar/,
+payrolls,2024-02-02T08:30:00-05:00,America/New_York,2024-02-02T13:30:00+00:00,https://www.bls.gov/schedule/2024/,
+ISM services,2024-02-05T10:00:00-05:00,America/New_York,2024-02-05T15:00:00+00:00,https://www.ismworld.org/supply-management-news-and-reports/reports/rob-report-calendar/,
+Canadian jobs,2024-02-09T08:30:00-05:00,America/Toronto,2024-02-09T13:30:00+00:00,https://www150.statcan.gc.ca/n1/daily-quotidien/240209/dq240209a-eng.htm,
+CPI,2024-02-13T08:30:00-05:00,America/New_York,2024-02-13T13:30:00+00:00,https://www.bls.gov/schedule/2024/,
+US advance retail sales,2024-02-15T08:30:00-05:00,America/New_York,2024-02-15T13:30:00+00:00,https://www.census.gov/economic-indicators/calendar-listview-2024.html,
+Canadian CPI,2024-02-20T08:30:00-05:00,America/Toronto,2024-02-20T13:30:00+00:00,https://www150.statcan.gc.ca/n1/daily-quotidien/240220/dq240220a-eng.htm,
+ISM manufacturing,2024-03-01T10:00:00-05:00,America/New_York,2024-03-01T15:00:00+00:00,https://www.ismworld.org/supply-management-news-and-reports/reports/rob-report-calendar/,
+ISM services,2024-03-05T10:00:00-05:00,America/New_York,2024-03-05T15:00:00+00:00,https://www.ismworld.org/supply-management-news-and-reports/reports/rob-report-calendar/,
+BoC rate decision,2024-03-06T09:45:00-05:00,America/Toronto,2024-03-06T14:45:00+00:00,https://www.bankofcanada.ca/2023/07/2024-schedule-policy-interest-rate-announcements-major-publications/,https://www.bankofcanada.ca/2023/12/bank-canada-announces-changes-communications-interest-rate-decisions/
+ECB rate decision,2024-03-07T14:15:00+01:00,Europe/Berlin,2024-03-07T13:15:00+00:00,https://www.ecb.europa.eu/press/tvservices/webcast/html/index.en.html,https://www.ecb.europa.eu/press/govcdec/mopo/html/index.en.html
+Canadian jobs,2024-03-08T08:30:00-05:00,America/Toronto,2024-03-08T13:30:00+00:00,https://www150.statcan.gc.ca/n1/daily-quotidien/240308/dq240308a-eng.htm,
+payrolls,2024-03-08T08:30:00-05:00,America/New_York,2024-03-08T13:30:00+00:00,https://www.bls.gov/schedule/2024/,
+CPI,2024-03-12T08:30:00-04:00,America/New_York,2024-03-12T12:30:00+00:00,https://www.bls.gov/schedule/2024/,
+US advance retail sales,2024-03-14T08:30:00-04:00,America/New_York,2024-03-14T12:30:00+00:00,https://www.census.gov/economic-indicators/calendar-listview-2024.html,
+Canadian CPI,2024-03-19T08:30:00-04:00,America/Toronto,2024-03-19T12:30:00+00:00,https://www150.statcan.gc.ca/n1/daily-quotidien/240319/dq240319a-eng.htm,
+FOMC,2024-03-20T14:00:00-04:00,America/New_York,2024-03-20T18:00:00+00:00,https://www.federalreserve.gov/newsevents/pressreleases/monetary20230623a.htm,
+BoE rate decision,2024-03-21T12:00:00+00:00,Europe/London,2024-03-21T12:00:00+00:00,https://www.bankofengland.co.uk/news/2023/september/mpc-confirmed-dates-for-2024,https://www.bankofengland.co.uk/monetary-policy
+ISM manufacturing,2024-04-01T10:00:00-04:00,America/New_York,2024-04-01T14:00:00+00:00,https://www.ismworld.org/supply-management-news-and-reports/reports/rob-report-calendar/,
+ISM services,2024-04-03T10:00:00-04:00,America/New_York,2024-04-03T14:00:00+00:00,https://www.ismworld.org/supply-management-news-and-reports/reports/rob-report-calendar/,
+Canadian jobs,2024-04-05T08:30:00-04:00,America/Toronto,2024-04-05T12:30:00+00:00,https://www150.statcan.gc.ca/n1/daily-quotidien/240405/dq240405a-eng.htm,
+payrolls,2024-04-05T08:30:00-04:00,America/New_York,2024-04-05T12:30:00+00:00,https://www.bls.gov/schedule/2024/,
+CPI,2024-04-10T08:30:00-04:00,America/New_York,2024-04-10T12:30:00+00:00,https://www.bls.gov/schedule/2024/,
+BoC rate decision,2024-04-10T09:45:00-04:00,America/Toronto,2024-04-10T13:45:00+00:00,https://www.bankofcanada.ca/2023/07/2024-schedule-policy-interest-rate-announcements-major-publications/,https://www.bankofcanada.ca/2023/12/bank-canada-announces-changes-communications-interest-rate-decisions/
+ECB rate decision,2024-04-11T14:15:00+02:00,Europe/Berlin,2024-04-11T12:15:00+00:00,https://www.ecb.europa.eu/press/tvservices/webcast/html/index.en.html,https://www.ecb.europa.eu/press/govcdec/mopo/html/index.en.html
+US advance retail sales,2024-04-15T08:30:00-04:00,America/New_York,2024-04-15T12:30:00+00:00,https://www.census.gov/economic-indicators/calendar-listview-2024.html,
+Canadian CPI,2024-04-16T08:30:00-04:00,America/Toronto,2024-04-16T12:30:00+00:00,https://www150.statcan.gc.ca/n1/daily-quotidien/240416/dq240416a-eng.htm,
+ISM manufacturing,2024-05-01T10:00:00-04:00,America/New_York,2024-05-01T14:00:00+00:00,https://www.ismworld.org/supply-management-news-and-reports/reports/rob-report-calendar/,
+FOMC,2024-05-01T14:00:00-04:00,America/New_York,2024-05-01T18:00:00+00:00,https://www.federalreserve.gov/newsevents/pressreleases/monetary20230623a.htm,
+payrolls,2024-05-03T08:30:00-04:00,America/New_York,2024-05-03T12:30:00+00:00,https://www.bls.gov/schedule/2024/,
+ISM services,2024-05-03T10:00:00-04:00,America/New_York,2024-05-03T14:00:00+00:00,https://www.ismworld.org/supply-management-news-and-reports/reports/rob-report-calendar/,
+BoE rate decision,2024-05-09T12:00:00+01:00,Europe/London,2024-05-09T11:00:00+00:00,https://www.bankofengland.co.uk/news/2023/september/mpc-confirmed-dates-for-2024,https://www.bankofengland.co.uk/monetary-policy
+Canadian jobs,2024-05-10T08:30:00-04:00,America/Toronto,2024-05-10T12:30:00+00:00,https://www150.statcan.gc.ca/n1/daily-quotidien/240510/dq240510a-eng.htm,
+CPI,2024-05-15T08:30:00-04:00,America/New_York,2024-05-15T12:30:00+00:00,https://www.bls.gov/schedule/2024/,
+US advance retail sales,2024-05-15T08:30:00-04:00,America/New_York,2024-05-15T12:30:00+00:00,https://www.census.gov/economic-indicators/calendar-listview-2024.html,
+Canadian CPI,2024-05-21T08:30:00-04:00,America/Toronto,2024-05-21T12:30:00+00:00,https://www150.statcan.gc.ca/n1/daily-quotidien/240521/dq240521a-eng.htm,
+ISM manufacturing,2024-06-03T10:00:00-04:00,America/New_York,2024-06-03T14:00:00+00:00,https://www.ismworld.org/supply-management-news-and-reports/reports/rob-report-calendar/,
+BoC rate decision,2024-06-05T09:45:00-04:00,America/Toronto,2024-06-05T13:45:00+00:00,https://www.bankofcanada.ca/2023/07/2024-schedule-policy-interest-rate-announcements-major-publications/,https://www.bankofcanada.ca/2023/12/bank-canada-announces-changes-communications-interest-rate-decisions/
+ISM services,2024-06-05T10:00:00-04:00,America/New_York,2024-06-05T14:00:00+00:00,https://www.ismworld.org/supply-management-news-and-reports/reports/rob-report-calendar/,
+ECB rate decision,2024-06-06T14:15:00+02:00,Europe/Berlin,2024-06-06T12:15:00+00:00,https://www.ecb.europa.eu/press/tvservices/webcast/html/index.en.html,https://www.ecb.europa.eu/press/govcdec/mopo/html/index.en.html
+Canadian jobs,2024-06-07T08:30:00-04:00,America/Toronto,2024-06-07T12:30:00+00:00,https://www150.statcan.gc.ca/n1/daily-quotidien/240607/dq240607a-eng.htm,
+payrolls,2024-06-07T08:30:00-04:00,America/New_York,2024-06-07T12:30:00+00:00,https://www.bls.gov/schedule/2024/,
+CPI,2024-06-12T08:30:00-04:00,America/New_York,2024-06-12T12:30:00+00:00,https://www.bls.gov/schedule/2024/,
+FOMC,2024-06-12T14:00:00-04:00,America/New_York,2024-06-12T18:00:00+00:00,https://www.federalreserve.gov/newsevents/pressreleases/monetary20230623a.htm,
+US advance retail sales,2024-06-18T08:30:00-04:00,America/New_York,2024-06-18T12:30:00+00:00,https://www.census.gov/economic-indicators/calendar-listview-2024.html,
+BoE rate decision,2024-06-20T12:00:00+01:00,Europe/London,2024-06-20T11:00:00+00:00,https://www.bankofengland.co.uk/news/2023/september/mpc-confirmed-dates-for-2024,https://www.bankofengland.co.uk/monetary-policy
+Canadian CPI,2024-06-25T08:30:00-04:00,America/Toronto,2024-06-25T12:30:00+00:00,https://www150.statcan.gc.ca/n1/daily-quotidien/240625/dq240625a-eng.htm,
+ISM manufacturing,2024-07-01T10:00:00-04:00,America/New_York,2024-07-01T14:00:00+00:00,https://www.ismworld.org/supply-management-news-and-reports/reports/rob-report-calendar/,
+ISM services,2024-07-03T10:00:00-04:00,America/New_York,2024-07-03T14:00:00+00:00,https://www.ismworld.org/supply-management-news-and-reports/reports/rob-report-calendar/,
+Canadian jobs,2024-07-05T08:30:00-04:00,America/Toronto,2024-07-05T12:30:00+00:00,https://www150.statcan.gc.ca/n1/daily-quotidien/240705/dq240705a-eng.htm,
+payrolls,2024-07-05T08:30:00-04:00,America/New_York,2024-07-05T12:30:00+00:00,https://www.bls.gov/schedule/2024/,
+CPI,2024-07-11T08:30:00-04:00,America/New_York,2024-07-11T12:30:00+00:00,https://www.bls.gov/schedule/2024/,
+Canadian CPI,2024-07-16T08:30:00-04:00,America/Toronto,2024-07-16T12:30:00+00:00,https://www150.statcan.gc.ca/n1/daily-quotidien/240716/dq240716a-eng.htm,
+US advance retail sales,2024-07-16T08:30:00-04:00,America/New_York,2024-07-16T12:30:00+00:00,https://www.census.gov/economic-indicators/calendar-listview-2024.html,
+ECB rate decision,2024-07-18T14:15:00+02:00,Europe/Berlin,2024-07-18T12:15:00+00:00,https://www.ecb.europa.eu/press/tvservices/webcast/html/index.en.html,https://www.ecb.europa.eu/press/govcdec/mopo/html/index.en.html
+BoC rate decision,2024-07-24T09:45:00-04:00,America/Toronto,2024-07-24T13:45:00+00:00,https://www.bankofcanada.ca/2023/07/2024-schedule-policy-interest-rate-announcements-major-publications/,https://www.bankofcanada.ca/2023/12/bank-canada-announces-changes-communications-interest-rate-decisions/
+FOMC,2024-07-31T14:00:00-04:00,America/New_York,2024-07-31T18:00:00+00:00,https://www.federalreserve.gov/newsevents/pressreleases/monetary20230623a.htm,
+BoE rate decision,2024-08-01T12:00:00+01:00,Europe/London,2024-08-01T11:00:00+00:00,https://www.bankofengland.co.uk/news/2023/september/mpc-confirmed-dates-for-2024,https://www.bankofengland.co.uk/monetary-policy
+ISM manufacturing,2024-08-01T10:00:00-04:00,America/New_York,2024-08-01T14:00:00+00:00,https://www.ismworld.org/supply-management-news-and-reports/reports/rob-report-calendar/,
+payrolls,2024-08-02T08:30:00-04:00,America/New_York,2024-08-02T12:30:00+00:00,https://www.bls.gov/schedule/2024/,
+ISM services,2024-08-05T10:00:00-04:00,America/New_York,2024-08-05T14:00:00+00:00,https://www.ismworld.org/supply-management-news-and-reports/reports/rob-report-calendar/,
+Canadian jobs,2024-08-09T08:30:00-04:00,America/Toronto,2024-08-09T12:30:00+00:00,https://www150.statcan.gc.ca/n1/daily-quotidien/240809/dq240809a-eng.htm,
+CPI,2024-08-14T08:30:00-04:00,America/New_York,2024-08-14T12:30:00+00:00,https://www.bls.gov/schedule/2024/,
+US advance retail sales,2024-08-15T08:30:00-04:00,America/New_York,2024-08-15T12:30:00+00:00,https://www.census.gov/economic-indicators/calendar-listview-2024.html,
+Canadian CPI,2024-08-20T08:30:00-04:00,America/Toronto,2024-08-20T12:30:00+00:00,https://www150.statcan.gc.ca/n1/daily-quotidien/240820/dq240820a-eng.htm,
+ISM manufacturing,2024-09-03T10:00:00-04:00,America/New_York,2024-09-03T14:00:00+00:00,https://www.ismworld.org/supply-management-news-and-reports/reports/rob-report-calendar/,
+BoC rate decision,2024-09-04T09:45:00-04:00,America/Toronto,2024-09-04T13:45:00+00:00,https://www.bankofcanada.ca/2023/07/2024-schedule-policy-interest-rate-announcements-major-publications/,https://www.bankofcanada.ca/2023/12/bank-canada-announces-changes-communications-interest-rate-decisions/
+ISM services,2024-09-05T10:00:00-04:00,America/New_York,2024-09-05T14:00:00+00:00,https://www.ismworld.org/supply-management-news-and-reports/reports/rob-report-calendar/,
+Canadian jobs,2024-09-06T08:30:00-04:00,America/Toronto,2024-09-06T12:30:00+00:00,https://www150.statcan.gc.ca/n1/daily-quotidien/240906/dq240906a-eng.htm,
+payrolls,2024-09-06T08:30:00-04:00,America/New_York,2024-09-06T12:30:00+00:00,https://www.bls.gov/schedule/2024/,
+CPI,2024-09-11T08:30:00-04:00,America/New_York,2024-09-11T12:30:00+00:00,https://www.bls.gov/schedule/2024/,
+ECB rate decision,2024-09-12T14:15:00+02:00,Europe/Berlin,2024-09-12T12:15:00+00:00,https://www.ecb.europa.eu/press/tvservices/webcast/html/index.en.html,https://www.ecb.europa.eu/press/govcdec/mopo/html/index.en.html
+Canadian CPI,2024-09-17T08:30:00-04:00,America/Toronto,2024-09-17T12:30:00+00:00,https://www150.statcan.gc.ca/n1/daily-quotidien/240917/dq240917a-eng.htm,
+US advance retail sales,2024-09-17T08:30:00-04:00,America/New_York,2024-09-17T12:30:00+00:00,https://www.census.gov/economic-indicators/calendar-listview-2024.html,
+FOMC,2024-09-18T14:00:00-04:00,America/New_York,2024-09-18T18:00:00+00:00,https://www.federalreserve.gov/newsevents/pressreleases/monetary20230623a.htm,
+BoE rate decision,2024-09-19T12:00:00+01:00,Europe/London,2024-09-19T11:00:00+00:00,https://www.bankofengland.co.uk/news/2023/september/mpc-confirmed-dates-for-2024,https://www.bankofengland.co.uk/monetary-policy
+ISM manufacturing,2024-10-01T10:00:00-04:00,America/New_York,2024-10-01T14:00:00+00:00,https://www.ismworld.org/supply-management-news-and-reports/reports/rob-report-calendar/,
+ISM services,2024-10-03T10:00:00-04:00,America/New_York,2024-10-03T14:00:00+00:00,https://www.ismworld.org/supply-management-news-and-reports/reports/rob-report-calendar/,
+payrolls,2024-10-04T08:30:00-04:00,America/New_York,2024-10-04T12:30:00+00:00,https://www.bls.gov/schedule/2024/,
+CPI,2024-10-10T08:30:00-04:00,America/New_York,2024-10-10T12:30:00+00:00,https://www.bls.gov/schedule/2024/,
+Canadian jobs,2024-10-11T08:30:00-04:00,America/Toronto,2024-10-11T12:30:00+00:00,https://www150.statcan.gc.ca/n1/daily-quotidien/241011/dq241011a-eng.htm,
+Canadian CPI,2024-10-15T08:30:00-04:00,America/Toronto,2024-10-15T12:30:00+00:00,https://www150.statcan.gc.ca/n1/daily-quotidien/241015/dq241015a-eng.htm,
+ECB rate decision,2024-10-17T14:15:00+02:00,Europe/Berlin,2024-10-17T12:15:00+00:00,https://www.ecb.europa.eu/press/tvservices/webcast/html/index.en.html,https://www.ecb.europa.eu/press/govcdec/mopo/html/index.en.html
+US advance retail sales,2024-10-17T08:30:00-04:00,America/New_York,2024-10-17T12:30:00+00:00,https://www.census.gov/economic-indicators/calendar-listview-2024.html,
+BoC rate decision,2024-10-23T09:45:00-04:00,America/Toronto,2024-10-23T13:45:00+00:00,https://www.bankofcanada.ca/2023/07/2024-schedule-policy-interest-rate-announcements-major-publications/,https://www.bankofcanada.ca/2023/12/bank-canada-announces-changes-communications-interest-rate-decisions/
+payrolls,2024-11-01T08:30:00-04:00,America/New_York,2024-11-01T12:30:00+00:00,https://www.bls.gov/schedule/2024/,
+ISM manufacturing,2024-11-01T10:00:00-04:00,America/New_York,2024-11-01T14:00:00+00:00,https://www.ismworld.org/supply-management-news-and-reports/reports/rob-report-calendar/,
+ISM services,2024-11-05T10:00:00-05:00,America/New_York,2024-11-05T15:00:00+00:00,https://www.ismworld.org/supply-management-news-and-reports/reports/rob-report-calendar/,
+BoE rate decision,2024-11-07T12:00:00+00:00,Europe/London,2024-11-07T12:00:00+00:00,https://www.bankofengland.co.uk/news/2023/september/mpc-confirmed-dates-for-2024,https://www.bankofengland.co.uk/monetary-policy
+FOMC,2024-11-07T14:00:00-05:00,America/New_York,2024-11-07T19:00:00+00:00,https://www.federalreserve.gov/newsevents/pressreleases/monetary20230623a.htm,
+Canadian jobs,2024-11-08T08:30:00-05:00,America/Toronto,2024-11-08T13:30:00+00:00,https://www150.statcan.gc.ca/n1/daily-quotidien/241108/dq241108a-eng.htm,
+CPI,2024-11-13T08:30:00-05:00,America/New_York,2024-11-13T13:30:00+00:00,https://www.bls.gov/schedule/2024/,
+US advance retail sales,2024-11-15T08:30:00-05:00,America/New_York,2024-11-15T13:30:00+00:00,https://www.census.gov/economic-indicators/calendar-listview-2024.html,
+Canadian CPI,2024-11-19T08:30:00-05:00,America/Toronto,2024-11-19T13:30:00+00:00,https://www150.statcan.gc.ca/n1/daily-quotidien/241119/dq241119a-eng.htm,
+ISM manufacturing,2024-12-02T10:00:00-05:00,America/New_York,2024-12-02T15:00:00+00:00,https://www.ismworld.org/supply-management-news-and-reports/reports/rob-report-calendar/,
+ISM services,2024-12-04T10:00:00-05:00,America/New_York,2024-12-04T15:00:00+00:00,https://www.ismworld.org/supply-management-news-and-reports/reports/rob-report-calendar/,
+Canadian jobs,2024-12-06T08:30:00-05:00,America/Toronto,2024-12-06T13:30:00+00:00,https://www150.statcan.gc.ca/n1/daily-quotidien/241206/dq241206a-eng.htm,
+payrolls,2024-12-06T08:30:00-05:00,America/New_York,2024-12-06T13:30:00+00:00,https://www.bls.gov/schedule/2024/,
+CPI,2024-12-11T08:30:00-05:00,America/New_York,2024-12-11T13:30:00+00:00,https://www.bls.gov/schedule/2024/,
+BoC rate decision,2024-12-11T09:45:00-05:00,America/Toronto,2024-12-11T14:45:00+00:00,https://www.bankofcanada.ca/2023/07/2024-schedule-policy-interest-rate-announcements-major-publications/,https://www.bankofcanada.ca/2023/12/bank-canada-announces-changes-communications-interest-rate-decisions/
+ECB rate decision,2024-12-12T14:15:00+01:00,Europe/Berlin,2024-12-12T13:15:00+00:00,https://www.ecb.europa.eu/press/tvservices/webcast/html/index.en.html,https://www.ecb.europa.eu/press/govcdec/mopo/html/index.en.html
+Canadian CPI,2024-12-17T08:30:00-05:00,America/Toronto,2024-12-17T13:30:00+00:00,https://www150.statcan.gc.ca/n1/daily-quotidien/241217/dq241217a-eng.htm,
+US advance retail sales,2024-12-17T08:30:00-05:00,America/New_York,2024-12-17T13:30:00+00:00,https://www.census.gov/economic-indicators/calendar-listview-2024.html,
+FOMC,2024-12-18T14:00:00-05:00,America/New_York,2024-12-18T19:00:00+00:00,https://www.federalreserve.gov/newsevents/pressreleases/monetary20230623a.htm,
+BoE rate decision,2024-12-19T12:00:00+00:00,Europe/London,2024-12-19T12:00:00+00:00,https://www.bankofengland.co.uk/news/2023/september/mpc-confirmed-dates-for-2024,https://www.bankofengland.co.uk/monetary-policy

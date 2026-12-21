@@ -1,0 +1,31 @@
+{
+  "purpose": "Draft identity for review only. No trial registration or authorization.",
+  "prepared_at_eat": "2026-12-21T12:22:44+03:00",
+  "prepared_at_utc": "2026-12-21T09:22:44+00:00",
+  "trial": "ON HOLD",
+  "v2_status": "UNAPPROVED",
+  "v2_sha256": "ed9a68b56db4550b13b155331dd16a7b9dfba79fa9a076b87e4b7bf5f0776d4d",
+  "v3_status": "UNAPPROVED",
+  "document": "PROTOCOL_COPRIMARY_V3.md",
+  "v3_sha256": "5ed4a9bfc3601a78c68d9110f87881ac3fbd06d5e0b06a4f1296d1e30efbbf26",
+  "approval_received": false,
+  "applied": false,
+  "prospective_calendar": "Not registered. Verify all eleven release categories over the full trial period before any start.",
+  "history": "246 exploratory disclosures. No decision authority.",
+  "artifacts": {
+    "broad_calendar_2024.csv": "f74c24561c9e3d0104f50fc97ff98aaa1f38702ce2236155f231c6b72619dba5",
+    "broad_timing_2024.csv": "1f59043557f653b6e38df49083355f033212c3ec9fcd8c752c17d2bd0f49d33d",
+    "comparison_inventory.md": "82e1c9740aa358ee862af6b23006199c95d98dab9da8ee69c25557bffab689f1",
+    "comparisons_holm.csv": "9e71a274374e4127d997e652a4c051ead5a8661775861e68135a84e73dcf61a6",
+    "non_event_comparison.csv": "b4938b5342a07073647114350dfd9729804432521ec29d287fc0d4692a0f2a7f",
+    "planning.py": "c31ca0005f2d582c790d7c7d00769f94b00ab6d9ee8784a24933e3eee3d374f1",
+    "planning_checks.json": "b7ef3110b8e86a427ff38f7e2a4dadfd74f229da24dba0cbd0fb5f7b7749c5c4",
+    "power_2025.csv": "934e333e5eca871322d71c85588fe886801115825b8dc65040a86e59e3708831",
+    "POWER_NOTE.md": "ecb1cd330288cb675055d9762950a599f6cfd584a43e59533f3ef9644d5dabb9",
+    "PROTOCOL_COPRIMARY_V3.md": "5ed4a9bfc3601a78c68d9110f87881ac3fbd06d5e0b06a4f1296d1e30efbbf26",
+    "PROTOCOL_USDCAD_V2.md": "ed9a68b56db4550b13b155331dd16a7b9dfba79fa9a076b87e4b7bf5f0776d4d",
+    "release_calendar.csv": "3d4a8e4cfb9117299a76528637b316a28a6a1eaf12042c5531c02108fd9fb0dd",
+    "scope.md": "228df20eb587e4ead86ad212adb78f84847a3400ccdd09d64706e3d303e4be14",
+    "timing_2024.csv": "68ea3b01dc5699d90ee36bca86299fad87f2efa4e260922fe38ccf4574adbd42"
+  }
+}

@@ -11,7 +11,7 @@ const badge=(v,cl='')=>'<span class="badge '+cl+'">'+esc(v)+'</span>';
 const options=(arr)=>arr.map(k=>'<option>'+esc(k)+'</option>').join('');
 const sel=(key,arr,label)=>'<select id="'+key+'" aria-label="'+label+'">'+options(arr)+'</select>';
 const market=['USD/CAD','EUR/USD','XAU/USD'],toSym=s=>s.replace('/','');
-const names={'overview':'Overview','results':'Calendar study','tests':'Comparison ledger','archive':'Research archive','ops':'Operations','protocol':'Protocol'};
+const names={'overview':'Overview','results':'Calendar study','tests':'Exploration ledger','archive':'Research archive','ops':'Operations','protocol':'Protocol'};
 function route(){
  let key=location.hash.slice(1);if(!Object.hasOwn(names,key))key='overview';
  all('.page').forEach(p=>p.hidden=p.id!==key);
@@ -25,12 +25,12 @@ function overview(){
  const values=H.months.filter(r=>r.instrument===toSym(chosen)).sort((a,b)=>a.month_utc.localeCompare(b.month_utc)),max=Math.max(...values.map(m=>+m.alerts));
  const bars='<div class="timeline" role="img" aria-label="2025 qualifying forecast counts by month">'+values.map((m,i)=>'<div class="month" title="'+m.month_utc+' · '+m.alerts+' of '+m.eligible_hours+'"><div class="column">'+m.alerts+'<i style="height:'+Math.round(m.alerts/max*136)+'px"></i></div><span>'+('Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[i])+'</span></div>').join('')+'</div>';
  const q=H.paired.filter(r=>r.screen==='extended'&&r.metric==='AUC');
- id('overview').innerHTML=tiles([['Trial clock',x?esc(x.trial):'Unapplied','Approval required for v2'],['2025 paired hours',num(v.paired),chosen+' · extended exclusions'],['Model AUC',fmt(v.model),'Hour baseline '+fmt(v.benchmark)],['Holm checks','0 / 12','New contrasts below 5%']])+
+ id('overview').innerHTML=tiles([['Trial clock',x?esc(x.trial):'On hold','V2 and v3 unapproved'],['2025 paired hours',num(v.paired),chosen+' · extended exclusions'],['Model AUC',fmt(v.model),'Hour baseline '+fmt(v.benchmark)],['Exploration',num(H.family.length),'Historical comparisons']])+
  '<div class="twin">'+box('Historical threshold crossings',bars,'2025 · complete windows only. Each qualifying hour counts once. No notifications were sent.',sel('ticker',market,'Select market'))+
- box('Journal status','<div class="stack">'+(x?'<div>Minute recorder '+badge(x.monitor?'Healthy at check':'Check feed',x.monitor?'green':'amber')+'</div><div>Sealed archive '+badge(x.pending.length?x.pending.length+' files pending':'No current gaps',x.pending.length?'amber':'green')+'</div>':'<div>Published view '+badge('Historical only')+'</div>')+'<a href="#ops">Monitoring and history <span>→</span></a><a href="#archive">Previous research <span>→</span></a><a href="#protocol">Proposed protocol <span>→</span></a></div>','USD/CAD was chosen after inspecting 2025. It has no prospective validation yet.')+'</div>'+
+ box('Journal status','<div class="stack">'+(x?'<div>Minute recorder '+badge(x.monitor?'Healthy at check':'Check feed',x.monitor?'green':'amber')+'</div><div>Sealed archive '+badge(x.pending.length?x.pending.length+' files pending':'No current gaps',x.pending.length?'amber':'green')+'</div>':'<div>Published view '+badge('Historical only')+'</div>')+'<a href="#ops">Monitoring and history <span>→</span></a><a href="#archive">Previous research <span>→</span></a><a href="#protocol">Proposed protocol <span>→</span></a></div>','EUR/USD and USD/CAD were chosen after reviewing 2025. Both still need prospective evidence.')+'</div>'+
  box('Outside major releases',table('Market|Paired hours|Model AUC|Hour AUC|AUC difference|95% interval|Holm p',q.map(r=>[pair(r.instrument),num(r.paired),'<b>'+fmt(r.model)+'</b>',fmt(r.benchmark),signed(r.difference),fmt(r.difference_lo)+' to '+fmt(r.difference_hi),esc(pval(r.holm_p))]))+
  '<p>All three paired intervals include zero. The historical AUC includes substantial time-of-week information.</p>','The extended screen excludes eleven categories of scheduled releases and policy announcements.','<a href="#results">Detailed estimates →</a>')+
- '<div class="callout">The proposed primary comparison uses release timing on all eligible hours. The historical non-event screen below is a separate question.</div>';
+ '<div class="callout">These 2025 results use the original hour-only benchmark. <a href="#protocol">Draft v3</a> compares both FX pairs with a 2024 rate trained on non-release hours. The sole decision would be at week 24.</div>';
  id('ticker').value=chosen;id('ticker').onchange=e=>{chosen=e.target.value;overview()};
 }
 const signed=(z,k=3)=>(+z>0?'+':'')+fmt(z,k);
@@ -46,15 +46,15 @@ function resultPanel(){
  const dates=H.releases.map(r=>[esc(r.release),esc(r.screen),r.utc.slice(0,10),r.utc.slice(11,16),r.eat.slice(11,16),'<a href="'+esc(r.source)+'" rel="noreferrer" target="_blank">Official source</a>']);
  id('results').innerHTML=box('2025 exclusion rules','<div class="filters"><button id="core" class="'+(screen==='core'?'active':'')+'">Core releases</button><button id="extended" class="'+(screen==='extended'?'active':'')+'">Extended calendar</button></div><p>Exclude six-hour windows containing US payrolls, CPI or an FOMC decision.'+(screen==='extended'?' Also exclude ECB, BoE and BoC decisions, Canadian jobs and CPI, ISM manufacturing and services, and US advance retail sales.':'')+'</p><p class="muted">Frozen 2024 model and weekday-by-hour lookup. Both methods exclude the same 28 unsupported USD/CAD hours. The release time must fall at or after the start and before the end.</p>')+
  tab('AUC')+tab('precision')+box('Support and uncertainty',table('Market|Original|Event exclusions|No lookup|Matched|Top 10% each|Shared picks',a.filter(x=>x.metric==='AUC').map(x=>[pair(x.instrument),num(x.original),x.event_excluded,x.unsupported,num(x.paired),x.top_n,x.top_overlap]))+
- '<p class="muted">10,000 paired resamples of 53 ISO weeks. Intervals condition on the original ranking membership and are unadjusted. Holm uses raw test p-values across the complete family. Scheduled times include retrospective revisions.</p><details><summary>113 dated releases and official source links</summary>'+table('Category|Screen|Date|UTC|EAT|Reference',dates,'text')+'</details><div class="links"><a href="data/non_event_comparison.csv">All intervals</a><a href="data/release_calendar.csv">Calendar CSV</a><a href="data/scope.md">Methods</a></div>');
+ '<p class="muted">10,000 paired resamples of 53 ISO weeks. Intervals condition on the original ranking membership and are unadjusted. Holm values disclose historical exploration only. They do not decide the proposed trial. Scheduled times include retrospective revisions.</p><details><summary>113 dated releases and official source links</summary>'+table('Category|Screen|Date|UTC|EAT|Reference',dates,'text')+'</details><div class="links"><a href="data/non_event_comparison.csv">All intervals</a><a href="data/release_calendar.csv">Calendar CSV</a><a href="data/scope.md">Methods</a></div>');
  for(const k of ['core','extended'])id(k).onclick=()=>{screen=k;resultPanel()};
 }
 function comparisons(){
  const stages=[...new Set(H.family.map(r=>r.stage))].sort(),markets=[...new Set(H.family.map(r=>r.instrument))].sort();
- id('tests').innerHTML=box('246 exploratory comparisons','<p>49 original one-sided AUC randomization tests and 197 reconstructed, two-sided week-jackknife tests. Holm was applied once to the unadjusted p-values. An effect below zero favors the reference. Brier reduction is reference loss minus model loss.</p><div class="filters">'+sel('stage',['All stages',...stages],'Research stage')+sel('symbol',['All instruments',...markets],'Market')+sel('significance',['All results','Holm ≤ 0.05','Holm > 0.05'],'Holm decision')+'<input type="search" id="search" placeholder="Find method, metric or ID" aria-label="Search comparisons"></div><div id="records"></div><div class="links"><a href="data/comparisons_holm.csv" download>Full ledger</a><a href="data/comparison_inventory.md">Inventory and limits</a></div>');
+ id('tests').innerHTML=box('246 historical comparisons','<p>49 original one-sided AUC randomization tests and 197 reconstructed, two-sided week-jackknife tests. Holm was applied once to the unadjusted p-values. These numbers document prior exploration. No row qualifies a model or determines the trial decision. An effect below zero favors the reference. Brier reduction is reference loss minus model loss.</p><div class="filters">'+sel('stage',['All stages',...stages],'Research stage')+sel('symbol',['All instruments',...markets],'Market')+'<input type="search" id="search" placeholder="Find method, metric or ID" aria-label="Search comparisons"></div><div id="records"></div><div class="links"><a href="data/comparisons_holm.csv" download>Full ledger</a><a href="data/comparison_inventory.md">Inventory and limits</a></div>');
  function fill(){
- const spec=H.family.filter(r=>(id('stage').selectedIndex===0||r.stage===id('stage').value)&&(id('symbol').selectedIndex===0||r.instrument===id('symbol').value)&&(id('significance').selectedIndex===0||Number(r.reject_05)===2-id('significance').selectedIndex)&&Object.values(r).join(' ').toLowerCase().includes(id('search').value.trim().toLowerCase()));
- id('records').innerHTML='<p class="muted">'+spec.length+' shown · '+spec.filter(x=>x.reject_05==='1').length+' with Holm p ≤ 0.05. Filtering does not change the correction.</p>'+table('ID|Market|Stage|Metric|Method|Reference|Effect|Raw p|Holm p',spec.map(r=>[r.comparison_id,pair(r.instrument),esc(r.stage),esc(r.metric),esc(r.method)+'<span class="sub">'+esc(r.target)+'</span>',esc(r.reference),signed(r.effect,4),esc(pval(r.raw_p)),badge(pval(r.holm_p),r.reject_05==='1'?'green':'')]),'family');
+ const spec=H.family.filter(r=>(id('stage').selectedIndex===0||r.stage===id('stage').value)&&(id('symbol').selectedIndex===0||r.instrument===id('symbol').value)&&Object.values(r).join(' ').toLowerCase().includes(id('search').value.trim().toLowerCase()));
+ id('records').innerHTML='<p class="muted">'+spec.length+' of 246 shown. Filtering preserves the original adjustments.</p>'+table('ID|Market|Stage|Metric|Method|Reference|Effect|Raw p|Holm p',spec.map(r=>[r.comparison_id,pair(r.instrument),esc(r.stage),esc(r.metric),esc(r.method)+'<span class="sub">'+esc(r.target)+'</span>',esc(r.reference),signed(r.effect,4),esc(pval(r.raw_p)),esc(pval(r.holm_p))]),'family');
  }
  all('#tests select,#tests input').forEach(e=>e.oninput=fill);fill();
 }
@@ -82,11 +82,28 @@ function ops(){
  box('Recent local refreshes',table('Updated in EAT|Clock|Recorder|Pending files',x.healthHistory.slice().reverse().map(r=>[eat(r.time),esc(r.trial),r.monitor?'Healthy at check':'Check',r.pending.length])),'Up to 144 most recent local snapshots. The full activity log is in the research archive.');
 }
 function protocol(){
- id('protocol').innerHTML='<div class="callout">Proposed only. Approval of the exact hash is required. This page cannot start or change a trial.</div>'+
- box('USD/CAD · six-hour range expansion','<p>USD/CAD was selected after examining the 2025 evidence. EUR/USD and XAU/USD would be descriptive only. Only a new prospective sample could validate this choice.</p>'+
- table('Proposed rule|Specification',[['Primary','Model AUC minus the 2024 hour-of-week and release-timing AUC'],['Precision of estimate','Paired trading-day bootstrap · 10,000 draws · lower 95% bound above zero'],['Calibration','Slope 0.8–1.2 · weighted error ≤ 5 percentage points'],['Forecast uptime','At least 95% of scheduled hours'],['Secondary','Non-event windows only'],['Duration','12 weeks · one conditional extension to 24 weeks']],'text')+
- '<h3>Approval hash · SHA-256</h3><code class="hash">'+H.protocol+'</code><div class="links"><a href="data/PROTOCOL_USDCAD_V2.md">Complete proposal</a><a href="data/timing_2024.csv">Frozen timing table</a></div>')+
- box('Decision boundary','<p>Keep the current forecasts unchanged. The static comparator uses a single flag for a scheduled US payrolls, CPI or FOMC release within the following six hours. An empty timing cell uses its 2024 hour-of-week rate. The broader event list is an exploratory exclusion only.</p>');
+ const rows=['EURUSD','USDCAD','XAUUSD'].map(symbol=>{
+  const at=weeks=>H.power.find(r=>r.instrument===symbol&&+r.weeks===weeks);
+  const mid=at(24);
+  return [pair(symbol),symbol==='XAUUSD'?'Descriptive':'Co-primary',...([12,24,52].map(w=>fmt(at(w).day_block_se,5))),num(mid.expected_pairs),mid.approx_80pct_delta?fmt(mid.approx_80pct_delta,4):'N/A'];
+ });
+ id('protocol').innerHTML='<div class="callout"><strong>Trial on hold.</strong> V2 remains unapproved. V3 is a draft for review. Approval of this exact document and separate readiness checks are required. This journal has no activation controls.</div>'+
+ box('V3 \u00b7 EUR/USD and USD/CAD','<p>Both pairs were selected after reviewing 2025. XAU/USD is descriptive. The <a href="#tests">246 historical comparisons</a> disclose prior exploration. Their Holm values have no role in the prospective decision.</p>'+
+ table('Proposed rule|Specification',[
+ ['Primary sample','Complete six-hour windows with no covered release'],
+ ['Paired difference','Model AUC minus the 2024 weekday-hour and release-timing AUC'],
+ ['Uncertainty','10,000 paired trading-day draws per pair'],
+ ['Alpha','5% two-sided family, 2.5% two-sided for each pair'],
+ ['Joint decision','Both 1.25th percentile lower bounds must exceed zero'],
+ ['Calibration per pair','Slope 0.8 to 1.2 and error at most 5 percentage points'],
+ ['Uptime per pair','At least 95% of all scheduled hours'],
+ ['Week 12','Health checks only, no performance review'],
+ ['Week 24','Single binding decision, with no extension']],'text')+
+ '<h3>Proposed v3 SHA-256</h3><code class="hash">'+esc(H.protocol)+'</code><div class="links"><a href="data/PROTOCOL_COPRIMARY_V3.md">Read the full draft</a><a href="data/proposal_manifest.json">Check file hashes</a><a href="data/PROTOCOL_USDCAD_V2.md">Unapproved v2 archive</a></div>')+
+ box('Precision expected from the 2025 replay',table('Market|Role|12 wk SE|24 wk SE|52 wk SE|24 wk hours|80% gap at 24 wk',rows,'text')+
+ '<p>The last column estimates the AUC gap needed for 80% power on one pair, before calibration and uptime checks. Joint success requires both pairs. Week 52 is a planning illustration only.</p><div class="links"><a href="data/POWER_NOTE.md">Power note</a><a href="data/power_2025.csv">Estimates and seeds</a></div>','SE is the projected standard error of the paired AUC difference. Each estimate uses 20,000 whole-date resamples.')+
+ box('Which hours count?','<p>A release counts at the window start and up to, but excluding, the six-hour end. The benchmark uses the empirical rate for that weekday and hour, split by whether any of eleven covered releases is scheduled. Only the no-release group enters the primary analysis. The original three model flags stay unchanged.</p>'+
+ '<p>The prospective calendar still needs verification and a version hash covering the full 24 weeks. Historical timetables cannot authorize a start.</p><div class="links"><a href="data/broad_calendar_2024.csv">2024 calendar</a><a href="data/broad_timing_2024.csv">2024 timing rates</a><a href="data/release_calendar.csv">2025 planning calendar</a></div>');
 }
 function localRefresh(){
  if(!local)return;

@@ -1,0 +1,38 @@
+{
+  "note": "Planning only. No prospective observations.",
+  "counts": {
+    "EURUSD": {
+      "complete": 4199,
+      "covered": 551,
+      "outside_hours": 200,
+      "paired_hours": 3448,
+      "paired_dates": 260,
+      "iso_weeks": 53
+    },
+    "USDCAD": {
+      "complete": 4380,
+      "covered": 543,
+      "outside_hours": 96,
+      "no_reference": 28,
+      "paired_hours": 3713,
+      "paired_dates": 261,
+      "iso_weeks": 53
+    },
+    "XAUUSD": {
+      "complete": 4225,
+      "covered": 550,
+      "outside_hours": 49,
+      "paired_hours": 3626,
+      "paired_dates": 257,
+      "iso_weeks": 53
+    }
+  },
+  "coverage": "Both release flags supported for every originally scheduled slot.",
+  "independent_repetitions_verified": 18,
+  "files": {
+    "broad_calendar_2024.csv": "f74c24561c9e3d0104f50fc97ff98aaa1f38702ce2236155f231c6b72619dba5",
+    "broad_timing_2024.csv": "1f59043557f653b6e38df49083355f033212c3ec9fcd8c752c17d2bd0f49d33d",
+    "power_2025.csv": "934e333e5eca871322d71c85588fe886801115825b8dc65040a86e59e3708831",
+    "planning.py": "c31ca0005f2d582c790d7c7d00769f94b00ab6d9ee8784a24933e3eee3d374f1"
+  }
+}

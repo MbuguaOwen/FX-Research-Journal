@@ -2,3 +2,7 @@
 data/PROTOCOL_USDCAD_V2.md -text
 data/timing_2024.csv -text
 data/*.csv -text
+data/*.md -text
+data/*.json -text
+# The original Windows planning audit is hashed with CRLF line endings.
+data/planning_checks.json whitespace=cr-at-eol
