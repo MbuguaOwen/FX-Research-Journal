@@ -20,7 +20,9 @@ An open local journal checks the file every 15 seconds. The badge warns after th
 
 **Model notifications remain off.** The trial is held and the page reads no live forecast or result. A passive display for future, separately authorized notifications is disconnected. Its source is unset in this build. The draft protocol provides no permission for performance alerts. The display does not calculate market signals. Old messages never ring on first load.
 
-The historical list contains 759 hypothetical 2025 crossings with filters for EUR/USD, USD/CAD and XAU/USD. The 14–18 December 2026 replay had zero crossings across 693 forecasts. The archived table preserves the original hour benchmark. The CSV includes the retrospective calendar and no outcomes. To rebuild it from verified local history, run `python -B tools/alert_feed.py --history` on the research PC. Local files in `private/` stay outside Git. The hosted journal has no access to this computer.
+The signal list opens on November 2026 using the MT5 investor feed. Choose the 30 days ending 20 December, December through the 20th, or the 2025 Dukascopy archive in the period selector. The period is determined by the forecast start in EAT. For 2026 the two feeds are scored separately and the other feed is shown at the same start. **Save full period CSV** exports all crossings for the selected market, period and feed. Click a market count to filter, then click it again to clear.
+
+The monthly replay is a fixed retrospective reconstruction. The private monthly publisher checks all 5,040 hourly records, including 720 anchors from the previous December replay. It uses the original three scheduled releases, 2024 hour reference and full-precision cutoffs frozen on 20 December 2026. The December 14–18 subset had zero crossings across 693 forecasts. No trial results, outcomes or credentials are exported. The monthly build is separate from the 759-crossing 2025 archive. Run `python -B tools/alert_feed.py --history` to rebuild the 2025 archive only. Local files in `private/` stay outside Git. The hosted journal has no access to this computer.
 
 ## Working on the project
 

@@ -48,6 +48,24 @@ footer{margin-top:19px;padding:0 2px}
 #noticeToast div{display:grid;gap:4px;flex:1}#noticeToast small{color:#94ebd6;text-transform:uppercase}#toastStamp{font-size:12px;color:#c1d4dc}#noticeToast a{white-space:nowrap;font-size:13px}#noticeToast button{padding:2px 9px;font-size:19px}
 @media(max-width:1150px){.watchPanel{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:17px}.watchActions{grid-column:1/-1}}
 @media(max-width:650px){.watchPanel{grid-template-columns:1fr;padding:18px;gap:13px}.watchPolicy{border:none;border-top:1px solid #486670;display:flex;align-items:center;gap:9px;padding:12px 0 0;flex-wrap:wrap}.watchPolicy b{font-size:14px}.watchPolicy span:last-child{margin-left:auto}.tools{gap:7px;justify-content:flex-start}.tools #fresh{font-size:12px;order:3}.alertBar{gap:6px}.logFoot>div{gap:6px}.logFoot{gap:6px}.archiveNotes{font-size:12px}.watchActions button{padding:7px 10px}#noticeToast{right:12px;bottom:12px;max-width:calc(100% - 24px);gap:10px;padding:13px}.monitorPill{padding:6px 10px}.alertGrid td{font-size:12px}.healthLabel{font-size:11px}}
+.periodControls{display:flex;align-items:flex-end;gap:10px 14px;flex-wrap:wrap;margin:16px 0 12px}
+.periodControls label{display:grid;gap:5px;font-size:12px;color:var(--soft);font-weight:550;max-width:100%}
+.periodControls select{color:var(--ink);font-weight:500;min-width:132px}
+#savePeriod{margin-left:auto;background:var(--teal);border-color:var(--teal);color:white;font-weight:600}
+#savePeriod:disabled{opacity:.5;cursor:default}
+#byInstrument{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.marketTally{display:inline-flex;align-items:center;gap:10px;padding:6px 10px;color:var(--soft);border-color:var(--border);font-size:12px}
+.marketTally b{color:var(--teal);font-size:14px}
+.marketTally[aria-pressed=true]{background:var(--light);border-color:#53ae9d;color:#13504c}
+#windowRows .alertGrid :is(th,td){padding-left:7px;padding-right:7px}
+#previewWindow{margin-top:10px}
+@media screen and (max-width:650px){
+ .periodControls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px}
+ .periodControls label:first-child,#savePeriod{grid-column:1/-1;margin:0}
+ .periodControls select{width:100%;min-width:0;padding:9px 6px}
+ .marketTally{font-size:11px;padding:5px;gap:5px}
+ #byInstrument{gap:5px}
+}
 @media screen and (max-width:740px){
  #alerts .scroll{overflow:visible}
  #alerts :is(table,tbody,tr){display:block;white-space:normal}
