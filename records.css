@@ -22,4 +22,21 @@
 @media(max-width:860px){#rail{gap:8px}#rail nav a{padding-block:6px}}
 @media(max-width:650px){#history .deskControls{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#study .deskControls{grid-template-columns:1fr}#history .summary{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#study .dCut{text-align:left}#history .hQuick button{padding:7px 9px}#history #navigate button{padding:6px 8px}}
 
+.expiryPanel p,.expiryPanel details{font-size:14px;line-height:1.55}
+.expiryPanel .dHero{margin:0 0 15px}
+.expiryPanel .dHero b{color:#bbf3e1}
+.expiryPanel .box{margin:0 0 16px}
+.expiryPanel select{max-width:100%;font-size:14px;min-height:36px}
+.expiryPanel .dFlex{gap:12px;flex-wrap:wrap}
+.expiryPanel .expiryFilters{display:flex;align-items:flex-end;flex-wrap:wrap;gap:12px;margin:12px 0}
+.expiryFilters label{display:flex;flex-direction:column;gap:4px;max-width:100%}
+.expiryPanel .dMeta{margin-top:10px;overflow-wrap:anywhere}
+.expiryPanel .dScroller{max-height:540px}
+.expiryPanel .dScroller th{position:sticky;top:0;z-index:1}
+.expiryPanel .tagNear{color:#006751;font-weight:700}
+.expiryPanel .dHero a{color:#c0f6e5}
+.expiryPanel details[open] summary{margin-bottom:12px}
+.expiryPanel .under{display:block;font-size:12px;color:var(--muted,#55707d)}
+#archiveStudy{margin-top:24px}
+@media(max-width:650px){.expiryPanel .expiryFilters label{width:100%}.expiryPanel .dCut{text-align:left}.expiryPanel .dScroller{max-height:70vh}}
 .startGuide{margin:0;padding:14px 21px}.startGuide ol{font-size:14px;padding-left:22px}.startGuide li{margin:8px 0}

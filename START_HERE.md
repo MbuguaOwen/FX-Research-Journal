@@ -2,6 +2,12 @@
 
 Start with [Overview](index.html). All times in the journal are in East Africa Time (UTC+3) unless marked UTC.
 
+## The daily workflow
+
+[Daily expiries](expiries.html) contains the checked InvestingLive archive. In [Strike study](study.html), choose **Latest match** and switch between nearby and all listed prices. The date selector also shows days without a match. Overlapping windows share a price path. The public sample is fixed. New forecasts and reactions remain on the local PC.
+
+The [daily guide](DAILY_GUIDE.md) explains the source checks, five-minute Windows job, post-cut outcomes and private files. The 24-week trial remains on hold.
+
 ## One routine
 
 On the research PC, double-click **UPDATE.cmd** inside the original FX Research Journal folder. From PowerShell in that folder use
@@ -23,8 +29,8 @@ For archive maintenance without opening or querying MT5, run `.\UPDATE.cmd --off
 | [Overview](index.html) | Latest issue, any missed hour, live bid availability and the trial hold |
 | [Live forecasts](forecasts.html) | Six-hour probabilities, original cutoffs, bid, expansion distance and hourly history |
 | [All predictions](history.html) | Filter by market, date, feed or origin. Pick Threshold crossings to see non-training windows at the original cutoffs. Export the complete filtered result. |
-| [Strike study](study.html) | Inspect the closest eligible published strike, its mirror and pre-cut reactions by date |
-| [Expiry archive](expiries.html) | Read the 21 December 2026 board and its published amounts. The report does not recommend a strike. |
+| [Strike study](study.html) | Review each level, the nearest eligible strike, its mirror and reactions before expiry |
+| [Expiry archive](expiries.html) | Find a dated board, its publication time and its printed amounts. The report does not recommend a strike. |
 | [Alerts](alerts.html) | Health notices and older replay summaries. No model messages are enabled. |
 | [Protocol](index.html#protocol) | The pending research design. The clock is on hold. |
 

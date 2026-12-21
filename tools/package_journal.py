@@ -6,6 +6,7 @@ from records import D, OUT, need, atomic, packed, sha
 EXPORT=D.parent/'FX Journal Exports'
 PUBLIC=('index.html alerts.html forecasts.html history.html study.html expiries.html expiry-2026-12-21.html '
         'alerts.js desk.js desk.css expiry.js journal.css journal.js records.js records.css '
+        'daily.js data/expiry_boards.js PROTOCOL_daily_expiries.md daily_registration.json DAILY_GUIDE.md '
         'README.md START_HERE.md PROTOCOL_expiry_research.md expiry_registration.json').split()
 PUBLIC+=['data/'+f for f in ('snapshot.js comparisons_holm.csv non_event_comparison.csv release_calendar.csv '
     'PROTOCOL_USDCAD_V2.md timing_2024.csv POWER_NOTE.md proposal_manifest.json planning_checks.json '
@@ -16,7 +17,8 @@ def snapshot(v):
     style=read('journal.css')+'\n'+read('desk.css')+'\n'+read('records.css')
     info={k:v[k] for k in ('time','model','rows')}
     script=('window.FX_SAVED=true;\n'+read('private/prediction_archive.js')+
-            'window.FX_GET_ISSUES=()=>('+packed(info)+');\n'+read('expiry.js')+'\n'+read('records.js'))
+            'window.FX_GET_ISSUES=()=>('+packed(info)+');\n'+read('expiry.js')+'\n'+read('records.js')+
+            '\n'+read('private/expiries/journal.js')+'\n'+read('daily.js'))
     need('</script' not in script.lower() and '</style' not in style.lower(),'Unexpected markup')
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -25,10 +27,11 @@ def snapshot(v):
 <title>FX Research Journal · Private snapshot</title>
 <style>{style}</style></head><body data-report>
 <main><header><div><small>PRIVATE &nbsp; / &nbsp; OFFLINE SNAPSHOT</small><h1>FX Research Journal</h1></div><div class="dInline">
-<a href="#history">All predictions</a><a href="#study">Strike study</a></div></header>
+<a href="#history">All predictions</a><a href="#expiries">Daily expiries</a><a href="#study">Strike study</a></div></header>
 <p>Saved feed timestamp {v['time']} UTC offset shown. Research only. No trading, live connection or trial decisions.</p>
 <button id="refresh" hidden>Refresh</button><section class="page" id="history"></section>
-<h1 style="margin:36px 0 18px">Strike study</h1><section class="page" id="study"></section>
+<h1>Daily expiries</h1><section class="page" id="expiries"></section>
+<h1 style="margin:36px 0 18px">Strike study</h1><section class="page" id="study"><div id="dailyStudy"></div><div id="archiveStudy"></div></section>
 <footer>Private · Exploratory · <a href="#history">Back to predictions</a></footer></main>
 <script>{script}</script></body></html>'''
 def write_zip(file,items):
@@ -59,6 +62,13 @@ def package(v):
     for f in ('all_predictions.csv','threshold_crossings.csv','study/selection.csv','study/paired_paths.csv',
             'study/nearby_levels.csv','study/selection_lock.json','study/board_review.csv','study/results_lock.json'):
         private['private/'+f]=(OUT/f).read_bytes()
+    for f in ('PROTOCOL_daily_expiries.md','daily_registration.json','DAILY_GUIDE.md'):
+        private[f]=open_files[f]
+    for f in ('boards.csv','level_paths.csv','windows.csv'):
+        private['private/expiries/'+f]=(OUT/'expiries'/f).read_bytes()
+    for page in (OUT/'expiries').glob('????-??-??/report.html'):
+        need(page.resolve()==page and re.fullmatch(r'\d{4}-\d{2}-\d{2}',page.parent.name),'Report path')
+        private[page.relative_to(D).as_posix()]=page.read_bytes()
     files={'FX Journal - Public.zip':open_files,'FX Journal - PRIVATE.zip':private}
     manifest={name:write_zip(EXPORT/name,vv) for name,vv in files.items()}
     atomic(EXPORT/'ZIP verification.json',json.dumps(dict(created_utc=dt.datetime.now(dt.timezone.utc).isoformat(),

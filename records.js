@@ -33,7 +33,7 @@
  const access='Historical probabilities and raw price reactions stay on the research computer. Open the local journal after running UPDATE.cmd.';
  el('history').innerHTML='<section class="box"><small>FORECAST REGISTER &nbsp; / &nbsp; EAT</small><h2>Every saved hourly forecast</h2>'+
   '<p>A probability describes the chance of a large move in either direction over the next six hours. The cutoff is the original 2024 threshold for that market. The hour rate is the historical frequency for that UTC weekday and hour.</p>'+
-  '<div id="recordTiles"></div><div id="sourceInfo" class="dMeta"></div><details><summary>How to read the register</summary><p>Training estimates the original cutoffs. Replays reconstruct what the model would have said from data available at the start. A live issue has an actual timestamp. The live log only runs with read-only demo access. A missed slot is never a forecast.</p><p>Threshold crossings count both data feeds separately. Distinct market hours count the same market and start once across feeds. Adjacent six-hour periods can overlap. The separate strike study is exploratory and has no effect on the scores.</p></details></section>'+
+  '<div id="recordTiles"></div><div id="recentThreshold" hidden></div><div id="sourceInfo" class="dMeta"></div><details><summary>How to read the register</summary><p>Training estimates the original cutoffs. Replays reconstruct what the model would have said from data available at the start. A live issue has an actual timestamp. The live log only runs with read-only demo access. A missed slot is never a forecast.</p><p>Threshold crossings count both data feeds separately. Distinct market hours count the same market and start once across feeds. Adjacent six-hour periods can overlap. The separate strike study is exploratory and has no effect on the scores.</p></details></section>'+
   '<section class="box"><div class="dFlex"><h2>Search the register</h2><button id="saveHits">Save all filtered rows</button></div>'+
   '<div class="hQuick"><button data-scope="all">Everything</button><button data-scope="high">Threshold crossings</button><button data-scope="live">Live issues</button><button data-scope="missed">Missed hours</button><button data-scope="today">Today</button><button data-scope="month">30 days</button></div>'+
   '<div class="deskControls">'+marketSelect('regPair')+
@@ -98,6 +98,16 @@
   const live=rolling.filter(x=>x.group==='Live'),miss=rolling.filter(x=>x.group==='Missed');
   const base=all.filter(x=>!['Training','Other study'].includes(x.group));
   el('recordTiles').innerHTML=tiles([['Saved scores',n(all.filter(x=>!excluded(x)).length),'All sources, including training'],['Non-training crossings',n(base.filter(x=>x.high).length),n(new Set(base.filter(x=>x.high).map(x=>x.s+'@'+x.t)).size)+' distinct market hours'],['Issued live',n(live.length),live.length?'Latest '+stamp(live[0].t)+' EAT':'No live issues'],['Missed slots',n(miss.length),miss.length?'Latest '+stamp(miss[0].t)+' EAT':'Since logging began']]);
+  const panel=el('recentThreshold');
+  panel.hidden=!local||(!rolling.length&&!stored.length);
+  const crossings=base.filter(x=>x.high);
+  const newest=crossings[0]?.t;
+  const latest=crossings.filter(x=>x.t===newest);
+  const lastLive=crossings.find(x=>x.group==='Live');
+  const msg=lastLive?'Last live crossing at '+stamp(lastLive.t)+' EAT':data?'No recorded live crossing':'Live register unavailable';
+  panel.innerHTML='<div class="dVerdict"><b>'+msg+'</b> · Model notifications off</div>'+
+   (latest.length?'<p>Latest qualifying window · <b>'+stamp(newest)+' – '+stamp(newest+6*H)+' EAT</b></p>'+
+   table(['Market','Origin','Feed','Forecast','Cutoff'],latest.map(x=>[pair(x.s),esc(x.group),esc(x.feed),pc(x.p),pc(x.cut)])):'');
   const groups=new Map();
   for(const x of all){const k=x.group+' · '+x.feed;if(!groups.has(k))groups.set(k,[]);groups.get(k).push(x)}
   el('recordSources').innerHTML=table(['Source and feed','EAT start dates','Rows','Scored','At cutoff or higher'],[...groups].map(([key,rows])=>[esc(key),rows.at(-1).day+' – '+rows[0].day,n(rows.length),n(rows.filter(x=>!excluded(x)).length),rows[0].cut==null?'—':n(rows.filter(x=>x.high).length)]));
@@ -118,7 +128,7 @@
  const price=x=>x!==''?Number(x).toFixed(5):'—';
  const shares=(k,ci,total)=>'<b>'+k+'/'+total+' · '+pc(k/total)+'</b>'+sub('95% '+pc(ci[0])+' to '+pc(ci[1]));
  function study(){
-  const host=el('study');
+  const host=el('archiveStudy')||el('study');
   if(!source){host.innerHTML=message(local?'The local study is unavailable. Run UPDATE.cmd to check it.':access);return}
   const st=source.study,pairs=Object.keys(st.summary);
   host.innerHTML='<section class="dHero"><div><small>EXPLORATORY &nbsp; / &nbsp; RESEARCH ONLY</small><h2>Do nearby strikes attract price?</h2><p>'+st.records+' candidate pair dates · '+st.details.length+' paired windows · '+st.dates+' distinct dates</p></div><div class="dCut"><b>Withheld</b><span>Excluded from forecast reports</span></div></section>'+

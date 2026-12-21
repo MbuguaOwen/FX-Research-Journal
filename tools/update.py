@@ -96,6 +96,17 @@ def main():
     for name,checksum in json.loads((OUT/'study/results_lock.json').read_text())['files'].items():
         digest(OUT/'study'/name,checksum)
     v,records=build()
+    # Rebuild the journal even when the source is missing or there are no high windows.
+    import daily_study
+    recent=daily_study.run('export' if args.offline else 'tick')
+    print('Expiry register |',recent['boards'],'boards |',recent['paths'],'strike rows |',recent['waiting'],'waiting for bars')
+    if not args.offline:
+        import daily_board
+        today=daily_board.day_here()
+        if today.weekday()<5 and str(today)>=daily_study.FIRST and daily_board.now().astimezone(daily_board.EAT).hour>=12:
+            b=daily_board.checked_board(str(today))
+            if not b or b['coverage']!='complete':
+                problems.append('No complete board for today. See Daily expiries.')
     package(v)
     live=[r for r in records if r[2]=='Live']
     missed=[r for r in records if r[2]=='Missed']

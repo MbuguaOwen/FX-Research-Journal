@@ -20,7 +20,13 @@ The research computer runs **FX Research Journal Forecast View** once a minute w
 
 Each scheduled start has a 120-second issue deadline. The first planned start was 21 December 2026 at 17:00 EAT. Earlier hours that day carry a replay label. A missing issue stays missed. The writer creates each hourly file once and refreshes `private/forecast_view.js` atomically. The dashboard reloads it every 15 seconds while visible and marks it stale after three minutes. Latest bid and forecast start bid have separate times. Leave the PC awake and the investor terminal signed in. An unavailable session can produce missing hours. A `STOP` file in `JOURNAL_FORECASTS`, the hold monitor stop flags or a formal trial start halt this job. The task is independent of the held trial, has no order functions and sends no notifications.
 
-## Dated expiry reports and strike research
+## Daily InvestingLive reports and strike observations
+
+Open [Daily expiries](expiries.html) for the date selector. Eight source summaries from 10 to 21 December 2026 are included in the public snapshot. The 11 December board has an unusual currency label and is marked partial. The live archive and forecast-level observations stay on the research computer.
+
+The [daily guide](DAILY_GUIDE.md) covers capture, evidence review, the five-minute local job, and export. The separate [observation protocol](PROTOCOL_daily_expiries.md) and [registration](daily_registration.json) govern new records. The private [strike study](study.html) logs each qualifying level and overlapping hour. No path changes the forecasting model. There is no automatic publication, trading or performance messaging.
+
+## Historical study and original reports
 
 [Expiry archive](expiries.html) and the [standalone board](expiry-2026-12-21.html) retain the source facts. The marker for a high probability estimates distance in either direction. The [separate historical strike study](study.html) checks actual price reactions and an equally distant control. It provides no signal for reports. Previous snapshots are preserved separately.
 

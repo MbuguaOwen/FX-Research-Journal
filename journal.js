@@ -11,7 +11,7 @@ const badge=(v,cl='')=>'<span class="badge '+cl+'">'+esc(v)+'</span>';
 const options=(arr)=>arr.map(k=>'<option>'+esc(k)+'</option>').join('');
 const sel=(key,arr,label)=>'<select id="'+key+'" aria-label="'+label+'">'+options(arr)+'</select>';
 const market=['USD/CAD','EUR/USD','XAU/USD'],toSym=s=>s.replace('/','');
-const names={'overview':'Overview','forecasts':'Live forecasts','history':'All predictions','study':'Strike study','expiries':'Expiry archive','alerts':'Alerts','results':'Calendar study','tests':'Exploration ledger','archive':'Research archive','ops':'Operations','protocol':'Protocol'};
+const names={'overview':'Overview','forecasts':'Live forecasts','history':'All predictions','study':'Strike study','expiries':'Daily expiries','alerts':'Alerts','results':'Calendar study','tests':'Exploration ledger','archive':'Research archive','ops':'Operations','protocol':'Protocol'};
 function route(){
  let key=location.hash.slice(1);if(!Object.hasOwn(names,key))key='overview';
  all('.page').forEach(p=>p.hidden=p.id!==key);
