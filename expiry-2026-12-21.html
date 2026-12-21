@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-QJQzOVOO+PPWAxfMNc+22gtHlBuem0TniRhK7MHL5Yc=' 'self' file:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>21 December 2026 · FX option expiries · FX Research Journal</title>
+<style>:root{--ink:#162f3e;--soft:#526977;--bg:#f1f5f6;--teal:#006e62;--border:#dce6e8;--slate:#67819c;--dark:#102c3b;--light:#e2f4ef;--rust:#905019}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 "Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums} [hidden]{display:none!important}
+#rail{background:var(--dark);position:fixed;inset:0 auto 0 0;width:219px;padding:30px 15px 20px;display:flex;flex-direction:column;gap:36px;color:white}
+.brand{display:flex;align-items:center;gap:12px;font-size:18px;font-weight:650;line-height:1.16;padding-left:8px}.brand b{color:#97e7d6;font-weight:500}
+nav{display:grid;gap:4px}nav a{color:#c7dce5;text-decoration:none;padding:11px 13px;border-radius:7px;font-size:14px;font-weight:550}nav a:hover{background:#1e4354}nav a[aria-current]{background:#27515d;color:white;box-shadow:inset 3px 0 #67dcc1}
+.sideinfo{margin-top:auto;color:#b4cdd6;font-size:13px;padding:11px}.sideinfo span{color:#90efda;font-weight:650}
+main{margin:0 auto 0 219px;padding:27px clamp(15px,3vw,46px) 20px;max-width:1660px}header,.row,.filters,.tools,.cardhead{display:flex;align-items:center;justify-content:space-between;gap:13px;flex-wrap:wrap}
+header{padding:1px 0 19px}small{font-size:11.5px;font-weight:700;letter-spacing:1.4px;color:var(--teal)}h1{letter-spacing:-.8px;font-size:clamp(28px,3vw,37px);margin:4px 0 0;line-height:1.15}h2{font-size:19px;margin:0;line-height:1.3;letter-spacing:-.3px}h3{font-size:15px;margin:11px 0 4px}
+p{margin:9px 0}p:last-child{margin-bottom:0}a{color:#066e63;text-decoration-thickness:1px;text-underline-offset:3px}button,select,input{font:inherit;font-size:13px;color:inherit;border:1px solid #aec1c9;padding:8px 12px;border-radius:6px;background:white;max-width:100%}button,select{cursor:pointer}button:hover,button.active{color:var(--teal);background:var(--light);border-color:#a0ccbf}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #e09939;outline-offset:3px}
+.box,.tile{padding:21px 23px;background:white;border:1px solid var(--border);border-radius:11px;min-width:0}.page{display:grid;gap:15px;grid-template-columns:minmax(0,1fr)}
+.muted,.hint,.tools,footer,summary,.note{font-size:13px;color:var(--soft)}.hint{margin:6px 0 14px}
+.summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.tile{padding:15px 18px}.tile>span{font-size:13px;font-weight:550;color:var(--soft)}.tile strong{display:block;font-weight:650;font-size:clamp(23px,2.4vw,31px);letter-spacing:-.6px;margin:5px 0 0;line-height:1.32}.tile em{font-style:normal;color:var(--soft);font-size:12px}
+.twin{display:grid;gap:15px;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}.callout{border-left:4px solid #ba772a;border-radius:4px;background:#fffaef;padding:13px 18px;font-size:14px;color:#65431d}.strong{color:var(--teal);font-weight:650}
+.badge{background:#e7eff4;color:#35566c;font-weight:600;font-size:12px;display:inline-block;padding:4px 9px;border-radius:5px}.badge.green{background:var(--light);color:var(--teal)}.badge.amber{background:#fff0da;color:var(--rust)}
+.timeline{display:flex;gap:clamp(3px,.65vw,12px);align-items:stretch;min-height:200px;padding-top:13px;background:repeating-linear-gradient(transparent 0 39px,#eef2f4 39px 40px)}
+.month{display:grid;grid-template-rows:1fr 22px;text-align:center;flex:1;min-width:0;font-size:12px;color:var(--soft)}.column{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;font-weight:600;color:var(--ink)}
+.column i{width:78%;max-width:39px;border-radius:4px 4px 0 0;background:#1a8e81}.month>span{padding-top:3px}
+.stack>a,.stack>div{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border);font-size:14px;text-decoration:none}.stack>a:hover{text-decoration:underline}.stack>*:last-child{border-bottom:0}
+.filters{justify-content:flex-start;margin:12px 0}.filters input{flex:1;min-width:130px}.filters button{font-weight:600}.links{display:flex;align-items:center;flex-wrap:wrap;gap:10px 20px;margin:12px 0 0;font-size:14px}
+.scroll{overflow:auto;width:100%;margin-top:12px}.scroll.large{max-height:62vh}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:13px}td,th{text-align:right;border-bottom:1px solid #e3e9ed;padding:9px 10px}th{font-weight:600;font-size:12px;background:#edf3f5;color:#435e6b;position:sticky;top:0;z-index:1}
+td:first-child,th:first-child,.text :is(td,th):nth-child(2),.family :is(td,th):nth-child(-n+6){text-align:left}td:first-child{font-weight:600}td span.sub{font-size:11.5px;display:block;color:var(--soft)}tbody tr:hover{background:#f0f8f6}td b{color:var(--teal)}
+figure{margin:10px 0}details{margin:12px 0}summary{cursor:pointer;color:var(--teal);font-weight:600}
+.hash{display:block;overflow-wrap:anywhere;background:#f0f4f7;padding:12px;border-radius:5px;font:13px/1.55 Consolas,monospace}
+footer{margin-top:19px;padding:0 2px}
+@media(max-width:1150px){#rail{width:184px;padding:22px 9px}main{margin-left:184px;padding:20px}.tile{padding:13px}.twin{grid-template-columns:minmax(0,1fr)}.box{padding:18px}nav a{padding:10px}.brand{font-size:16px}}
+@media(max-width:860px){#rail{position:static;width:auto;gap:12px;padding:14px}.brand br{display:none}.brand b:before{content:' '}.brand svg{width:29px;height:29px}.sideinfo{display:none}nav{display:flex;overflow:auto;white-space:nowrap;gap:3px}nav a{padding:7px 10px;font-size:13px}main{margin:0;padding:16px 12px}.summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.box{padding:15px}.page{gap:10px}header{gap:9px;padding-bottom:14px}}
+@media(max-width:500px){.month,.column{font-size:10px}.tile strong{font-size:22px}.filters{gap:8px}th,td{padding:8px}.tile>span{font-size:12px}.tile{padding:11px}.cardhead{gap:8px}.stack>a,.stack>div{flex-wrap:wrap}}
+.monitorPill,.healthLabel,.alertBar,.logFoot,.watchActions,.archiveNotes,.logFoot>div{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.monitorPill{background:white;border:1px solid #c8d9dd;text-decoration:none;font-weight:600;border-radius:24px;padding:6px 12px;gap:7px;color:var(--soft)}
+.monitorPill[data-mode=live]{color:#036455;background:#e3f5ef;border-color:#bbe3d7}
+.monitorPill:is([data-mode=attention],[data-mode=offline],[data-mode=partial],[data-mode=stale]){color:#874419;background:#fff1db;border-color:#edc69e}
+#alertCount{border-radius:20px;background:#9cebdc;color:#102c3b;font-size:12px;padding:1px 6px;margin-left:5px}
+.watchPanel{display:grid;grid-template-columns:1.45fr 1fr auto;gap:24px;align-items:center;padding:22px 26px;background:#102e3c;border-radius:12px;color:#cbdee4;font-size:13px}
+.healthLabel{font-size:11.5px;letter-spacing:1.4px;text-transform:uppercase;font-weight:650;color:#f5cf9b}
+.watchPanel[data-mode=live] .healthLabel{color:#8ce9ce}
+.alertDot{width:8px;height:8px;border-radius:50%;background:currentColor;margin:0 3px;box-shadow:0 0 0 4px #ffffff16}
+.watchStatus h2{margin:6px 0 3px;font-size:clamp(21px,2.35vw,29px);color:white;font-weight:600;line-height:1.22}
+.watchPolicy{border-left:1px solid #46616a;padding-left:24px;display:grid;gap:2px}.watchPolicy b{font-size:21px;color:white;font-weight:600}
+.watchPolicy a,#noticeToast a{color:#9fe7d6}.watchActions button,#noticeToast button{background:#214653;border:1px solid #56737c;color:white}
+.watchActions button[aria-pressed=true],.watchActions button:hover,#noticeToast button:hover{background:#bdeade;color:#173f49;border-color:#bdeade}
+.alertBar,.logFoot{justify-content:space-between;gap:10px;font-size:13px;color:var(--soft)}.alertBar{padding:0 2px}.alertBar select{margin-left:6px;color:var(--ink);font-weight:600}.logFoot{padding-top:11px}.logFoot button{font-size:12px;padding:6px 9px}
+.logFoot button:disabled,select:disabled{opacity:.55;cursor:default;background:#f2f5f7;color:var(--soft);border-color:var(--border)}
+.archiveNotes{margin:12px 0;color:var(--soft);font-size:13px}.replayFlag{color:#4c5385;background:#eeeffa;padding:3px 8px;border-radius:5px;font-size:12px;font-weight:650}
+.emptyLog{padding:14px;background:#f4f7f9;color:var(--soft);border-radius:6px;font-size:14px}
+#alerts details{margin-bottom:0}#alerts details p{font-size:13px;color:var(--soft);max-width:95ch}
+.alertGrid td:nth-child(3),.alertGrid th:nth-child(3){text-align:left}
+#noticeToast{position:fixed;display:flex;align-items:center;gap:16px;right:24px;bottom:24px;background:#102e3c;color:white;z-index:7;max-width:min(510px,calc(100% - 36px));padding:18px 20px;border-radius:12px;box-shadow:0 10px 35px #102c3b34;border-left:5px solid #70d4b5}
+#noticeToast div{display:grid;gap:4px;flex:1}#noticeToast small{color:#94ebd6;text-transform:uppercase}#toastStamp{font-size:12px;color:#c1d4dc}#noticeToast a{white-space:nowrap;font-size:13px}#noticeToast button{padding:2px 9px;font-size:19px}
+@media(max-width:1150px){.watchPanel{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:17px}.watchActions{grid-column:1/-1}}
+@media(max-width:650px){.watchPanel{grid-template-columns:1fr;padding:18px;gap:13px}.watchPolicy{border:none;border-top:1px solid #486670;display:flex;align-items:center;gap:9px;padding:12px 0 0;flex-wrap:wrap}.watchPolicy b{font-size:14px}.watchPolicy span:last-child{margin-left:auto}.tools{gap:7px;justify-content:flex-start}.tools #fresh{font-size:12px;order:3}.alertBar{gap:6px}.logFoot>div{gap:6px}.logFoot{gap:6px}.archiveNotes{font-size:12px}.watchActions button{padding:7px 10px}#noticeToast{right:12px;bottom:12px;max-width:calc(100% - 24px);gap:10px;padding:13px}.monitorPill{padding:6px 10px}.alertGrid td{font-size:12px}.healthLabel{font-size:11px}}
+.periodControls{display:flex;align-items:flex-end;gap:10px 14px;flex-wrap:wrap;margin:16px 0 12px}
+.periodControls label{display:grid;gap:5px;font-size:12px;color:var(--soft);font-weight:550;max-width:100%}
+.periodControls select{color:var(--ink);font-weight:500;min-width:132px}
+#savePeriod{margin-left:auto;background:var(--teal);border-color:var(--teal);color:white;font-weight:600}
+#savePeriod:disabled{opacity:.5;cursor:default}
+#byInstrument{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.marketTally{display:inline-flex;align-items:center;gap:10px;padding:6px 10px;color:var(--soft);border-color:var(--border);font-size:12px}
+.marketTally b{color:var(--teal);font-size:14px}
+.marketTally[aria-pressed=true]{background:var(--light);border-color:#53ae9d;color:#13504c}
+#windowRows .alertGrid :is(th,td){padding-left:7px;padding-right:7px}
+#previewWindow{margin-top:10px}
+@media screen and (max-width:650px){
+ .periodControls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px}
+ .periodControls label:first-child,#savePeriod{grid-column:1/-1;margin:0}
+ .periodControls select{width:100%;min-width:0;padding:9px 6px}
+ .marketTally{font-size:11px;padding:5px;gap:5px}
+ #byInstrument{gap:5px}
+}
+@media screen and (max-width:740px){
+ #alerts .scroll{overflow:visible}
+ #alerts :is(table,tbody,tr){display:block;white-space:normal}
+ #alerts thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #alerts tr{border:1px solid var(--border);border-radius:9px;margin:10px 0;overflow:hidden}
+ #alerts tr td:nth-child(n){display:block;border:0;padding:5px 12px;min-height:26px;text-align:right;font-size:13px;clear:both}
+ #alerts td:before{content:attr(data-label);float:left;color:var(--soft);font-size:12px;margin-right:9px;font-weight:400}
+ #alerts tr td:first-child{background:#eef5f5;margin-bottom:4px;padding:8px 12px;font-weight:650}
+ #alerts tr td:last-child{padding-bottom:10px}
+ #alerts .logFoot>div{flex-wrap:wrap}
+ #alerts .logFoot button{padding:7px}
+}
+@media print{#rail,.filters,.tools,button,#noticeToast{display:none}main{margin:0;padding:0}.box,.tile{break-inside:avoid}.scroll.large{max-height:none}.scroll{overflow:visible}body{background:white}.twin{grid-template-columns:1fr}table,td,th{font-size:10px;padding:4px}*{print-color-adjust:exact}}
+
+/* Shared journal and dated option reports */
+#rail {overflow-y:auto}
+body[data-report] main {margin:auto;max-width:1220px}
+.dStrip,.dHero {border-radius:12px;min-width:0}
+.dStrip {background:white;border:1px solid var(--border);padding:20px 22px 0;overflow:hidden}
+.dInline,.dFlex,.dBoardLink,.dReading,.dHero,.deskControls {display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.dFlex,.dBoardLink,.dHero {justify-content:space-between}
+.dInline {gap:8px}
+.dMeta,.dFootnote,.dSmallQuote,.under,.dWindowSub,.dNav,.readingNote,.dReportLine {font-size:13px;color:var(--soft);line-height:1.5}
+.dMeta {margin:5px 0 0}
+.dFootnote {margin-top:12px}
+.dReportLine {padding:0 2px;gap:8px}
+.dButton {font-weight:600;text-decoration:none;color:var(--teal);font-size:13px;padding:7px 10px;display:inline-block;border:1px solid #bbd5d2;border-radius:6px;background:white}
+.dButton:hover {background:var(--light)}
+.dTag {display:inline-flex;padding:4px 8px;font-size:12px;border-radius:5px;background:#eaf1f5;color:#405b6b;font-weight:600;line-height:1.4;align-items:center;white-space:nowrap}
+.dTag.good {background:#dcf5ea;color:#00624d}
+.dTag.warn {background:#fff0dc;color:#894718}
+.dTag.violet {background:#f0edfe;color:#625493}
+.dGrid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:16px 0 0}
+.dQuote {border:1px solid var(--border);background:#fcfdfd;padding:15px 16px;min-width:0;border-radius:8px}
+.dQuote strong {font-size:17px;line-height:1.3}
+.dReading {margin:13px 0 10px;align-items:center}
+.dReading>span:first-child {font-size:clamp(25px,2.1vw,33px);font-weight:600;letter-spacing:-1.2px;line-height:1.2}
+.dScale {height:6px;display:block;position:relative;background:#dbe6eb;border-radius:3px;margin:7px 0 9px}
+.dScale i {position:absolute;inset:0 auto 0 0;background:#557c90;border-radius:3px}
+.dScale b {position:absolute;top:-3px;width:2px;bottom:-3px;background:#142e3a}
+.dQuote:has(.dReading .good) .dScale i,.dSlot.hit .dScale i {background:#00836b}
+.readingNote,.dWindowSub,.under {font-size:12px}
+.under {display:block}
+.dWindow {font-weight:600;font-size:13px;margin:14px 0 2px}
+.dSmallQuote {border-top:1px solid var(--border);padding-top:9px;margin-top:10px}
+.dSmallList {margin:14px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.dSmallList dt {font-size:12px;color:var(--soft)}
+.dSmallList dd {font-size:14px;font-weight:600;margin:1px 0}
+.dBoardLink {background:#edf8f5;border-top:1px solid #d4e7e4;color:#285450;font-size:13px;padding:12px 22px;margin:16px -22px 0}
+.dBoardLink a {font-weight:600}
+.dScroller {overflow:auto;width:100%;margin:14px 0}
+.deskTable td {padding:10px;vertical-align:middle}
+.deskTable .dTag {margin:2px 0}
+.deskTable.dBoard td b {color:inherit}
+.deskTable.dBoard td b.strong {color:var(--teal)}
+.deskTable.dBoard tr:has(.violet) {background:#f6f6fe}
+.deskControls {margin:15px 0}
+.deskControls label {display:grid;gap:5px;font-size:12px;color:var(--soft);font-weight:600}
+.deskControls select {color:var(--ink);font-weight:400}
+.deskEmpty {font-size:14px;color:var(--soft);border:1px dashed #bfcfd7;border-radius:7px;margin-top:16px;padding:20px 16px;overflow-wrap:anywhere}
+.dNav button[disabled],#expiries button[disabled],#forecasts button[disabled] {opacity:.55;cursor:default}
+.dHero {padding:24px 29px;background:var(--dark);color:white}
+.dHero small {color:#9aead9}
+.dHero h2 {font-size:clamp(24px,2.4vw,31px);margin:5px 0;letter-spacing:-.7px}
+.dHero p {font-size:14px;color:#d2e4ed;margin:5px 0 0}
+.dCut {text-align:right;display:grid;font-size:13px;gap:2px;color:#d2e4ed}
+.dCut b {font-size:25px;font-weight:600;color:white;line-height:1.25}
+#cutState {color:#9aead9;font-weight:600}
+#expiries .box p,.dDetail,#forecasts .box p {font-size:14px;line-height:1.58}
+.dVerdict {display:flex;align-items:baseline;gap:6px 16px;flex-wrap:wrap;padding:12px 15px;margin:15px 0;font-size:14px;background:#edf3f6;color:#354f60;border-left:3px solid #7896a6;border-radius:4px}
+.dVerdict b {font-size:16px;color:var(--ink)}
+.dVerdict.match {background:#edf9f5;border-color:#007662;color:#275850}
+.dSlots {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin:11px 0}
+.dSlot {display:flex;flex-direction:column;align-items:stretch;text-align:left;gap:4px;border:1px solid #d0dde1;border-radius:8px;padding:12px 13px;background:#fcfdfd}
+.dSlot>span {font-size:12px;color:#455f6b}
+.dSlot>span:first-child {font-weight:600;font-size:13px}
+.dSlot>b {font-size:22px;font-weight:600;letter-spacing:-.5px;line-height:1.3}
+.dSlot .dScale {height:5px}
+.dSlot.hit>b,.dSlot.hit>span:last-child {color:var(--teal)}
+.dSlot[aria-pressed=true] {border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal);background:#f1faf8}
+.dDetail {border:1px solid var(--border);padding:13px 16px;border-radius:7px}
+.dDetail p {margin-top:6px}
+.dDetail .dScroller {margin-bottom:0}
+#forecastProvenance {overflow-wrap:anywhere;margin-top:13px;font-size:12px}
+#olderCut {border-top:3px solid #9289c4}
+#olderCut small {color:#60578d}
+#expiries details {margin-bottom:0}
+@media (max-height:725px) and (min-width:861px) {
+ #rail {gap:18px;padding-top:17px}
+ #rail nav a {padding-block:8px}
+ .sideinfo {padding:6px}
+}
+@media (max-width:1140px) {
+ .dQuote {padding:12px}
+ .dGrid,.dSlots {gap:8px}
+ .dQuote .dFlex,.dReading {gap:6px}
+ .dSlot {padding:10px}
+}
+@media screen and (max-width:970px) and (min-width:861px), screen and (max-width:740px) {
+ .dGrid {grid-template-columns:minmax(0,1fr)}
+ .dStrip {padding:15px 15px 0}
+ .dBoardLink {margin:12px -15px 0;padding:12px 15px}
+ .dReading {margin:7px 0}
+ .dWindow {margin-top:6px}
+ .dSmallQuote {margin-top:6px;padding-top:6px}
+ .dSlot {padding:9px 7px}
+ .dSlot>b {font-size:19px}
+}
+@media screen and (max-width:650px) {
+ .dHero {padding:17px 18px}
+ .dCut {text-align:left;grid-template-columns:auto auto;align-items:center;column-gap:12px}
+ .dCut b {font-size:18px}
+ #cutState {grid-column:1/-1}
+ .dSlots {grid-template-columns:minmax(0,1fr);gap:5px}
+ .dSlot {display:grid;grid-template-columns:1fr .75fr .9fr .95fr;align-items:center;gap:10px;padding:8px}
+ .dSlot>span,.dSlot>span:first-child {font-size:11px}
+ .dSlot>span:last-child {text-align:right}
+ .dSlot>b {font-size:16px}
+ .dSlot .dScale {margin:0}
+ .dDetail {padding:11px}
+ .dVerdict {font-size:13px;padding:10px 12px}
+ .dVerdict b {font-size:15px}
+ .deskControls {display:grid;grid-template-columns:1fr 1fr;gap:7px}
+ .deskControls label,.deskControls select {min-width:0;width:100%}
+ .dScroller {overflow:visible}
+ .deskTable,.deskTable tbody,.deskTable tr {display:block;white-space:normal;width:100%}
+ .deskTable thead {position:absolute;overflow:hidden;height:1px;width:1px;clip-path:inset(50%)}
+ .deskTable tr {margin-bottom:10px;border:1px solid var(--border);border-radius:7px;padding:5px 11px}
+ .deskTable td,.deskTable td:first-child {display:flex;gap:7px;align-items:center;justify-content:space-between;white-space:normal;text-align:right;font-size:13px;padding:6px 0}
+ .deskTable td:last-child {border:none}
+ .deskTable td:before {content:attr(data-label);font-size:12px;font-weight:500;text-align:left;color:var(--soft)}
+ .deskTable td div {min-width:0;overflow-wrap:anywhere}
+ .deskTable td br {display:none}
+ .deskTable td .dTag {margin-left:6px}
+}
+@media print {
+ body[data-report] main {padding:0}
+ .dHero {padding:12px 17px}
+ .dHero h2 {font-size:22px}
+ .dCut b {font-size:18px}
+ .dButton,.dBoardLink,.dInline button {display:none}
+ button.dSlot {display:flex}
+ .dSlots,.dDetail,.dHero,.dQuote,.dBoard,.dVerdict {break-inside:avoid}
+ .dScroller {overflow:visible}
+ #expiries .box {break-inside:auto;padding:12px 0;border:none}
+ #expiries .box p,#expiries .dDetail,.dVerdict,.dMeta,.dFootnote {font-size:11px}
+ .deskTable td,.deskTable th {font-size:10px;padding:5px}
+ .dSlot {padding:7px}
+ .dSlot>b {font-size:17px}
+ .dSlot>span,.dSlot>span:first-child {font-size:10px}
+ #olderCut {break-before:page}
+}
+</style>
+</head>
+<body data-report>
+<main>
+<header><div><small>FX RESEARCH JOURNAL &nbsp; / &nbsp; EXPLORATORY</small><h1>FX option expiries</h1></div></header>
+<noscript><h2>21 December 2026 · New York cut at 18:00 EAT</h2><p>Published at 08:59:46 EAT by <a href="https://investinglive.com/orders/fx-option-expiries-for-21-december-10am-new-york-cut/">InvestingLive</a>. EUR/GBP 0.8375 was 14 pips above the board spot. The largest reported amount was at USD/JPY 162.50.</p><table><thead><tr><th>Pair</th><th>Strike</th><th>Amount</th></tr></thead><tbody><tr><td>EUR/USD</td><td>1.0775</td><td>€580m</td></tr><tr><td>USD/JPY</td><td>160.00</td><td>$1.3bn</td></tr><tr><td>USD/JPY</td><td>160.15</td><td>$1.0bn</td></tr><tr><td>USD/JPY</td><td>162.00</td><td>$621m</td></tr><tr><td>USD/JPY</td><td>162.50</td><td>$2.5bn</td></tr><tr><td>EUR/GBP</td><td>0.8315</td><td>€902m</td></tr><tr><td>EUR/GBP</td><td>0.8375</td><td>€1.2bn</td></tr><tr><td>EUR/GBP</td><td>0.8430</td><td>€900m</td></tr></tbody></table><p>Open with JavaScript enabled for interactive details.</p></noscript>
+<div class="page" id="expiries"></div>
+<footer>East Africa Time · Exploratory only · Trial on hold · Trading and model notifications off</footer>
+</main>
+<script>'use strict';
+/* Only dated InvestingLive rows. Board spot is a publication snapshot.
+   No level is ever assigned to another instrument or to the next trading day. */
+(()=>{
+ const board={
+  date:'2026-12-21',published:'2026-12-21T05:59:46Z',cut:'2026-12-21T15:00:00Z',
+  report:'2026-12-21T12:54:00Z',article:'https://investinglive.com/orders/fx-option-expiries-for-21-december-10am-new-york-cut/',
+  image:'https://investinglive.com/cms/media/images/FXO%20211226.jpg',
+  spot:{EURUSD:'1.0682',USDJPY:'161.84',GBPUSD:'1.2774',USDCHF:'0.8672',USDCAD:'1.4405',AUDUSD:'0.6472',NZDUSD:'0.5358',EURGBP:'0.8361'},
+  levels:[
+   ['EURUSD','1.0775','€580m'],
+   ['USDJPY','160.00','$1.3bn'],['USDJPY','160.15','$1.0bn'],['USDJPY','162.00','$621m'],['USDJPY','162.50','$2.5bn'],
+   ['EURGBP','0.8315','€902m'],['EURGBP','0.8375','€1.2bn'],['EURGBP','0.8430','€900m']
+  ]
+ };
+ const archive={
+  date:'2026-12-10',published:'2026-12-10T06:23:46Z',cut:'2026-12-10T15:00:00Z',
+  article:'https://investinglive.com/orders/fx-option-expiries-for-10-december-10am-new-york-cut/',
+  image:'https://investinglive.com/cms/media/images/FXO%20101226.jpg',
+  spot:{EURUSD:'1.0881'},
+  levels:[['1.0740','€1.2bn'],['1.0750','€890m'],['1.0785','€1.0bn'],['1.0800','€2.9bn'],
+   ['1.0820','€685m'],['1.0830','€3.1bn'],['1.0875','€573m'],['1.0900','€4.4bn'],
+   ['1.0925','€1.3bn'],['1.0945','€590m'],['1.0950','€2.1bn']].map(r=>['EURUSD',...r])
+ };
+ const times={eur:0.59737045915335,cad:0.652816576808851,gold:0.5757000593169241};
+ const cutoff={EURUSD:times.eur,USDCAD:times.cad,XAUUSD:times.gold};
+ const valid=r=>!!r&&Object.hasOwn(cutoff,r.symbol)&&['live','replay'].includes(r.kind)
+   &&r.cutoff===cutoff[r.symbol]&&Number.isFinite(r.score)&&r.score>=0&&r.score<=1
+   &&Date.parse(r.end)-Date.parse(r.start)===21600000&&Date.parse(r.start)%3600000===0
+   &&Date.parse(r.lastBar)===Date.parse(r.start)-60000&&Number.isFinite(r.move)&&r.move>0
+   &&Number.isFinite(r.bid)&&r.bid>0
+   &&(r.kind!=='live'||(Date.parse(r.computed)>=Date.parse(r.start)&&Date.parse(r.computed)-Date.parse(r.start)<120000));
+ function canUse(b,r){
+  if(!valid(r))return false;
+  const start=Date.parse(r.start),cut=Date.parse(b.cut);
+  return Date.parse(b.published)<=start&&start<cut&&cut<Date.parse(r.end)
+    &&b.levels.some(q=>q[0]===r.symbol);
+ }
+ const matched=(b,r)=>canUse(b,r)&&r.score>=r.cutoff;
+ const pips=(s,v)=>v*(s.endsWith('JPY')?100:10000);
+ function levels(b,r){
+  if(!matched(b,r))return [];
+  return b.levels.filter(q=>q[0]===r.symbol).map(([symbol,strike,amount])=>({
+   symbol,strike,amount,distance:pips(symbol,+strike-r.bid),within:Math.abs(+strike-r.bid)<=r.move+1e-12
+  })).sort((a,c)=>Math.abs(a.distance)-Math.abs(c.distance));
+ }
+ function windows(b,rows,symbol='EURUSD'){
+  const byStart=new Map(rows.filter(r=>r.symbol===symbol).map(r=>[Date.parse(r.start),r]));
+  const t=Date.parse(b.cut);
+  return [5,4,3,2,1].map(h=>{
+   const start=t-h*3600000,r=byStart.get(start);
+   return {start,end:start+21600000,r,eligible:canUse(b,r),high:matched(b,r),matches:levels(b,r)};
+  });
+ }
+ window.FX_BOARD={board,archive,cutoff,valid,canUse,matched,levels,windows,pips};
+})();
+
+'use strict';
+/* The view renders private, read-only forecasts on the research computer.
+   It never subscribes to the notification channel or issues a forecast. */
+(()=>{
+ const api=window.FX_BOARD,{board,archive,valid,cutoff,windows,pips}=api;
+ const by=k=>document.getElementById(k);
+ const solo=document.body.hasAttribute('data-report');
+ const frozen=!!window.FX_PACKED;
+ const localPage=!frozen&&(location.protocol==='file:'||['localhost','127.0.0.1','[::1]'].includes(location.hostname));
+ const symbols=Object.keys(cutoff);
+ const stamp=s=>Date.parse(s);
+ const esc=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+ const pair=s=>s.slice(0,3)+'/'+s.slice(3);
+ const pct=v=>Number.isFinite(v)?(100*v).toFixed(2)+'%':'—';
+ const px=(s,n)=>Number.isFinite(n)?n.toFixed(s==='XAUUSD'?2:5):'—';
+ const ds=(n,k=1)=>(n>0?'+':n<0?'−':'')+Math.abs(n).toFixed(k);
+ const prior='https://investinglive.com/cms/media/images/FXO%20181226.jpg';
+ const src=(url,label)=>'<a target="_blank" rel="noreferrer" href="'+esc(url)+'">'+esc(label)+'</a>';
+ const dateText=(time,zone='EAT',type='clock')=>{
+  if(time==null)return '—';
+  const dt=new Date(time);
+  if(!Number.isFinite(dt.getTime()))return '—';
+  const opt={timeZone:zone==='UTC'?'UTC':'Africa/Nairobi',hourCycle:'h23'};
+  if(type!=='date')Object.assign(opt,{hour:'2-digit',minute:'2-digit'});
+  if(type==='second')opt.second='2-digit';
+  if(type==='day'||type==='date'||type==='second')Object.assign(opt,{day:'2-digit',month:'short',year:'numeric'});
+  return dt.toLocaleString('en-GB',opt).replace(',','');
+ };
+ const hours=(r,zone='EAT')=>dateText(r.start,zone)+'–'+dateText(r.end,zone)+(dateText(r.start,zone,'date')===dateText(r.end,zone,'date')?'':' (+1 day)');
+ const small=t=>'<span class="under">'+esc(t)+'</span>';
+ const state=(v,c='')=>'<span class="dTag '+c+'">'+esc(v)+'</span>';
+ const styleKind=r=>r?.kind==='live'?state('Live issue','good'):r?.kind==='replay'?state('Replay','violet'):state('Missed','warn');
+ const windowStamps=r=>'<b>'+dateText(r.start,'EAT','date')+'</b>'+small(hours(r)+' EAT · '+hours(r,'UTC')+' UTC');
+ const table=(headers,rows,style='')=>'<div class="dScroller" tabindex="0"><table class="deskTable '+style+'"><thead><tr>'+headers.map(c=>'<th scope="col">'+esc(c)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map((c,i)=>'<td data-label="'+esc(headers[i])+'"><div>'+c+'</div></td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+ const blank=t=>'<div class="deskEmpty">'+esc(t)+'</div>';
+ const chip=(v,p)=>'<a class="dButton" href="'+p+'">'+v+' &#8594;</a>';
+ let data=null,waiting=false,fetchError=false,selected={},page=0,latestKey='',drawn='';
+ const clock=()=>frozen?stamp(data.time):Date.now();
+ const active=r=>stamp(r.start)<=clock()&&clock()<stamp(r.end);
+ function csv(name,headers,rows){
+  const cell=v=>'"'+String(v??'').replaceAll('"','""')+'"';
+  const a=document.createElement('a'),blob=new Blob([[headers,...rows].map(r=>r.map(cell).join(',')).join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'});
+  a.href=URL.createObjectURL(blob);a.download=name+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+ }
+ function quality(){
+  if(frozen)return ['Saved snapshot','violet'];
+  if(!localPage)return ['Published view',''];
+  if(fetchError)return ['Feed unavailable','warn'];
+  if(!data)return ['Checking feed',''];
+  const age=Date.now()-stamp(data.time);
+  if(!(age>=-15000&&age<=180000))return ['Stale feed','warn'];
+  if(data.state==='verified')return ['MT5 connected','good'];
+  if(data.state==='outside schedule')return ['Outside session',''];
+  return [data.state==='schedule expired'?'Schedule expired':'Check feed','warn'];
+ }
+ function currentBid(s){
+  const q=data?.quotes?.[s];
+  if(!q||quality()[1]!=='good'||clock()-stamp(q.asOf)>180000||clock()<stamp(q.asOf))return null;
+  return q;
+ }
+ function latest(s){
+  return data?.rows.find(r=>r.symbol===s);
+ }
+ function badgeScore(r){
+  return r.score>=r.cutoff?state('High activity','good'):state('Below cutoff');
+ }
+ function card(s,full){
+  const r=latest(s),q=currentBid(s),ok=valid(r);
+  const now=clock(),anchored=ok&&stamp(r.start)===Math.floor(now/3600000)*3600000;
+  const label=!r?'No record':r.kind==='missed'?'Missed':!active(r)?'Ended':!anchored?'Earlier window':r.kind==='replay'?'Reconstructed':'Live issue';
+  const tone=label==='Live issue'?'good':label==='Reconstructed'?'violet':label==='Missed'?'warn':'';
+  const price=q?'Bid '+px(s,q.bid)+' · '+dateText(q.asOf)+' EAT':'No fresh bid';
+  const lead='<div class="dFlex"><strong>'+pair(s)+'</strong>'+state(label,tone)+'</div>';
+  const next=data?.next?.[s],nextKnown=next&&stamp(next)>now;
+  const detail=ok?'<div class="dReading"><span>'+pct(r.score)+'</span>'+badgeScore(r)+'</div>'+
+    '<div class="dScale" role="img" aria-label="Forecast '+pct(r.score)+', high activity at '+pct(r.cutoff)+'"><i style="width:'+100*r.score+'%"></i><b style="left:'+100*r.cutoff+'%"></b></div>'+
+    '<div class="dFlex readingNote"><span>Cutoff '+pct(r.cutoff)+'</span><span>Hour rate '+pct(r.benchmark)+'</span></div>'+
+    '<div class="dWindow">'+dateText(r.start,'EAT','date')+' · '+hours(r)+' EAT</div>'+
+    (full?'<div class="dWindowSub">'+hours(r,'UTC')+' UTC · '+(r.kind==='live'?'Issued ':'Replayed ')+dateText(r.computed,'EAT','second')+' EAT</div>'+
+     '<dl class="dSmallList"><div><dt>Starting bid</dt><dd>'+px(s,r.bid)+'</dd></div><div><dt>Expansion size</dt><dd>'+(s==='XAUUSD'?'$'+r.move.toFixed(2):(10000*r.move).toFixed(1)+' pips')+'</dd></div>'+
+     '<div><dt>Lower price</dt><dd>'+px(s,r.bid-r.move)+'</dd></div><div><dt>Upper price</dt><dd>'+px(s,r.bid+r.move)+'</dd></div></dl>':'')
+    :blank(r?.kind==='missed'?'No verified issue before the deadline.':'No valid hourly forecast available.');
+  return '<div class="dQuote">'+lead+detail+'<div class="dSmallQuote">'+price+'</div>'+(full&&nextKnown?'<div class="dWindowSub">Next scheduled start · '+dateText(next,'EAT','day')+' EAT</div>':'')+'</div>';
+ }
+ function summaryLink(){
+  const slots=windows(board,data?.rows||[]),hit=slots.filter(x=>x.high),all=slots.filter(x=>x.eligible).length;
+  const status=clock()>=stamp(board.cut)?'Expired 18:00 EAT':'Cut 18:00 EAT';
+  const line=!all?'':hit.length?'EUR/USD 1.0775 · '+hit.length+' of '+all+' windows qualified':
+   'EUR/USD 1.0775 · 0 of '+all+' windows qualified';
+  return '<div class="dBoardLink"><div><b>21 December 2026</b> · '+status+(line?'<div>'+line+'</div>':'')+'</div><a href="#expiries">Check expiry levels &#8594;</a></div>';
+ }
+ function dashboard(){
+  const [label,tone]=quality(),lastLabel=data?'Quotes checked '+dateText(data.time,'EAT','second')+' EAT':'Private read-only display';
+  const fresh=data?.rows.filter(r=>valid(r)&&r.kind==='live')||[];
+  const subtitle=!data?localPage?(fetchError?'No verified forecast file is available.':'Waiting for the private MT5 feed.'):'Live forecasts are private to the research computer.':fresh.length?
+   'The newest scheduled forecast for each instrument is shown, including scores below the cutoff.':
+   'Earlier hours were reconstructed. '+(clock()<stamp(data.firstLive)?'First scheduled live issue '+dateText(data.firstLive,'EAT','day')+' EAT.':'No verified live issue yet.');
+  for(const [key,full] of [['nowOverview',false],['nowAlerts',false],['liveTop',true]]){
+   const el=by(key);if(!el)continue;
+   el.innerHTML='<div class="dStrip"><div class="dFlex"><div><h2>Six-hour expansion forecasts</h2><div class="dMeta">'+esc(lastLabel)+'</div></div>'+
+    '<div class="dInline">'+state(label,tone)+(full?'':chip('Forecast log','#forecasts'))+'</div></div>'+
+    (data?'<div class="dGrid">'+symbols.map(s=>card(s,full)).join('')+'</div>':'')+
+    '<div class="dFootnote">'+esc(subtitle)+'</div>'+
+    summaryLink()+'</div>';
+  }
+ }
+ function initForecast(){
+  if(!by('forecasts'))return;
+  by('forecasts').innerHTML='<div id="liveTop"></div><section class="box"><div class="dFlex"><h2>Hourly forecast log</h2><button id="downloadIssues">Save filtered CSV</button></div>'+
+    '<div class="deskControls"><label>Market<select id="deskMarket"><option value="all">All markets</option>'+symbols.map(s=>'<option value="'+s+'">'+pair(s)+'</option>').join('')+'</select></label>'+
+    '<label>Source<select id="deskOrigin"><option value="any">Live and replay</option><option value="live">Live issues only</option><option value="replay">Reconstructed only</option><option value="missed">Missed hours</option></select></label>'+
+    '<label>Activity<select id="deskActivity"><option value="all">All probabilities</option><option value="high">At or above cutoff</option></select></label>'+
+    '<label>Rows<select id="deskLimit"><option>10</option><option>5</option><option>24</option><option>50</option></select></label></div>'+
+    '<div id="deskSummary" class="dMeta"></div><div id="deskHistory"></div><div class="dFlex dNav" id="deskNav"></div></section>'+
+    '<section class="box"><h2>How the live display works</h2><p>At each eligible hour, the frozen 2024 model uses completed bid minutes and the original payrolls, CPI and FOMC calendar. A forecast estimates the chance of a move in either direction of at least 1.5 times the six-hour volatility estimate. The two prices mark that move size. Neither price is a target.</p>'+
+    '<p>New live issues must arrive within 120 seconds. Late or unavailable starts stay missed. Earlier 21 December hours were reconstructed from historical MT5 bars and never become live issues. The latest completed bid refreshes separately each minute. The marker on each bar is the instrument’s frozen cutoff.</p>'+
+    '<p>The display is independent of the held trial. There are no orders, outcome tests or model notifications. The log shows 31 days of recent issues plus the dated 21 December review. <a href="#alerts">Browse older replays and health notices</a>.</p></section>';
+  for(const k of ['deskMarket','deskOrigin','deskActivity','deskLimit'])by(k).onchange=()=>{page=0;historyView()};
+ }
+ function historyView(){
+  if(!by('deskHistory'))return;
+  const s=by('deskMarket').value,origin=by('deskOrigin').value,high=by('deskActivity').value==='high',size=+by('deskLimit').value;
+  const items=(data?.rows||[]).filter(r=>(s==='all'||r.symbol===s)&&(origin==='any'||r.kind===origin)&&(!high||(valid(r)&&r.score>=r.cutoff)));
+  page=Math.max(0,Math.min(page,Math.ceil(items.length/size)-1));
+  const subset=items.slice(page*size,(page+1)*size);
+  by('deskSummary').textContent=items.length+' entries · '+items.filter(r=>r.kind==='live').length+' live · '+items.filter(r=>r.kind==='replay').length+' reconstructed · '+items.filter(r=>r.kind==='missed').length+' missed';
+  by('deskHistory').innerHTML=items.length?table(['Instrument','Window start → end','Recorded EAT','Probability','Cutoff','Gap','Hour rate','Expiry at cut'],subset.map(r=>{
+   const ok=valid(r),related=api.canUse(board,r);
+   const m=related?(api.matched(board,r)?'Matched':'Below cutoff'):'—';
+   return [pair(r.symbol)+'<br>'+styleKind(r),windowStamps(r),dateText(r.computed,'EAT','second'),ok?'<b>'+pct(r.score)+'</b>':'—',pct(r.cutoff),ok?ds(100*(r.score-r.cutoff),2)+' pp':'—',pct(r.benchmark),related?'<a data-hour="'+stamp(r.start)+'" href="#expiries">'+m+'</a>':m];
+  })):blank('No records for this selection.');
+  by('deskHistory').querySelectorAll('a[data-hour]').forEach(a=>a.onclick=()=>{selected.boardMatch=Number(a.dataset.hour);drawSlots(board)});
+  by('deskNav').innerHTML='<span>'+(items.length?page*size+1+'–'+(page*size+subset.length)+' of '+items.length:'')+'</span><div class="dInline"><button id="moreNew" '+(!page?'disabled':'')+'>Newer</button><button id="moreOld" '+((page+1)*size>=items.length?'disabled':'')+'>Older</button></div>';
+  by('moreNew').onclick=()=>{page--;historyView()};by('moreOld').onclick=()=>{page++;historyView()};
+  by('downloadIssues').disabled=!items.length;
+  by('downloadIssues').onclick=()=>csv('journal-hourly-'+s+'-'+origin,['scope','symbol','kind','start_utc','end_utc','start_eat','end_eat','computed_utc','probability','cutoff','high','bid_at_start','expansion_size','hour_reference','model_hash'],
+    items.map(r=>['Independent research only',r.symbol,r.kind,r.start,r.end,dateText(r.start,'EAT','day'),dateText(r.end,'EAT','day'),r.computed,r.score,r.cutoff,valid(r)?r.score>=r.cutoff:'',r.bid,r.move,r.benchmark,data.model]));
+ }
+ function initReport(){
+  const root=by('expiries');if(!root)return;
+  const recap=table(['Market','Board spot','Strike','Notional','Pips from spot','Forecast coverage'],board.levels.map(([s,k,a])=>{
+   const hot=s==='EURGBP'&&k==='0.8375',tracked=Object.hasOwn(cutoff,s);
+   return ['<strong>'+pair(s)+'</strong>',board.spot[s],'<b class="'+(hot?'strong':'')+'">'+k+'</b>',a.endsWith('bn')?'<b>'+a+'</b>':a,ds(pips(s,+k-(+board.spot[s])),0),
+    tracked?state('Model available','good'):hot?state('Source highlight','violet')+' '+small('No model'):'No model'];
+  }),'dBoard');
+  root.innerHTML='<section class="dHero"><div><small>MONDAY &nbsp; / &nbsp; 21 DECEMBER 2026</small><h2>New York option cut</h2><p>8 listed strikes · 3 pairs · 1 pair covered by the model</p></div>'+
+    '<div class="dCut"><b>18:00 EAT</b><span>10:00 New York · 15:00 UTC</span><span id="cutState"></span></div></section>'+
+    '<div class="dFlex dReportLine"><div>'+src(board.article,'InvestingLive · Justin Low')+' published 08:59:46 EAT · Journal report 15:54 EAT</div>'+
+    '<div class="dInline">'+(solo?(frozen?'':chip('Journal','index.html#expiries')):chip('Standalone HTML','expiry-2026-12-21.html'))+'<button id="printBoard">Print / PDF</button></div></div>'+
+    '<section class="box"><div class="dFlex"><div><small>EUR/USD &nbsp; / &nbsp; 21 DEC</small><h2>1.0775 · €580m</h2></div><div class="dInline"><span id="boardFeed"></span><button id="saveToday">Window CSV</button></div></div>'+
+    '<div id="boardMatch"></div><div class="dFootnote" id="boardFoot"></div></section>'+
+    '<section class="box"><div class="dFlex"><h2>All published levels</h2><div class="dInline">'+src(board.image,'Original board')+'<button id="saveBoard">Levels CSV</button></div></div>'+
+    '<p><strong>EUR/GBP 0.8375</strong> was the nearest expiry worth at least a billion in its printed currency. At €1.2bn, it stood 14 pips above the board’s 0.8361. InvestingLive highlighted possible hedging resistance there ahead of the holiday. Thin liquidity can also amplify a surprise.</p>'+
+    recap+'<p class="dMeta">Distances use InvestingLive’s spot snapshot. A positive sign means above that spot. Blank listings for GBP/USD (1.2774), USD/CHF (0.8672), USD/CAD (1.4405), AUD/USD (0.6472) and NZD/USD (0.5358) leave the amount unknown. Gold is outside this FX board.</p>'+
+    '<p><b>USD/JPY</b> had the largest printed amount at 162.50, 66 pips above spot. The nearer 162.00 was 16 pips away. The $2.3bn at 160.00–160.15 was at least 169 pips below spot. The amounts alone do not tell us how dealers will hedge.</p></section>'+
+    '<section class="box"><h2>What changed since Friday</h2><p>'+src(prior,'Friday’s board')+' had €1.1bn expiring at EUR/GBP 0.8375, then nine pips below spot. Its Monday preview showed €1.0bn there. Monday’s final amount was €200m higher. USD/JPY 162.50 was absent from that preview.</p>'+
+    '<p>In the six dated reports available over the previous 30 days, EUR/GBP 0.8375 appeared twice and USD/JPY 160.00 three times. The '+src('https://investinglive.com/orders/fx-option-expiries-for-14-december-10am-new-york-cut/','14 December article')+' still leaves the earlier preview of EUR/USD 1.1000 unconfirmed.</p>'+
+    '<details><summary>Independent amount check and sources</summary><p>'+src('https://tradersweek.com/forex/option-expiries','TradersWeek')+' showed at least €579.5m at EUR/USD 1.0775. At EUR/GBP it separated €440.9m at 0.8375 from €749.7m at 0.8374. At USD/JPY 162.50 it showed $495.9m. These differences remain unresolved. The table retains InvestingLive’s figures.</p>'+
+    '<p>Published 21 December 2026 at 05:59:46 UTC. The board uses Monday’s column only. '+src('https://chatgpt.com/space/page_b90a7dba368081919815cd8f29b183a5','FX Option Expiry Tracker')+' · '+src(board.article,'Source article')+' · '+src(board.image,'Source image')+'</p></details></section>'+
+    '<section class="box" id="olderCut"><div class="dFlex"><div><small>EXPIRED &nbsp; / &nbsp; HISTORICAL REPLAY</small><h2>10 December · EUR/USD</h2></div><button id="savePrior">Window CSV</button></div>'+
+    '<p>The earlier '+src(archive.article,'10 December article')+' was published at 09:23:46 EAT. Its '+src(archive.image,'11 EUR/USD strikes')+' expired at 18:00 EAT that day. US CPI at 16:30 EAT was inside each of the four high-activity windows.</p><div id="priorMatch"></div></section>'+
+    '<section class="box dMethod"><h2>How levels qualify</h2><p>First, the board must have been published by the hourly start. The listed pair must have its own forecast, and the cut must fall strictly between that start and the six-hour end. That gives five possible starts, 13:00 to 17:00 EAT. A start at noon ends exactly at the cut and is excluded.</p>'+
+    '<p>A window qualifies when its probability meets the full-precision cutoff frozen from 2024. EUR/USD uses '+pct(cutoff.EURUSD)+' when rounded for display. A second label compares the strike’s distance from the last completed MT5 bid at the start with 1.5 times estimated six-hour volatility. This describes distance only.</p>'+
+    '<p>The model estimates expansion in either direction over the whole window. It cannot say which strike will trade, when the move will occur or whether price will reverse. The post-cut portion of each window carries no active expiry. These overlapping hours are exploratory. No trade, notification or trial result follows from a match.</p>'+
+    '<div id="forecastProvenance" class="dMeta"></div></section>';
+  by('printBoard').onclick=()=>window.print();
+  by('saveBoard').onclick=()=>csv('fx-expiries-'+board.date,['date','source_published_utc','cut_utc','symbol','board_spot','strike','amount','distance_pips','source'],board.levels.map(([s,k,a])=>[board.date,board.published,board.cut,s,board.spot[s],k,a,Math.round(pips(s,+k-Number(board.spot[s]))),board.image]));
+ }
+ function slotStatus(o){
+  if(o.eligible)return o.high?'Qualified':'Below cutoff';
+  if(o.r?.kind==='missed')return 'Missed';
+  if(o.r)return 'Unverified';
+  if(!data)return 'Unavailable';
+  return clock()<o.start?'Pending':clock()<o.start+120000?'Awaiting issue':'No record';
+ }
+ function audit(b,slots){
+  const levels=b.levels.filter(l=>l[0]==='EURUSD');
+  const rows=slots.flatMap(o=>levels.map(([s,k,a])=>{
+   const r=o.eligible?o.r:null;
+   return [b.date,b.published,b.cut,s,k,a,new Date(o.start).toISOString(),new Date(o.end).toISOString(),
+     dateText(o.start,'EAT','day'),dateText(o.end,'EAT','day'),o.r?.kind,r?.computed,slotStatus(o),r?.score,cutoff[s],
+     r?.benchmark,r?.bid,r?pips(s,+k-r.bid).toFixed(1):'',r?pips(s,r.move).toFixed(1):'',r?Math.abs(+k-r.bid)<=r.move+1e-12:'',
+     r?o.high:'',r?.lastBar,data?.model,b.image];
+  }));
+  csv('expiry-window-review-'+b.date,['date','published_utc','cut_utc','symbol','strike','notional','start_utc','end_utc','start_eat','end_eat','source_type','computed_utc','status','probability','cutoff','hour_reference','start_bid','distance_pips','expansion_pips','within_one_expansion','matched','last_input_utc','model_sha256','source_image'],rows);
+ }
+ function drawSlots(b){
+  const earlier=b===archive,id=earlier?'priorMatch':'boardMatch',host=by(id);
+  if(!host)return;
+  const z=windows(b,(earlier?data?.reference:data?.rows)||[]);
+  const good=z.filter(x=>x.eligible),hits=good.filter(x=>x.high),pending=z.filter(x=>!x.r&&clock()<x.start+120000).length;
+  const best=good.slice().sort((a,c)=>c.r.score-a.r.score)[0];
+  const button=by(earlier?'savePrior':'saveToday');
+  button.disabled=!data;button.onclick=()=>audit(b,z);
+  if(!data){
+   host.innerHTML=blank(localPage?(fetchError?'The private forecast feed is unavailable. Matches cannot be assessed.':'Reading the local forecast feed…'):'Forecasts and matches are private to the research computer. The source board is available below.');
+   return;
+  }
+  const choice=z.find(x=>x.start===selected[id])||(earlier?best:hits.at(-1))||good.at(-1)||z[0];
+  const summary=good.length?(hits.length?hits.length+' of '+good.length+' windows qualified':'No qualifying level in '+good.length+' scored window'+(good.length===1?'':'s')):'No verified forecast available';
+  const count=hits.length?hits[0].matches.length:0;
+  const note=(best?'Highest forecast '+pct(best.r.score)+' at '+dateText(best.start)+' EAT · Cutoff '+pct(cutoff.EURUSD)+'. ':'')+
+    (pending?pending+' pending. ':'')+(z.length-good.length-pending>0?(z.length-good.length-pending)+' unavailable. ':'')+
+    (hits.length?count+' distinct '+(count===1?'strike':'strikes')+' at this cut.':'');
+  const steps=z.map(o=>{
+   const ok=o.eligible,kind=o.r?.kind==='live'?'Live issue':o.r?.kind==='replay'?'Replay':slotStatus(o);
+   return '<button data-t="'+o.start+'" aria-pressed="'+(choice===o)+'" class="dSlot'+(o.high?' hit':'')+'">'+
+    '<span>'+hours(o)+'</span><b>'+(ok?pct(o.r.score):'—')+'</b>'+
+    '<span class="dScale" aria-hidden="true"><i style="width:'+(ok?100*o.r.score:0)+'%"></i><b style="left:'+100*cutoff.EURUSD+'%"></b></span>'+
+    '<span>'+esc(kind)+(o.high?' · High':'')+'</span></button>';
+  }).join('');
+  const line='<div class="dVerdict'+(hits.length?' match':'')+'"><b>'+summary+'</b><div>'+note+'</div></div>'+
+   '<div class="dMeta">Select a six-hour window · EAT · Vertical marker shows the cutoff</div><div class="dSlots">'+steps+'</div>';
+  let result='';
+  if(!choice.eligible){
+   result=blank(slotStatus(choice)+' · '+hours(choice)+' EAT. No level can qualify without a verified forecast.');
+  }else{
+   const r=choice.r,move=pips(r.symbol,r.move);
+   const label='<b>'+hours(r)+' EAT</b> · '+hours(r,'UTC')+' UTC · '+(r.kind==='live'?'Issued '+dateText(r.computed,'EAT','second')+' EAT':earlier?'Historical MT5 replay':'Reconstructed '+dateText(r.computed,'EAT','second')+' EAT');
+   result='<div class="dDetail"><div class="dFlex"><div>'+label+'</div>'+state(slotStatus(choice),choice.high?'good':'')+'</div>'+
+     '<div class="dMeta">Starting bid '+px(r.symbol,r.bid)+' · Expansion size '+move.toFixed(1)+' pips · '+px(r.symbol,r.bid-r.move)+' to '+px(r.symbol,r.bid+r.move)+' · Hour reference '+pct(r.benchmark)+'</div>';
+   if(choice.high){
+    const near=choice.matches.filter(q=>q.within);
+    result+='<p><b>Within one expansion move</b> &nbsp; '+(near.length?near.map(q=>q.strike+' ('+q.amount+')').join(' · '):'None')+'</p>'+
+     table(['Matched EUR/USD strike','Notional','Pips from starting bid','Within one move'],choice.matches.map(q=>['<b>'+q.strike+'</b>',q.amount,ds(q.distance),q.within?state('Yes','good'):'No']));
+   }else if(!earlier){
+    const dist=pips('EURUSD',+board.levels[0][1]-r.bid);
+    result+='<p>1.0775 was <b>'+ds(dist)+' pips</b> from the starting bid. The forecast was '+(100*(r.cutoff-r.score)).toFixed(2)+' percentage points below the cutoff.</p>';
+   }else result+='<p>No matched strikes for this window.</p>';
+   result+='</div>';
+  }
+  host.innerHTML=line+result;
+  host.querySelectorAll('[data-t]').forEach(el=>el.onclick=()=>{
+   selected[id]=Number(el.dataset.t);drawSlots(b);
+   host.querySelector('[aria-pressed="true"]').focus({preventScroll:true});
+  });
+ }
+ function refreshPanel(force=false){
+  const a=by('boardFeed'),[label,tone]=quality();
+  if(!a)return;
+  const over=clock()>=stamp(board.cut);
+  by('cutState').textContent=(frozen?'Snapshot · ':'')+(over?'Expired':'Before cut');
+  a.innerHTML=state(label,tone);
+  by('boardFoot').textContent=(data?'As of '+dateText(data.time,'EAT','second')+' EAT. ':'')+'Only EUR/USD has both a published strike and a frozen model. The USD/JPY and EUR/GBP amounts have no activity forecast.';
+  by('forecastProvenance').textContent=data?'Model SHA-256 · '+data.model:'Private forecasts unavailable';
+  const signature=(b,rows)=>windows(b,rows||[]).map(v=>[v.start,slotStatus(v),v.r?.score,v.r?.computed].join('/')).join(',');
+  const key=[!!data,fetchError,signature(board,data?.rows),signature(archive,data?.reference)].join('|');
+  if(force||drawn!==key){
+   drawn=key;drawSlots(board);drawSlots(archive);
+  }
+ }
+ function accept(v){
+  const model='473d7fa940ad1ed90c79aad520502752d775406eba695863d3897ed695703087';
+  if(v?.schema!==1||v.scope!=='research-display'||v.model!==model||!Number.isFinite(stamp(v.time))||!Array.isArray(v.rows)||!Array.isArray(v.reference))return false;
+  const seen=new Set();
+  for(const r of [...v.rows,...v.reference]){
+   if(!symbols.includes(r.symbol)||!(r.kind==='missed'||valid(r))||!Number.isFinite(stamp(r.start))||stamp(r.start)>stamp(v.time))return false;
+   if(r.kind!=='missed'&&(!Number.isFinite(r.benchmark)||r.high!==(r.score>=r.cutoff)))return false;
+   if(r.kind==='live'&&(stamp(r.start)<stamp(v.firstLive)||stamp(r.computed)>stamp(v.time)))return false;
+   const k=r.symbol+'@'+stamp(r.start);
+   if(seen.has(k))return false;seen.add(k);
+  }
+  if(data&&stamp(data.time)>stamp(v.time))return false;
+  data=v;return true;
+ }
+ function render(force=false){
+  const key=[data?.rows.length,data?.rows[0]?.start,data?.rows[0]?.computed,!!data].join('|');
+  if(force||latestKey!==key){historyView();latestKey=key}
+  dashboard();refreshPanel(force);
+ }
+ function update(){
+  if(!localPage||waiting)return;
+  waiting=true;
+  const el=document.createElement('script');
+  el.src='./private/forecast_view.js?at='+Date.now();
+  window.FX_FORECAST_VIEW=null;
+  el.onload=el.onerror=()=>{
+   try{fetchError=!accept(window.FX_FORECAST_VIEW)}catch(_){fetchError=true}
+   window.FX_FORECAST_VIEW=null;
+   el.remove();waiting=false;render();
+  };
+  document.head.append(el);
+ }
+ initForecast();initReport();
+ if(frozen&&!accept(window.FX_PACKED))throw new Error('Invalid saved research snapshot');
+ render(true);
+ if(localPage){
+  update();
+  setInterval(()=>{if(!document.hidden)update()},15000);
+  by('refresh')?.addEventListener('click',update);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)update()});
+  window.addEventListener('pageshow',update);
+ }
+ if(!solo){
+  window.addEventListener('journaloverview',dashboard);
+  window.addEventListener('hashchange',()=>{update();render()});
+ }
+})();
+</script>
+</body>
+</html>

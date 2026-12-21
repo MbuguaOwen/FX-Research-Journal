@@ -1,0 +1,138 @@
+/* Shared journal and dated option reports */
+#rail {overflow-y:auto}
+body[data-report] main {margin:auto;max-width:1220px}
+.dStrip,.dHero {border-radius:12px;min-width:0}
+.dStrip {background:white;border:1px solid var(--border);padding:20px 22px 0;overflow:hidden}
+.dInline,.dFlex,.dBoardLink,.dReading,.dHero,.deskControls {display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.dFlex,.dBoardLink,.dHero {justify-content:space-between}
+.dInline {gap:8px}
+.dMeta,.dFootnote,.dSmallQuote,.under,.dWindowSub,.dNav,.readingNote,.dReportLine {font-size:13px;color:var(--soft);line-height:1.5}
+.dMeta {margin:5px 0 0}
+.dFootnote {margin-top:12px}
+.dReportLine {padding:0 2px;gap:8px}
+.dButton {font-weight:600;text-decoration:none;color:var(--teal);font-size:13px;padding:7px 10px;display:inline-block;border:1px solid #bbd5d2;border-radius:6px;background:white}
+.dButton:hover {background:var(--light)}
+.dTag {display:inline-flex;padding:4px 8px;font-size:12px;border-radius:5px;background:#eaf1f5;color:#405b6b;font-weight:600;line-height:1.4;align-items:center;white-space:nowrap}
+.dTag.good {background:#dcf5ea;color:#00624d}
+.dTag.warn {background:#fff0dc;color:#894718}
+.dTag.violet {background:#f0edfe;color:#625493}
+.dGrid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:16px 0 0}
+.dQuote {border:1px solid var(--border);background:#fcfdfd;padding:15px 16px;min-width:0;border-radius:8px}
+.dQuote strong {font-size:17px;line-height:1.3}
+.dReading {margin:13px 0 10px;align-items:center}
+.dReading>span:first-child {font-size:clamp(25px,2.1vw,33px);font-weight:600;letter-spacing:-1.2px;line-height:1.2}
+.dScale {height:6px;display:block;position:relative;background:#dbe6eb;border-radius:3px;margin:7px 0 9px}
+.dScale i {position:absolute;inset:0 auto 0 0;background:#557c90;border-radius:3px}
+.dScale b {position:absolute;top:-3px;width:2px;bottom:-3px;background:#142e3a}
+.dQuote:has(.dReading .good) .dScale i,.dSlot.hit .dScale i {background:#00836b}
+.readingNote,.dWindowSub,.under {font-size:12px}
+.under {display:block}
+.dWindow {font-weight:600;font-size:13px;margin:14px 0 2px}
+.dSmallQuote {border-top:1px solid var(--border);padding-top:9px;margin-top:10px}
+.dSmallList {margin:14px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.dSmallList dt {font-size:12px;color:var(--soft)}
+.dSmallList dd {font-size:14px;font-weight:600;margin:1px 0}
+.dBoardLink {background:#edf8f5;border-top:1px solid #d4e7e4;color:#285450;font-size:13px;padding:12px 22px;margin:16px -22px 0}
+.dBoardLink a {font-weight:600}
+.dScroller {overflow:auto;width:100%;margin:14px 0}
+.deskTable td {padding:10px;vertical-align:middle}
+.deskTable .dTag {margin:2px 0}
+.deskTable.dBoard td b {color:inherit}
+.deskTable.dBoard td b.strong {color:var(--teal)}
+.deskTable.dBoard tr:has(.violet) {background:#f6f6fe}
+.deskControls {margin:15px 0}
+.deskControls label {display:grid;gap:5px;font-size:12px;color:var(--soft);font-weight:600}
+.deskControls select {color:var(--ink);font-weight:400}
+.deskEmpty {font-size:14px;color:var(--soft);border:1px dashed #bfcfd7;border-radius:7px;margin-top:16px;padding:20px 16px;overflow-wrap:anywhere}
+.dNav button[disabled],#expiries button[disabled],#forecasts button[disabled] {opacity:.55;cursor:default}
+.dHero {padding:24px 29px;background:var(--dark);color:white}
+.dHero small {color:#9aead9}
+.dHero h2 {font-size:clamp(24px,2.4vw,31px);margin:5px 0;letter-spacing:-.7px}
+.dHero p {font-size:14px;color:#d2e4ed;margin:5px 0 0}
+.dCut {text-align:right;display:grid;font-size:13px;gap:2px;color:#d2e4ed}
+.dCut b {font-size:25px;font-weight:600;color:white;line-height:1.25}
+#cutState {color:#9aead9;font-weight:600}
+#expiries .box p,.dDetail,#forecasts .box p {font-size:14px;line-height:1.58}
+.dVerdict {display:flex;align-items:baseline;gap:6px 16px;flex-wrap:wrap;padding:12px 15px;margin:15px 0;font-size:14px;background:#edf3f6;color:#354f60;border-left:3px solid #7896a6;border-radius:4px}
+.dVerdict b {font-size:16px;color:var(--ink)}
+.dVerdict.match {background:#edf9f5;border-color:#007662;color:#275850}
+.dSlots {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin:11px 0}
+.dSlot {display:flex;flex-direction:column;align-items:stretch;text-align:left;gap:4px;border:1px solid #d0dde1;border-radius:8px;padding:12px 13px;background:#fcfdfd}
+.dSlot>span {font-size:12px;color:#455f6b}
+.dSlot>span:first-child {font-weight:600;font-size:13px}
+.dSlot>b {font-size:22px;font-weight:600;letter-spacing:-.5px;line-height:1.3}
+.dSlot .dScale {height:5px}
+.dSlot.hit>b,.dSlot.hit>span:last-child {color:var(--teal)}
+.dSlot[aria-pressed=true] {border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal);background:#f1faf8}
+.dDetail {border:1px solid var(--border);padding:13px 16px;border-radius:7px}
+.dDetail p {margin-top:6px}
+.dDetail .dScroller {margin-bottom:0}
+#forecastProvenance {overflow-wrap:anywhere;margin-top:13px;font-size:12px}
+#olderCut {border-top:3px solid #9289c4}
+#olderCut small {color:#60578d}
+#expiries details {margin-bottom:0}
+@media (max-height:725px) and (min-width:861px) {
+ #rail {gap:18px;padding-top:17px}
+ #rail nav a {padding-block:8px}
+ .sideinfo {padding:6px}
+}
+@media (max-width:1140px) {
+ .dQuote {padding:12px}
+ .dGrid,.dSlots {gap:8px}
+ .dQuote .dFlex,.dReading {gap:6px}
+ .dSlot {padding:10px}
+}
+@media screen and (max-width:970px) and (min-width:861px), screen and (max-width:740px) {
+ .dGrid {grid-template-columns:minmax(0,1fr)}
+ .dStrip {padding:15px 15px 0}
+ .dBoardLink {margin:12px -15px 0;padding:12px 15px}
+ .dReading {margin:7px 0}
+ .dWindow {margin-top:6px}
+ .dSmallQuote {margin-top:6px;padding-top:6px}
+ .dSlot {padding:9px 7px}
+ .dSlot>b {font-size:19px}
+}
+@media screen and (max-width:650px) {
+ .dHero {padding:17px 18px}
+ .dCut {text-align:left;grid-template-columns:auto auto;align-items:center;column-gap:12px}
+ .dCut b {font-size:18px}
+ #cutState {grid-column:1/-1}
+ .dSlots {grid-template-columns:minmax(0,1fr);gap:5px}
+ .dSlot {display:grid;grid-template-columns:1fr .75fr .9fr .95fr;align-items:center;gap:10px;padding:8px}
+ .dSlot>span,.dSlot>span:first-child {font-size:11px}
+ .dSlot>span:last-child {text-align:right}
+ .dSlot>b {font-size:16px}
+ .dSlot .dScale {margin:0}
+ .dDetail {padding:11px}
+ .dVerdict {font-size:13px;padding:10px 12px}
+ .dVerdict b {font-size:15px}
+ .deskControls {display:grid;grid-template-columns:1fr 1fr;gap:7px}
+ .deskControls label,.deskControls select {min-width:0;width:100%}
+ .dScroller {overflow:visible}
+ .deskTable,.deskTable tbody,.deskTable tr {display:block;white-space:normal;width:100%}
+ .deskTable thead {position:absolute;overflow:hidden;height:1px;width:1px;clip-path:inset(50%)}
+ .deskTable tr {margin-bottom:10px;border:1px solid var(--border);border-radius:7px;padding:5px 11px}
+ .deskTable td,.deskTable td:first-child {display:flex;gap:7px;align-items:center;justify-content:space-between;white-space:normal;text-align:right;font-size:13px;padding:6px 0}
+ .deskTable td:last-child {border:none}
+ .deskTable td:before {content:attr(data-label);font-size:12px;font-weight:500;text-align:left;color:var(--soft)}
+ .deskTable td div {min-width:0;overflow-wrap:anywhere}
+ .deskTable td br {display:none}
+ .deskTable td .dTag {margin-left:6px}
+}
+@media print {
+ body[data-report] main {padding:0}
+ .dHero {padding:12px 17px}
+ .dHero h2 {font-size:22px}
+ .dCut b {font-size:18px}
+ .dButton,.dBoardLink,.dInline button {display:none}
+ button.dSlot {display:flex}
+ .dSlots,.dDetail,.dHero,.dQuote,.dBoard,.dVerdict {break-inside:avoid}
+ .dScroller {overflow:visible}
+ #expiries .box {break-inside:auto;padding:12px 0;border:none}
+ #expiries .box p,#expiries .dDetail,.dVerdict,.dMeta,.dFootnote {font-size:11px}
+ .deskTable td,.deskTable th {font-size:10px;padding:5px}
+ .dSlot {padding:7px}
+ .dSlot>b {font-size:17px}
+ .dSlot>span,.dSlot>span:first-child {font-size:10px}
+ #olderCut {break-before:page}
+}

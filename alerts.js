@@ -28,9 +28,10 @@
   root.innerHTML='<section class="watchPanel"><div class="watchStatus"><div class="healthLabel">'+statusPill()+'<span id="watchMode">Checking local feed</span></div><h2 id="watchHeadline">Health notices</h2><div id="watchInfo"></div></div>'+
    '<div class="watchPolicy"><span>Model alerts</span><b id="marketStatus">Off</b><span id="marketReason">Trial on hold &middot; <a href="#protocol">Review rules</a></span></div>'+
    '<div class="watchActions"><button type="button" id="soundToggle" aria-pressed="false">Sound off</button><button type="button" id="previewNotice">Test banner</button></div></section>'+
+   '<div id="nowAlerts" class="todayView"></div>'+
    '<div class="alertBar"><label>Show <select id="rowsLimit" aria-label="Recent items per log"><option value="10">Last 10</option><option value="5">Last 5</option></select></label><span id="alertRefresh" class="muted"></span></div>'+
    '<div id="modelLog" hidden>'+box('Model alert log','<div id="modelRows"></div><div class="logFoot" id="modelFoot"></div>','Shows only notices issued by an authorized alert source. Forecasts describe range expansion in either direction.')+'</div>'+
-   box('Model signals by month','<div class="periodControls"><label>Window start in EAT<select id="signalPeriod">'+optionsPeriod.map(([value,label])=>'<option value="'+value+'">'+label+'</option>').join('')+'</select></label>'+
+   box('Historical signals by month','<div class="periodControls"><label>Window start in EAT<select id="signalPeriod">'+optionsPeriod.map(([value,label])=>'<option value="'+value+'">'+label+'</option>').join('')+'</select></label>'+
     '<label>Price feed<select id="replayFeed"><option>MT5</option><option>Dukascopy</option></select></label>'+
     '<label>Market<select id="crossMarket"><option value="all">All markets</option>'+['EURUSD','USDCAD','XAUUSD'].map(s=>'<option value="'+s+'">'+pair(s)+'</option>').join('')+'</select></label>'+
     '<button id="savePeriod" disabled>Save full period CSV</button></div>'+
@@ -93,7 +94,7 @@
    stale:['Stale update','Check the health feed','No current health check within three minutes.','Stale feed'],
    attention:['Check required','Recorder needs attention','Inspect the local monitor and investor access.','Check feed'],
    partial:['Incomplete log','Some records are unavailable','Check the local health logs for gaps.','Log incomplete'],
-   live:['Live health feed','Recorder healthy','Latest check '+(data?.checked?when(data.checked,false,true)+' EAT':'')+'.','Alerts live']
+   live:['Live health feed','Recorder healthy','Latest check '+(data?.checked?when(data.checked,false,true)+' EAT':'')+'.','Health live']
   }[mode];
   root.querySelector('.watchPanel').dataset.mode=mode;
   id('watchMode').textContent=copy[0];id('watchHeadline').textContent=copy[1];id('watchInfo').textContent=copy[2];

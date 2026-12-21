@@ -11,7 +11,7 @@ const badge=(v,cl='')=>'<span class="badge '+cl+'">'+esc(v)+'</span>';
 const options=(arr)=>arr.map(k=>'<option>'+esc(k)+'</option>').join('');
 const sel=(key,arr,label)=>'<select id="'+key+'" aria-label="'+label+'">'+options(arr)+'</select>';
 const market=['USD/CAD','EUR/USD','XAU/USD'],toSym=s=>s.replace('/','');
-const names={'overview':'Overview','alerts':'Alerts','results':'Calendar study','tests':'Exploration ledger','archive':'Research archive','ops':'Operations','protocol':'Protocol'};
+const names={'overview':'Overview','forecasts':'Live forecasts','expiries':'FX option expiries','alerts':'Alerts','results':'Calendar study','tests':'Exploration ledger','archive':'Research archive','ops':'Operations','protocol':'Protocol'};
 function route(){
  let key=location.hash.slice(1);if(!Object.hasOwn(names,key))key='overview';
  all('.page').forEach(p=>p.hidden=p.id!==key);
@@ -25,13 +25,14 @@ function overview(){
  const values=H.months.filter(r=>r.instrument===toSym(chosen)).sort((a,b)=>a.month_utc.localeCompare(b.month_utc)),max=Math.max(...values.map(m=>+m.alerts));
  const bars='<div class="timeline" role="img" aria-label="2025 qualifying forecast counts by month">'+values.map((m,i)=>'<div class="month" title="'+m.month_utc+' · '+m.alerts+' of '+m.eligible_hours+'"><div class="column">'+m.alerts+'<i style="height:'+Math.round(m.alerts/max*136)+'px"></i></div><span>'+('Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[i])+'</span></div>').join('')+'</div>';
  const q=H.paired.filter(r=>r.screen==='extended'&&r.metric==='AUC');
- id('overview').innerHTML=tiles([['Trial clock',x?esc(x.trial):'On hold','V2 and v3 unapproved'],['2025 paired hours',num(v.paired),chosen+' · extended exclusions'],['Model AUC',fmt(v.model),'Hour baseline '+fmt(v.benchmark)],['Exploration',num(H.family.length),'Historical comparisons']])+
+ id('overview').innerHTML='<div class="todayView" id="nowOverview"></div>'+tiles([['Trial clock',x?esc(x.trial):'On hold','V2 and v3 unapproved'],['2025 paired hours',num(v.paired),chosen+' · extended exclusions'],['Model AUC',fmt(v.model),'Hour baseline '+fmt(v.benchmark)],['Exploration',num(H.family.length),'Historical comparisons']])+
  '<div class="twin">'+box('Historical threshold crossings',bars,'2025 · complete windows only. Each qualifying hour counts once. No notifications were sent.',sel('ticker',market,'Select market'))+
  box('Journal status','<div class="stack">'+(x?'<div>Minute recorder '+badge(x.monitor?'Healthy at check':'Check feed',x.monitor?'green':'amber')+'</div><div>Sealed archive '+badge(x.pending.length?x.pending.length+' files pending':'No current gaps',x.pending.length?'amber':'green')+'</div>':'<div>Published view '+badge('Historical only')+'</div>')+'<a href="#alerts">Live alerts and recent crossings <span>&#8594;</span></a><a href="#ops">Monitoring and history <span>→</span></a><a href="#archive">Previous research <span>→</span></a><a href="#protocol">Proposed protocol <span>→</span></a></div>','EUR/USD and USD/CAD were chosen after reviewing 2025. Both still need prospective evidence.')+'</div>'+
  box('Outside major releases',table('Market|Paired hours|Model AUC|Hour AUC|AUC difference|95% interval|Holm p',q.map(r=>[pair(r.instrument),num(r.paired),'<b>'+fmt(r.model)+'</b>',fmt(r.benchmark),signed(r.difference),fmt(r.difference_lo)+' to '+fmt(r.difference_hi),esc(pval(r.holm_p))]))+
  '<p>All three paired intervals include zero. The historical AUC includes substantial time-of-week information.</p>','The extended screen excludes eleven categories of scheduled releases and policy announcements.','<a href="#results">Detailed estimates →</a>')+
  '<div class="callout">These 2025 results use the original hour-only benchmark. <a href="#protocol">Draft v3</a> compares both FX pairs with a 2024 rate trained on non-release hours. The sole decision would be at week 24.</div>';
  id('ticker').value=chosen;id('ticker').onchange=e=>{chosen=e.target.value;overview()};
+ window.dispatchEvent(new Event('journaloverview'));
 }
 const signed=(z,k=3)=>(+z>0?'+':'')+fmt(z,k);
 function resultPanel(){
@@ -116,5 +117,5 @@ function localRefresh(){
 }
 overview();resultPanel();comparisons();archive();ops();protocol();
 window.addEventListener('hashchange',route);route();
-if(location.hash==='#alerts')window.addEventListener('load',()=>requestAnimationFrame(()=>window.scrollTo(0,0)),{once:true});
+if(['#alerts','#forecasts','#expiries'].includes(location.hash))window.addEventListener('load',()=>requestAnimationFrame(()=>window.scrollTo(0,0)),{once:true});
 id('refresh').onclick=localRefresh;if(local){localRefresh();setInterval(localRefresh,60000);}
