@@ -95,6 +95,22 @@ def active():
         for r in use['rows']:
             need(utc(r['start']).strftime('%Y%m%dT%HZ.json')==p.name and r['kind'] in ['live','missed'],'Unexpected hour')
             source.append(r)
+    recovered={}
+    recovery_dir=F/'recovered'
+    if recovery_dir.exists():
+        need(recovery_dir.is_dir() and recovery_dir.resolve()==recovery_dir,'Invalid recovery directory')
+        for p in sorted(recovery_dir.glob('????????T??Z_*.json')):
+            r=json.loads(p.read_bytes())
+            need(r.get('scope')=='Display-only reconstruction. Never an on-time issue or trial observation.' and
+                 r.get('model')==MODEL and r.get('kind')=='reconstructed' and r.get('original_kind')=='missed',
+                 'Unexpected reconstructed issue')
+            key=(r['symbol'],stamp(r['start']))
+            need(r['symbol'] in ('EURUSD','USDCAD','XAUUSD') and key not in recovered and
+                 r.get('source') in ('MT5','Dukascopy') and r.get('high')==(r['score']>=r['cutoff']),
+                 'Invalid reconstructed issue')
+            recovered[key]=r
+    missing_keys={(r['symbol'],stamp(r['start'])) for r in source if r['kind']=='missed'}
+    need(set(recovered).issubset(missing_keys),'Reconstruction has no matching missed issue')
     expected={(r['symbol'],r['utc']) for r in read(R/'Shadow_trial/frozen/hours.csv') if r['schedule']=='scheduled' and utc(config['firstLiveHour'])<=utc(r['utc'])<=utc(v['time'])-dt.timedelta(seconds=120)}
     mapped=[(r['symbol'],stamp(r['start'])) for r in source]
     need(len(mapped)==len(set(mapped)) and {(s,stamp(t)) for s,t in expected}.issubset(set(mapped)),'Missing scheduled entries or duplicates')
@@ -106,6 +122,47 @@ def active():
             need(utc(r['lastBar'])==start-dt.timedelta(minutes=1) and r['cutoff']==LIMITS[sym] and r['high']==(r['score']>=r['cutoff']),'Unverified issue')
             need(r['kind']=='replay' or 0<=delay<120,'Late issue')
         out.append([sym,'MT5',{'live':'Live','missed':'Missed','replay':'Reconstructed'}[r['kind']],stamp(r['start']),r.get('score'),LIMITS[sym],r.get('benchmark'),'scheduled',r.get('reason','scored'),r['computed']])
+        recovered_row=recovered.get((sym,stamp(r['start']))) if r['kind']=='missed' else None
+        if recovered_row:
+            need(recovered_row['cutoff']==LIMITS[sym] and
+                 utc(recovered_row['lastBar'])==start-dt.timedelta(minutes=1) and
+                 recovered_row['high']==(recovered_row['score']>=recovered_row['cutoff']),
+                 'Reconstructed score failed validation')
+            why='Recovered after outage; original issue missed its deadline'
+            if r.get('reason'):
+                why+=' ('+r['reason']+')'
+            out.append([sym,recovered_row['source'],'Reconstructed',stamp(r['start']),recovered_row['score'],
+                        recovered_row['cutoff'],recovered_row['benchmark'],'scheduled',why,recovered_row['computed']])
+    retrospective=F/'retrospective'
+    if retrospective.exists():
+        need(retrospective.is_dir() and retrospective.resolve()==retrospective,'Invalid retrospective directory')
+        retrospective_keys=set()
+        for p in sorted(retrospective.glob('????????T??Z_*.json')):
+            r=json.loads(p.read_bytes())
+            need(r.get('scope')=='Historical feature reconstruction only. Not an issued alert, missed observation, or trial input.' and
+                 r.get('model')==MODEL and r.get('kind')=='retrospective' and
+                 r.get('original_kind')=='not_recorded','Unexpected retrospective forecast')
+            sym=r.get('symbol');start=utc(r['start'])
+            key=(sym,stamp(r['start']))
+            need(sym in LIMITS and key not in retrospective_keys and
+                 p.name==start.strftime('%Y%m%dT%HZ')+'_'+sym+'.json' and
+                 r.get('source') in ('MT5','Dukascopy') and
+                 r.get('cutoff')==LIMITS[sym] and type(r.get('score')) in (int,float) and
+                 0<=r['score']<=1 and r.get('high')==(r['score']>=r['cutoff']) and
+                 r.get('benchmark') is not None and 0<=r['benchmark']<=1 and
+                 utc(r['end'])-start==dt.timedelta(hours=6) and
+                 start.minute==0 and start.second==0 and start.microsecond==0 and
+                 utc(r['lastBar'])==start-dt.timedelta(minutes=1) and
+                 utc(r['computed'])>=start and
+                 all(isinstance(r.get(field),str) and len(r[field])==64 and
+                     all(c in '0123456789abcdef' for c in r[field].lower())
+                     for field in ('inputHash','sourceHash','calendarHash')) and
+                 isinstance(r.get('calendarSources'),list) and r['calendarSources'] and
+                 isinstance(r.get('events'),dict),
+                 'Invalid retrospective forecast')
+            retrospective_keys.add(key)
+            out.append([sym,r['source'],'90-day retrospective',stamp(r['start']),r['score'],
+                        r['cutoff'],r['benchmark'],'scheduled','Retrospective; not issued',r['computed']])
     return v,out
 def export_csv(records):
     stream=io.StringIO(newline='')
@@ -121,10 +178,11 @@ def build():
     history=archive()
     v,issues=active()
     combined=sorted(issues+history,key=lambda r:r[3],reverse=True)
-    need(len({(r[0],r[1],r[3]) for r in combined})==len(combined),'Duplicate record')
+    need(len({(r[0],r[1],r[2],r[3]) for r in combined})==len(combined),'Duplicate record')
     study=json.loads((OUT/'study/summary.json').read_bytes())
     need(study['selection']==sha(OUT/'study/selection.csv') and len(study['details'])==48,'Missing study')
-    report=dict(schema=1,scope='research-archive',model=MODEL,time=v['time'],keys=HEADER,rows=history,study=study)
+    archive_rows=history+[row for row in issues if row[2]=='90-day retrospective']
+    report=dict(schema=1,scope='research-archive',model=MODEL,time=v['time'],keys=HEADER,rows=archive_rows,study=study)
     atomic(OUT/'prediction_archive.js','window.FX_RECORDS='+packed(report)+';\n')
     atomic(OUT/'all_predictions.csv',export_csv(combined))
     atomic(OUT/'threshold_crossings.csv',export_csv([r for r in combined if r[2]!='Training' and crosses(r)]))

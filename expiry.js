@@ -24,12 +24,13 @@
  };
  const times={eur:0.59737045915335,cad:0.652816576808851,gold:0.5757000593169241};
  const cutoff={EURUSD:times.eur,USDCAD:times.cad,XAUUSD:times.gold};
- const valid=r=>!!r&&Object.hasOwn(cutoff,r.symbol)&&['live','replay'].includes(r.kind)
+ const valid=r=>!!r&&Object.hasOwn(cutoff,r.symbol)&&['live','replay','reconstructed'].includes(r.kind)
    &&r.cutoff===cutoff[r.symbol]&&Number.isFinite(r.score)&&r.score>=0&&r.score<=1
    &&Date.parse(r.end)-Date.parse(r.start)===21600000&&Date.parse(r.start)%3600000===0
    &&Date.parse(r.lastBar)===Date.parse(r.start)-60000&&Number.isFinite(r.move)&&r.move>0
    &&Number.isFinite(r.bid)&&r.bid>0
-   &&(r.kind!=='live'||(Date.parse(r.computed)>=Date.parse(r.start)&&Date.parse(r.computed)-Date.parse(r.start)<120000));
+   &&(r.kind!=='live'||(Date.parse(r.computed)>=Date.parse(r.start)&&Date.parse(r.computed)-Date.parse(r.start)<120000))
+   &&(r.kind!=='reconstructed'||(r.original_kind==='missed'&&['MT5','Dukascopy'].includes(r.source)));
  function canUse(b,r){
   if(!valid(r))return false;
   const start=Date.parse(r.start),cut=Date.parse(b.cut);

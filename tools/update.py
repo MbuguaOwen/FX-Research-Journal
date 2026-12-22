@@ -23,7 +23,7 @@ def preflight():
     digest(F/'forecast_feed.py','597e5bb24326a4ceecf88a83d07c23902a44800e979f603654ba82556c8310f5')
     need(sha(F/'forecast_feed.py')==sha(D/'tools/forecast_feed.py'),'Local worker differs from repository')
     digest(HOLD/'refresh.py','ef7ced27dff56fb156804cda8e39c06dbc5442545f84ba4efee805c74dc21906')
-    digest(HOLD/'alert_feed.py','3e89c771bcb48e122e1c722999431c0a74baf044fd293c998cc24d59aefdc44d')
+    digest(HOLD/'alert_feed.py','9d79da79e17d45ddad5090203cd129864192bbe61483895431d688c32fcaa5fa')
     need(sha(D/'tools/alert_feed.py')==sha(HOLD/'alert_feed.py'),'Check alert reader')
     sys.path.insert(0,str(F))
     import forecast_feed as worker
@@ -76,7 +76,7 @@ def main():
     ap.add_argument('--no-browser',action='store_true',help='Leave the browser closed.')
     args=ap.parse_args()
     print('FX Research Journal | Read-only refresh | Trial held',flush=True)
-    status='Offline archive only';ok=False
+    status='Offline archive only';ok=False;recovery=None
     problems=[]
     worker=preflight()
     if not args.offline:
@@ -88,6 +88,17 @@ def main():
                 # The writer uses exclusive hourly files. A second writer cannot revise an issue.
                 checked_process(F/'forecast_feed.py','--tick')
             except Exception as ex:problems.append('Forecast service '+type(ex).__name__)
+        if not worker.stopped():
+            try:
+                sys.path.insert(0,str(TRIAL))
+                import model
+                from feed import connect
+                from recover_forecasts import run as recover
+                recovery=recover(worker,connect,model)
+                print('Outage recovery |',recovery['recovered'],'reconstructed |',
+                      recovery['unavailable'],'still unavailable')
+            except Exception as ex:
+                problems.append('Forecast recovery '+type(ex).__name__)
     for path,params in [(HOLD/'refresh.py',()),(HOLD/'alert_feed.py',()),(D/'tools/alert_feed.py',('--history',)),(D/'tools/build.py',('--check',)),(D/'tools/build_expiry.py',('--check',))]:
         try:checked_process(path,*params)
         except Exception as ex:problems.append(path.name+' '+type(ex).__name__)
@@ -110,6 +121,7 @@ def main():
     package(v)
     live=[r for r in records if r[2]=='Live']
     missed=[r for r in records if r[2]=='Missed']
+    recovered=[r for r in records if r[2]=='Reconstructed']
     utc=dt.datetime.now(dt.timezone.utc)
     age=(utc-dt.datetime.fromisoformat(v['time'])).total_seconds()
     if not args.offline:
@@ -122,11 +134,12 @@ def main():
     if problems:print('Attention needed | '+' | '.join(problems))
     receipt={'checked_utc':utc.isoformat(timespec='seconds'),'status':status,'last_feed_utc':v['time'],
         'feed_state':v['state'],'archived_rows':len(records),'issued':len(live),'missed':len(missed),
+        'reconstructed':len(recovered),'recovery_unavailable':recovery['unavailable'] if recovery else None,
         'latest_issue_utc':live[0][9] if live else None,'study_selection':lock['files']['selection.csv'],
         'problems':problems,'scope':'research only','trial_started':False}
     atomic(OUT/'update_status.json',json.dumps(receipt,indent=2)+'\n')
     print('Status |',status,'| Last feed check',v['time'],'| No orders or model alerts.')
-    print('Missed slots stay missed. The command never starts the trial or publishes a file.')
+    print('On-time missed status is preserved; recovered scores are separate and excluded from the trial.')
     if not args.no_browser:os.startfile(str(D/'index.html'))
     return 1 if problems else 0
 

@@ -29,14 +29,23 @@
  const hours=(r,zone='EAT')=>dateText(r.start,zone)+'–'+dateText(r.end,zone)+(dateText(r.start,zone,'date')===dateText(r.end,zone,'date')?'':' (+1 day)');
  const small=t=>'<span class="under">'+esc(t)+'</span>';
  const state=(v,c='')=>'<span class="dTag '+c+'">'+esc(v)+'</span>';
- const styleKind=r=>r?.kind==='live'?state('Live issue','good'):r?.kind==='replay'?state('Replay','violet'):state('Missed','warn');
+ const styleKind=r=>r?.kind==='live'?state('Live issue','good'):r?.kind==='replay'?state('Replay','violet'):
+  r?.kind==='reconstructed'?state('Recovered · '+r.source,'violet'):state('Missed','warn');
  const windowStamps=r=>'<b>'+dateText(r.start,'EAT','date')+'</b>'+small(hours(r)+' EAT · '+hours(r,'UTC')+' UTC');
  const table=(headers,rows,style='')=>'<div class="dScroller" tabindex="0"><table class="deskTable '+style+'"><thead><tr>'+headers.map(c=>'<th scope="col">'+esc(c)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map((c,i)=>'<td data-label="'+esc(headers[i])+'"><div>'+c+'</div></td>').join('')+'</tr>').join('')+'</tbody></table></div>';
  const blank=t=>'<div class="deskEmpty">'+esc(t)+'</div>';
  const chip=(v,p)=>'<a class="dButton" href="'+p+'">'+v+' &#8594;</a>';
- let data=null,waiting=false,fetchError=false,page=0,latestKey='';
+ let data=null,recoveryRows=[],waiting=false,recoveryWaiting=false,fetchError=false,page=0,latestKey='';
  const clock=()=>frozen?stamp(data.time):Date.now();
  const active=r=>stamp(r.start)<=clock()&&clock()<stamp(r.end);
+ function displayRows(){
+  const recovered=new Map(recoveryRows.map(r=>[r.symbol+'@'+stamp(r.start),r]));
+  return (data?.rows||[]).map(r=>{
+   if(r.kind!=='missed')return r;
+   const recovery=recovered.get(r.symbol+'@'+stamp(r.start));
+   return recovery?{...r,...recovery,original_kind:'missed',missedReason:r.reason,kind:'reconstructed'}:r;
+  });
+ }
  function csv(name,headers,rows){
   const cell=v=>'"'+String(v??'').replaceAll('"','""')+'"';
   const a=document.createElement('a'),blob=new Blob([[headers,...rows].map(r=>r.map(cell).join(',')).join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'});
@@ -59,7 +68,7 @@
   return q;
  }
  function latest(s){
-  return data?.rows.find(r=>r.symbol===s);
+  return displayRows().find(r=>r.symbol===s);
  }
  function badgeScore(r){
   return r.score>=r.cutoff?state('High activity','good'):state('Below cutoff');
@@ -67,8 +76,8 @@
  function card(s,full){
   const r=latest(s),q=currentBid(s),ok=valid(r);
   const now=clock(),anchored=ok&&stamp(r.start)===Math.floor(now/3600000)*3600000;
-  const label=!r?'No record':r.kind==='missed'?'Missed':!active(r)?'Ended':!anchored?'Earlier window':r.kind==='replay'?'Reconstructed':'Live issue';
-  const tone=label==='Live issue'?'good':label==='Reconstructed'?'violet':label==='Missed'?'warn':'';
+  const label=!r?'No record':r.kind==='reconstructed'?'Reconstructed · '+r.source:r.kind==='missed'?'Missed':!active(r)?'Ended':!anchored?'Earlier window':r.kind==='replay'?'Reconstructed':'Live issue';
+  const tone=label==='Live issue'?'good':label.startsWith('Reconstructed')?'violet':label==='Missed'?'warn':'';
   const price=q?'Bid '+px(s,q.bid)+' · '+dateText(q.asOf)+' EAT':'No fresh bid';
   const recent=data?.rows.find(v=>v.symbol===s&&v.kind==='live'&&valid(v));
   const missing=r?.kind==='missed'?'<div class="dWindow">'+dateText(r.start,'EAT','day')+' EAT · No issue</div>'+(recent?'<div class="dSmallQuote">Last live forecast <b>'+pct(recent.score)+'</b>'+small(dateText(recent.start,'EAT','day')+' EAT · '+hours(recent)+' EAT')+'</div>':''):'';
@@ -78,15 +87,15 @@
     '<div class="dScale" role="img" aria-label="Forecast '+pct(r.score)+', high activity at '+pct(r.cutoff)+'"><i style="width:'+100*r.score+'%"></i><b style="left:'+100*r.cutoff+'%"></b></div>'+
     '<div class="dFlex readingNote"><span>Cutoff '+pct(r.cutoff)+'</span><span>Hour rate '+pct(r.benchmark)+'</span></div>'+
     '<div class="dWindow">'+dateText(r.start,'EAT','date')+' · '+hours(r)+' EAT</div>'+
-    (full?'<div class="dWindowSub">'+hours(r,'UTC')+' UTC · '+(r.kind==='live'?'Issued ':'Replayed ')+dateText(r.computed,'EAT','second')+' EAT</div>'+
+    (full?'<div class="dWindowSub">'+hours(r,'UTC')+' UTC · '+(r.kind==='live'?'Issued ':r.kind==='reconstructed'?'Reconstructed from '+esc(r.source)+' · ':'Replayed ')+dateText(r.computed,'EAT','second')+' EAT'+(r.kind==='reconstructed'?' · original issue missed':'')+'</div>'+
      '<dl class="dSmallList"><div><dt>Starting bid</dt><dd>'+px(s,r.bid)+'</dd></div><div><dt>Expansion size</dt><dd>'+(s==='XAUUSD'?'$'+r.move.toFixed(2):(10000*r.move).toFixed(1)+' pips')+'</dd></div>'+
      '<div><dt>Lower price</dt><dd>'+px(s,r.bid-r.move)+'</dd></div><div><dt>Upper price</dt><dd>'+px(s,r.bid+r.move)+'</dd></div></dl>':'')
     :(missing||blank('No valid hourly forecast available.'));
   return '<div class="dQuote">'+lead+detail+'<div class="dSmallQuote">'+price+'</div>'+(full&&nextKnown?'<div class="dWindowSub">Next scheduled start · '+dateText(next,'EAT','day')+' EAT</div>':'')+'</div>';
  }
  function summaryLink(){
-  const counts=(data?.rows||[]).reduce((m,x)=>{m[x.kind]=(m[x.kind]||0)+1;return m},{});
-  return '<div class="dBoardLink"><div><b>MT5 register</b> '+(data?' · '+(counts.live||0)+' issued · '+(counts.missed||0)+' missed · '+(counts.replay||0)+' reconstructed':' · Research PC only')+'</div><div class="dInline"><a href="#history" data-all-high>Crossings</a><a href="#history" data-all-predictions>All predictions &#8594;</a></div></div>';
+  const rows=displayRows(),counts=rows.reduce((m,x)=>{m[x.kind]=(m[x.kind]||0)+1;return m},{});
+  return '<div class="dBoardLink"><div><b>MT5 register</b> '+(data?' · '+(counts.live||0)+' issued · '+(counts.reconstructed||0)+' recovered · '+(counts.missed||0)+' missed · '+(counts.replay||0)+' replayed':' · Research PC only')+'</div><div class="dInline"><a href="#history" data-all-high>Crossings</a><a href="#history" data-all-predictions>All predictions &#8594;</a></div></div>';
  }
  function dashboard(){
   const [label,tone]=quality(),lastLabel=data?'Feed checked '+dateText(data.time,'EAT','second')+' EAT':'Private read-only display';
@@ -107,22 +116,22 @@
   if(!by('forecasts'))return;
   by('forecasts').innerHTML='<div id="liveTop"></div><section class="box"><div class="dFlex"><h2>Hourly forecast log</h2><button id="downloadIssues">Save filtered CSV</button></div>'+
     '<div class="deskControls"><label>Market<select id="deskMarket"><option value="all">All markets</option>'+symbols.map(s=>'<option value="'+s+'">'+pair(s)+'</option>').join('')+'</select></label>'+
-    '<label>Source<select id="deskOrigin"><option value="any">Live and replay</option><option value="live">Live issues only</option><option value="replay">Reconstructed only</option><option value="missed">Missed hours</option></select></label>'+
+    '<label>Source<select id="deskOrigin"><option value="any">All sources</option><option value="live">Live issues only</option><option value="reconstructed">Recovered/reconstructed</option><option value="replay">Earlier replay only</option><option value="missed">Unrecovered missed</option></select></label>'+
     '<label>Activity<select id="deskActivity"><option value="all">All probabilities</option><option value="high">At or above cutoff</option></select></label>'+
     '<label>Rows<select id="deskLimit"><option>10</option><option>5</option><option>24</option><option>50</option></select></label></div>'+
     '<div id="deskSummary" class="dMeta"></div><div id="deskHistory"></div><div class="dFlex dNav" id="deskNav"></div></section>'+
     '<section class="box"><h2>How the live display works</h2><p>At each eligible hour, the frozen 2024 model uses completed bid minutes and the original payrolls, CPI and FOMC calendar. A forecast estimates the chance of a move in either direction of at least 1.5 times the six-hour volatility estimate. The two prices mark that move size. Neither price is a target.</p>'+
-    '<p>New live issues must arrive within 120 seconds. Late or unavailable starts stay missed. Earlier 21 December hours were reconstructed from historical MT5 bars and never become live issues. The latest completed bid refreshes separately each minute. The marker on each bar is the instrument’s frozen cutoff.</p>'+
-    '<p>The display is independent of the held trial. There are no orders, outcome tests or model notifications. The log retains every scheduled issue since the display started. The <a href="#history">full history</a> also includes training and earlier replays. <a href="#alerts">Browse older replays and health notices</a>.</p></section>';
+    '<p>New live issues must arrive within 120 seconds. The original missed record is preserved. After recovery, the journal can reconstruct its score from MT5 history, using Dukascopy only when MT5 history is unavailable. Reconstructed rows name their source and never become live issues or trial observations. The latest completed bid refreshes separately each minute. The marker on each bar is the instrument’s frozen cutoff.</p>'+
+    '<p>The display is independent of the held trial. There are no orders, outcome tests or model notifications. The log retains every scheduled issue since the display started. The <a href="#history">full history</a> also includes the 90-day retrospective, training and earlier replays. Use its Past 90 days filter to browse by start date. <a href="#alerts">Browse older replays and health notices</a>.</p></section>';
   for(const k of ['deskMarket','deskOrigin','deskActivity','deskLimit'])by(k).onchange=()=>{page=0;historyView()};
  }
  function historyView(){
   if(!by('deskHistory'))return;
   const s=by('deskMarket').value,origin=by('deskOrigin').value,high=by('deskActivity').value==='high',size=+by('deskLimit').value;
-  const items=(data?.rows||[]).filter(r=>(s==='all'||r.symbol===s)&&(origin==='any'||r.kind===origin)&&(!high||(valid(r)&&r.score>=r.cutoff)));
+  const items=displayRows().filter(r=>(s==='all'||r.symbol===s)&&(origin==='any'||r.kind===origin)&&(!high||(valid(r)&&r.score>=r.cutoff)));
   page=Math.max(0,Math.min(page,Math.ceil(items.length/size)-1));
   const subset=items.slice(page*size,(page+1)*size);
-  by('deskSummary').textContent=items.length+' entries · '+items.filter(r=>r.kind==='live').length+' live · '+items.filter(r=>r.kind==='replay').length+' reconstructed · '+items.filter(r=>r.kind==='missed').length+' missed';
+  by('deskSummary').textContent=items.length+' entries · '+items.filter(r=>r.kind==='live').length+' on-time · '+items.filter(r=>r.kind==='reconstructed').length+' recovered · '+items.filter(r=>r.kind==='replay').length+' earlier replay · '+items.filter(r=>r.kind==='missed').length+' unrecovered missed';
   by('deskHistory').innerHTML=items.length?table(['Instrument','Window start → end','Recorded EAT','Probability','Cutoff','Gap','Hour rate','Status'],subset.map(r=>{
    const ok=valid(r);
    return [pair(r.symbol)+'<br>'+styleKind(r),windowStamps(r),dateText(r.computed,'EAT','second'),ok?'<b>'+pct(r.score)+'</b>':'—',pct(r.cutoff),ok?ds(100*(r.score-r.cutoff),2)+' pp':'—',pct(r.benchmark),ok?badgeScore(r):'No issue'];
@@ -130,8 +139,8 @@
   by('deskNav').innerHTML='<span>'+(items.length?page*size+1+'–'+(page*size+subset.length)+' of '+items.length:'')+'</span><div class="dInline"><button id="moreNew" '+(!page?'disabled':'')+'>Newer</button><button id="moreOld" '+((page+1)*size>=items.length?'disabled':'')+'>Older</button></div>';
   by('moreNew').onclick=()=>{page--;historyView()};by('moreOld').onclick=()=>{page++;historyView()};
   by('downloadIssues').disabled=!items.length;
-  by('downloadIssues').onclick=()=>csv('journal-hourly-'+s+'-'+origin,['scope','symbol','kind','start_utc','end_utc','start_eat','end_eat','computed_utc','probability','cutoff','high','bid_at_start','expansion_size','hour_reference','model_hash'],
-    items.map(r=>['Independent research only',r.symbol,r.kind,r.start,r.end,dateText(r.start,'EAT','day'),dateText(r.end,'EAT','day'),r.computed,r.score,r.cutoff,valid(r)?r.score>=r.cutoff:'',r.bid,r.move,r.benchmark,data.model]));
+  by('downloadIssues').onclick=()=>csv('journal-hourly-'+s+'-'+origin,['scope','symbol','kind','original_issue_status','source_feed','start_utc','end_utc','start_eat','end_eat','computed_utc','probability','cutoff','high','bid_at_start','expansion_size','hour_reference','model_hash'],
+    items.map(r=>['Independent research only',r.symbol,r.kind,r.kind==='reconstructed'?'missed':'',r.source||'MT5',r.start,r.end,dateText(r.start,'EAT','day'),dateText(r.end,'EAT','day'),r.computed,r.score,r.cutoff,valid(r)?r.score>=r.cutoff:'',r.bid,r.move,r.benchmark,data.model]));
  }
  function initReport(){
   const root=by('expiries');if(!root)return;
@@ -174,11 +183,41 @@
   if(data&&stamp(data.time)>stamp(v.time))return false;
   data=v;return true;
  }
+ function recoveries(v){
+  if(v?.schema!==1||v.scope!=='Display-only reconstruction. Never an on-time issue or trial observation.'||
+     v.model!=='473d7fa940ad1ed90c79aad520502752d775406eba695863d3897ed695703087'||
+     !Number.isFinite(stamp(v.exported))||!Array.isArray(v.rows))return false;
+  const missed=new Set((data?.rows||[]).filter(r=>r.kind==='missed').map(r=>r.symbol+'@'+stamp(r.start)));
+  const seen=new Set();
+  for(const r of v.rows){
+   if(!valid(r)||r.kind!=='reconstructed'||r.original_kind!=='missed'||
+      !['MT5','Dukascopy'].includes(r.source)||!missed.has(r.symbol+'@'+stamp(r.start))||
+      !Number.isFinite(r.benchmark)||r.high!==(r.score>=r.cutoff))return false;
+   const key=r.symbol+'@'+stamp(r.start);
+   if(seen.has(key))return false;
+   seen.add(key);
+  }
+  recoveryRows=v.rows;
+  return true;
+ }
+ function updateRecoveries(){
+  if(!localPage||recoveryWaiting)return;
+  recoveryWaiting=true;
+  const el=document.createElement('script');el.src='./private/recovered_forecasts.js?at='+Date.now();
+  window.FX_RECOVERED_FORECASTS=null;
+  el.onload=el.onerror=()=>{
+   const ok=recoveries(window.FX_RECOVERED_FORECASTS);
+   window.FX_RECOVERED_FORECASTS=null;el.remove();recoveryWaiting=false;
+   if(!ok)recoveryRows=[];
+   render(true);
+  };
+  document.head.append(el);
+ }
  function render(force=false){
-  const key=[data?.rows.length,data?.rows[0]?.start,data?.rows[0]?.computed,!!data].join('|');
+  const key=[data?.rows.length,data?.rows[0]?.start,data?.rows[0]?.computed,recoveryRows.length,recoveryRows[0]?.computed,!!data].join('|');
   if(force||latestKey!==key){historyView();latestKey=key}
   dashboard();refreshPanel(force);
-  if(!solo)window.dispatchEvent(new CustomEvent('fxissues',{detail:data}));
+  if(!solo)window.dispatchEvent(new CustomEvent('fxissues',{detail:data?{...data,rows:displayRows()}:data}));
  }
  function update(){
   if(!localPage||waiting)return;
@@ -189,7 +228,7 @@
   el.onload=el.onerror=()=>{
    try{fetchError=!accept(window.FX_FORECAST_VIEW)}catch(_){fetchError=true}
    window.FX_FORECAST_VIEW=null;
-   el.remove();waiting=false;render();
+   el.remove();waiting=false;render();updateRecoveries();
   };
   document.head.append(el);
  }

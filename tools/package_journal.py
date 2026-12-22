@@ -8,6 +8,7 @@ PUBLIC=('index.html alerts.html forecasts.html history.html study.html expiries.
         'alerts.js desk.js desk.css expiry.js journal.css journal.js records.js records.css '
         'daily.js data/expiry_boards.js PROTOCOL_daily_expiries.md daily_registration.json DAILY_GUIDE.md '
         'README.md START_HERE.md PROTOCOL_expiry_research.md expiry_registration.json').split()
+PUBLIC.append('Understanding the Model.md')
 PUBLIC+=['data/'+f for f in ('snapshot.js comparisons_holm.csv non_event_comparison.csv release_calendar.csv '
     'PROTOCOL_USDCAD_V2.md timing_2024.csv POWER_NOTE.md proposal_manifest.json planning_checks.json '
     'PROTOCOL_COPRIMARY_V3.md broad_timing_2024.csv broad_calendar_2024.csv power_2025.csv '
@@ -15,7 +16,21 @@ PUBLIC+=['data/'+f for f in ('snapshot.js comparisons_holm.csv non_event_compari
 def snapshot(v):
     def read(n):return (D/n).read_text('utf-8')
     style=read('journal.css')+'\n'+read('desk.css')+'\n'+read('records.css')
-    info={k:v[k] for k in ('time','model','rows')}
+    rows=[dict(r) for r in v['rows']]
+    recovery_file=OUT/'recovered_forecasts.js'
+    if recovery_file.is_file():
+        raw=recovery_file.read_text(encoding='utf8').strip()
+        prefix='window.FX_RECOVERED_FORECASTS='
+        need(raw.startswith(prefix) and raw.endswith(';'),'Invalid recovered forecast export')
+        recovered=json.loads(raw[len(prefix):-1])
+        need(recovered.get('schema')==1 and recovered.get('model')==v['model'] and
+             recovered.get('scope')=='Display-only reconstruction. Never an on-time issue or trial observation.',
+             'Recovered forecast scope mismatch')
+        by_key={(r['symbol'],r['start']):r for r in recovered['rows']}
+        need(len(by_key)==len(recovered['rows']),'Duplicate recovered forecast')
+        missed={(row['symbol'],row['start']) for row in rows if row['kind']=='missed'}
+        rows.extend(row for key,row in by_key.items() if key in missed)
+    info={'time':v['time'],'model':v['model'],'rows':rows}
     script=('window.FX_SAVED=true;\n'+read('private/prediction_archive.js')+
             'window.FX_GET_ISSUES=()=>('+packed(info)+');\n'+read('expiry.js')+'\n'+read('records.js')+
             '\n'+read('private/expiries/journal.js')+'\n'+read('daily.js'))

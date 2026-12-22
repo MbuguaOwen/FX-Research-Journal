@@ -29,6 +29,7 @@
    '<div class="watchPolicy"><span>Model alerts</span><b id="marketStatus">Off</b><span id="marketReason">Trial on hold &middot; <a href="#protocol">Review rules</a></span></div>'+
    '<div class="watchActions"><button type="button" id="soundToggle" aria-pressed="false">Sound off</button><button type="button" id="previewNotice">Test banner</button></div></section>'+
    '<div id="nowAlerts" class="todayView"></div>'+
+   box('Recovered model crossings','<p class="muted">Reconstructed after missed on-time issues from historical price data. These rows are silent, research-only and are not trial issues.</p><div id="recoveredModelRows"></div>')+
    '<div class="alertBar"><label>Show <select id="rowsLimit" aria-label="Recent items per log"><option value="10">Last 10</option><option value="5">Last 5</option></select></label><span id="alertRefresh" class="muted"></span></div>'+
    '<div id="modelLog" hidden>'+box('Model alert log','<div id="modelRows"></div><div class="logFoot" id="modelFoot"></div>','Shows only notices issued by an authorized alert source. Forecasts describe range expansion in either direction.')+'</div>'+
    box('Historical signals by month','<div class="periodControls"><label>Window start in EAT<select id="signalPeriod">'+optionsPeriod.map(([value,label])=>'<option value="'+value+'">'+label+'</option>').join('')+'</select></label>'+
@@ -125,12 +126,26 @@
   const allRows=(data?.events||[]).filter(x=>x.test===tests);
   const offset=logPage*limit();logRows=allRows.slice(offset,offset+limit());
   id('noticeRows').innerHTML=logRows.length?table('Message|Time · EAT|Time · UTC|Source|Delivery',logRows.map(r=>[
-    esc(r.title)+(r.symbol?sub(pair(r.symbol)):'')+(tests?sub('Test'):''),
-    when(r.time,false,true),when(r.time,true,true),esc(r.source),badge(r.status,r.status==='Confirmed'?'green':r.status==='Unconfirmed'?'amber':'')
+    esc(r.title)+(r.symbol?sub(pair(r.symbol)):'')+(r.reconstructed?sub('Reconstructed'):'')+(tests?sub('Test'):''),
+    (r.from_time?when(r.from_time,false,true)+' – ':'')+when(r.time,false,true),
+    (r.from_time?when(r.from_time,true,true)+' – ':'')+when(r.time,true,true),
+    esc(r.source),badge(r.status,r.status==='Confirmed'?'green':r.status==='Unconfirmed'?'amber':'')
   ]),'text'):'<p class="emptyLog">'+(!local?'Health messages are available only in the local journal.':data?'No matching records.':'No local health records loaded.')+'</p>';
   labelCells('noticeRows');
   pageFooter(id('noticeFoot'),offset,allRows.length,d=>{logPage+=d;logs()},()=>csvFile(tests?'health-tests':'health-notices',
-    ['category','notice','symbol','time_utc','time_eat','source','delivery'],logRows.map(r=>[tests?'test':'health',r.title,r.symbol,r.time,when(r.time,false,true)+' EAT',r.source,r.status])));
+    ['category','notice','symbol','from_utc','time_utc','time_eat','source','delivery','reconstructed'],
+    logRows.map(r=>[tests?'test':'health',r.title,r.symbol,r.from_time||'',r.time,when(r.time,false,true)+' EAT',r.source,r.status,!!r.reconstructed])));
+ }
+ function modelRecoveries(){
+  const rows=(data?.recoveries||[]).filter(r=>Object.hasOwn(cutoffs,r.symbol)&&r.reconstructed===true&&
+    Number.isFinite(Date.parse(r.start))&&Number.isFinite(Date.parse(r.recovered_at))&&
+    Number.isFinite(r.score)&&Number.isFinite(r.cutoff)&&r.score>=r.cutoff&&r.cutoff===cutoffs[r.symbol]);
+  id('recoveredModelRows').innerHTML=rows.length?table('Market|Missed window · EAT|Recovered|Score / cutoff|Source',rows.slice(0,limit()).map(r=>[
+    pair(r.symbol),windowTime(r.start)+(r.end?sub('Ends '+windowTime(r.end)):''),
+    when(r.recovered_at,false,true)+' EAT',rate(r.score)+' / '+rate(r.cutoff),
+    esc(r.source)
+  ]),'text'):'<p class="emptyLog">'+(!local?'Recovered model rows are available only in the local journal.':'No reconstructed high-score windows.')+'</p>';
+  labelCells('recoveredModelRows');
  }
  function releases(r){
   const t=Date.parse(r.start),end=Date.parse(r.end);
@@ -240,15 +255,16 @@
   loading=true;
   loadScript('alerts','FX_ALERTS',next=>{
    loading=false;
-   if(next?.schema!==1||next.mode!=='health-only'||!Array.isArray(next.events)){
+   if(next?.schema!==1||next.mode!=='health-only'||!Array.isArray(next.events)||!Array.isArray(next.recoveries)){
     unavailable=true;health();return;
    }
    unavailable=false;
    if(!data||next.exported!==data.exported){
     const changed=!data||next.events.length!==data.events.length||next.events.some((e,i)=>e.id!==data.events[i]?.id);
-    const fresh=next.events.filter(x=>!x.test&&!seen.has(x.id));
+    const fresh=next.events.filter(x=>!x.test&&!x.reconstructed&&!seen.has(x.id));
     next.events.forEach(e=>seen.add(e.id));data=next;
     if(changed){logPage=0;logs()}
+    modelRecoveries();
     if(!initial&&fresh.length){
      const newest=fresh[0];unread+=fresh.length;
      present(fresh.length===1?'Health notice':fresh.length+' new health notices',newest.title,when(newest.time,false,true)+' EAT · '+newest.status);
@@ -280,7 +296,7 @@
    crossings();
   });
  }
- frame();logs();crossings();health();
+ frame();logs();modelRecoveries();crossings();health();
  if(local){
   refresh();if(current())loadArchive();
   setInterval(()=>{health();refresh()},15000);

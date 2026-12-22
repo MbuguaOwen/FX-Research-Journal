@@ -27,17 +27,17 @@
  }
  function tiles(arr){return '<div class="summary">'+arr.map(([a,b,c])=>'<div class="tile"><span>'+a+'</span><strong>'+b+'</strong><em>'+c+'</em></div>').join('')+'</div>'}
  const norm=r=>({s:r[0],feed:r[1],group:r[2],t:Date.parse(r[3]),day:eat(Date.parse(r[3])).slice(0,10),p:r[4],cut:r[5],base:r[6],schedule:r[7],reason:r[8],issued:r[9],high:Number.isFinite(r[4])&&Number.isFinite(r[5])&&r[4]>=r[5]});
- const issue=r=>norm([r.symbol,'MT5',({live:'Live',replay:'Reconstructed',missed:'Missed'})[r.kind],r.start,r.score??null,r.cutoff??window.FX_BOARD.cutoff[r.symbol],r.benchmark??null,'scheduled',r.reason||'scored',r.computed]);
+ const issue=r=>({...norm([r.symbol,r.source||'MT5',({live:'Live',replay:'Reconstructed',reconstructed:'Reconstructed',missed:'Missed'})[r.kind],r.start,r.score??null,r.cutoff??window.FX_BOARD.cutoff[r.symbol],r.benchmark??null,'scheduled',r.reason||'scored',r.computed]),originalMissed:r.kind==='reconstructed'&&r.original_kind==='missed'});
  let stored=[],rolling=[],data=null,source=null,last='',page=0,all=[],loading=false;
  const message=s=>'<div class="deskEmpty">'+esc(s)+'</div>';
  const access='Historical probabilities and raw price reactions stay on the research computer. Open the local journal after running UPDATE.cmd.';
  el('history').innerHTML='<section class="box"><small>FORECAST REGISTER &nbsp; / &nbsp; EAT</small><h2>Every saved hourly forecast</h2>'+
-  '<p>A probability describes the chance of a large move in either direction over the next six hours. The cutoff is the original 2024 threshold for that market. The hour rate is the historical frequency for that UTC weekday and hour.</p>'+
+  '<p>A probability describes the chance of a large move in either direction over the next six hours. The cutoff is the original 2024 threshold for that market. The hour rate is the historical frequency for that UTC weekday and hour. The 90-day retrospective rows fill the pre-journal gap; they are not on-time issues, missed observations, or trial inputs.</p>'+
   '<div id="recordTiles"></div><div id="recentThreshold" hidden></div><div id="sourceInfo" class="dMeta"></div><details><summary>How to read the register</summary><p>Training estimates the original cutoffs. Replays reconstruct what the model would have said from data available at the start. A live issue has an actual timestamp. The live log only runs with read-only demo access. A missed slot is never a forecast.</p><p>Threshold crossings count both data feeds separately. Distinct market hours count the same market and start once across feeds. Adjacent six-hour periods can overlap. The separate strike study is exploratory and has no effect on the scores.</p></details></section>'+
   '<section class="box"><div class="dFlex"><h2>Search the register</h2><button id="saveHits">Save all filtered rows</button></div>'+
-  '<div class="hQuick"><button data-scope="all">Everything</button><button data-scope="high">Threshold crossings</button><button data-scope="live">Live issues</button><button data-scope="missed">Missed hours</button><button data-scope="today">Today</button><button data-scope="month">30 days</button></div>'+
+  '<div class="hQuick"><button data-scope="all">Everything</button><button data-scope="high">Threshold crossings</button><button data-scope="live">Live issues</button><button data-scope="missed">Missed hours</button><button data-scope="today">Today</button><button data-scope="month">30 days</button><button data-scope="90days">Past 90 days</button></div>'+
   '<div class="deskControls">'+marketSelect('regPair')+
-  '<label>Source<select id="regSource"><option value="">All sources</option>'+['Live','Reconstructed','Missed','2026 replay','2025 replay','Training','Other study'].map(x=>'<option>'+x+'</option>').join('')+'</select></label>'+
+  '<label>Source<select id="regSource"><option value="">All sources</option>'+['Live','Reconstructed','Missed','90-day retrospective','2026 replay','2025 replay','Training','Other study'].map(x=>'<option>'+x+'</option>').join('')+'</select></label>'+
   '<label>Feed<select id="regFeed"><option value="">Both feeds</option><option>MT5</option><option>Dukascopy</option></select></label>'+
   '<label>Activity<select id="regActivity"><option value="">All records</option><option value="high">At or above cutoff</option><option value="low">Below cutoff</option><option value="none">Unscored</option></select></label>'+
   '<label>From EAT<input id="regFrom" type="date"></label><label>Through EAT<input id="regTo" type="date"></label>'+
@@ -45,12 +45,12 @@
   '<div class="dMeta" id="matchCount"></div><div id="registerRows"></div><div id="navigate" class="dFlex dNav"></div></section>'+
   '<section class="box"><h2>Where the numbers come from</h2><div id="recordSources"></div>'+
   '<p><b>Live</b> means the model issued a score within two minutes of the start. The recorded time is the actual issue time. Missed hours stay empty. The earlier 21 December 2026 hours show when they were reconstructed. No historical crossing sent a message.</p>'+
-  '<p><b>Coverage</b> includes 2024 training, the 2025 test year, November and part of December 2026 on two price feeds, and the local journal from 21 December. There is no continuous January–October 2026 replay. The December 14–18 replay is counted once. A feed comparison is two measurements of the same time.</p>'+
+  '<p><b>Coverage</b> includes 2024 training, the 2025 test year, a score-only retrospective fill from 23 September through 1 November 2026, November and part of December 2026 on two price feeds, and the local journal from 21 December. Retrospective rows use the fixed model and historical event calendar, and are not contemporaneous alerts or trial observations. The December 14–18 replay is counted once. A feed comparison is two measurements of the same time.</p>'+
   '<p>AUD/USD and USD/JPY are the fixed-model scores from a separate study. They have no approved cutoff or live feed. Training scores are in-sample. The crossing shortcut excludes training. Overlapping windows do not represent independent trades.</p>'+
   '<p>Only the fixed model is listed. Other model variants remain in the research archive. <a href="#study">See what happened at nearby strikes</a>.</p></section>';
  const inputs=['regPair','regSource','regFeed','regActivity','regFrom','regTo','regN'];
  const excluded=x=>!Number.isFinite(x.p);
- const color=x=>x.group==='Live'?'good':x.group==='Missed'?'warn':x.group==='Training'?'violet':'';
+ const color=x=>x.group==='Live'?'good':x.group==='Missed'?'warn':x.group==='Training'||x.group==='Reconstructed'||x.group==='90-day retrospective'?'violet':'';
  let excludeTraining=false;
  function show(){
   const [s,g,f,activity,from,to,k]=inputs.map(z=>el(z).value);
@@ -81,8 +81,9 @@
   excludeTraining=which==='high';
   if(excludeTraining)el('regActivity').value='high';
   if(which==='live'||which==='missed')el('regSource').value=which==='live'?'Live':'Missed';
-  if(which==='today'||which==='month'){
-   el('regTo').value=eat(Date.now()).slice(0,10);el('regFrom').value=eat(Date.now()-(which==='today'?0:29)*DAY).slice(0,10);
+  if(which==='today'||which==='month'||which==='90days'){
+   const days=which==='today'?0:which==='month'?29:89;
+   el('regTo').value=eat(Date.now()).slice(0,10);el('regFrom').value=eat(Date.now()-days*DAY).slice(0,10);
   }
   document.querySelectorAll('[data-scope]').forEach(e=>e.setAttribute('aria-pressed',String(e.dataset.scope===which)));
   page=0;show();
@@ -95,9 +96,10 @@
  document.querySelectorAll('[data-scope]').forEach(e=>e.onclick=()=>select(e.dataset.scope));
  function overview(){
   all=[...rolling,...stored].sort((x,y)=>y.t-x.t||x.s.localeCompare(y.s)||x.feed.localeCompare(y.feed));
-  const live=rolling.filter(x=>x.group==='Live'),miss=rolling.filter(x=>x.group==='Missed');
+  const live=rolling.filter(x=>x.group==='Live'),recovered=rolling.filter(x=>x.group==='Reconstructed'),
+   miss=rolling.filter(x=>x.group==='Missed'||x.originalMissed);
   const base=all.filter(x=>!['Training','Other study'].includes(x.group));
-  el('recordTiles').innerHTML=tiles([['Saved scores',n(all.filter(x=>!excluded(x)).length),'All sources, including training'],['Non-training crossings',n(base.filter(x=>x.high).length),n(new Set(base.filter(x=>x.high).map(x=>x.s+'@'+x.t)).size)+' distinct market hours'],['Issued live',n(live.length),live.length?'Latest '+stamp(live[0].t)+' EAT':'No live issues'],['Missed slots',n(miss.length),miss.length?'Latest '+stamp(miss[0].t)+' EAT':'Since logging began']]);
+  el('recordTiles').innerHTML=tiles([['Saved scores',n(all.filter(x=>!excluded(x)).length),'All sources, including training'],['Non-training crossings',n(base.filter(x=>x.high).length),n(new Set(base.filter(x=>x.high).map(x=>x.s+'@'+x.t)).size)+' distinct market hours'],['Issued live',n(live.length),live.length?'Latest '+stamp(live[0].t)+' EAT':'No live issues'],['Recovered',n(recovered.length),'Missed issues scored later'],['90-day retrospective',n(all.filter(x=>x.group==='90-day retrospective').length),'Not issued · research only'],['Missed on time',n(miss.length),miss.length?'Latest '+stamp(miss[0].t)+' EAT':'Since logging began']]);
   const panel=el('recentThreshold');
   panel.hidden=!local||(!rolling.length&&!stored.length);
   const crossings=base.filter(x=>x.high);
@@ -119,7 +121,7 @@
   el('sourceInfo').textContent=!local?access:(source?'':'Historical archive unavailable. Run UPDATE.cmd. ')+state+(data?' · Last check '+stamp(Date.parse(data.time))+' EAT':'')+' · Private local records only';
  }
  function receive(v){
-  data=v;const key=JSON.stringify([v?.rows.length,v?.rows[0]?.computed,v?.rows[0]?.start]);
+  data=v;const key=JSON.stringify((v?.rows||[]).map(r=>[r.symbol,r.start,r.kind,r.source,r.score,r.computed]));
   if(key!==last){last=key;rolling=(v?.rows||[]).map(issue);overview()}else indicator();
  }
  window.addEventListener('fxissues',e=>receive(e.detail));
