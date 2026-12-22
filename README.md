@@ -8,6 +8,8 @@ Open [index.html](index.html) locally, or open **FX Research Journal.code-worksp
 
 The public snapshot contains historical aggregates and dated public expiry reports. It works from a clean clone and on a static site. The private Overview also shows the most recent hourly research forecasts. Calendar study includes both event masks, paired intervals and official references. The exploration ledger discloses 246 historical comparisons and their Holm values. These never decide the prospective trial. Research archive includes the retrospective scores. Both v2 and v3 are unapproved. The trial is on hold.
 
+[Understanding the model](Understanding%20the%20Model.md) explains its prediction target and features, distinguishes the weekday/hour benchmark from model training, and interprets the historical AUC comparison and its limitations.
+
 On the research PC, the separate **FX Research Local Journal** Windows task updates the ignored `private/local.js` every ten minutes while the user is signed in. The locally opened page rechecks that file every minute. A snapshot older than 20 minutes warrants a check. Private log links refer to files on that computer. Use the refresh task after moving files. The separate health task has no trial start logic.
 
 The page can show historic research and current health while the trial is held. It does not connect to a broker, calculate new trial scores, reveal holdout observations, access account credentials or enable the trial. The published view does not contact the research PC. Updated public snapshots require an explicit rebuild, review, commit and push. Nothing in this project publishes automatically.

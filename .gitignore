@@ -22,6 +22,7 @@
 !desk.css
 !expiry-2026-12-21.html
 !README.md
+!Understanding the Model.md
 !FX Research Journal.code-workspace
 !/.vscode/
 .vscode/*
@@ -64,6 +65,7 @@ data/*
 !data/POWER_NOTE.md
 !data/proposal_manifest.json
 !data/planning_checks.json
+!*.md
 **/.env*
 **/local.js
 **/private/
