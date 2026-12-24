@@ -19,19 +19,22 @@ $existing = Get-ScheduledTask -TaskName $name -ErrorAction SilentlyContinue
 if ($existing -and ($existing.Actions.Execute -ne $python -or $existing.Actions.Arguments -ne $arguments)) {
     throw 'The recovery task name is already used by a different action.'
 }
-if (-not $existing) {
-    $user = [Security.Principal.WindowsIdentity]::GetCurrent().Name
-    $now = Get-Date
-    $next = $now.AddMinutes(1)
-    $timer = New-ScheduledTaskTrigger -Once -At $next -RepetitionInterval (New-TimeSpan -Minutes 10)
-    $signIn = New-ScheduledTaskTrigger -AtLogOn -User $user
-    $action = New-ScheduledTaskAction -Execute $python -Argument $arguments -WorkingDirectory $project
-    $principal = New-ScheduledTaskPrincipal -UserId $user -LogonType Interactive -RunLevel Limited
-    $settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries `
-        -StartWhenAvailable -MultipleInstances IgnoreNew -ExecutionTimeLimit (New-TimeSpan -Minutes 10)
-    Register-ScheduledTask -TaskName $name -Action $action -Trigger @($timer,$signIn) `
-        -Settings $settings -Principal $principal `
-        -Description 'Read-only, display-only recovery of missed shadow forecasts. Never a trial issue.' | Out-Null
-}
+$user = [Security.Principal.WindowsIdentity]::GetCurrent().Name
+$now = Get-Date
+$next = $now.AddMinutes(1)
+$timer = New-ScheduledTaskTrigger -Once -At $next -RepetitionInterval (New-TimeSpan -Minutes 10)
+$signIn = New-ScheduledTaskTrigger -AtLogOn -User $user
+$subscription = '<QueryList><Query Id="0"><Select Path="Microsoft-Windows-NetworkProfile/Operational">' +
+    '*[System[Provider[@Name="Microsoft-Windows-NetworkProfile"] and EventID=10000]]</Select></Query></QueryList>'
+$network = New-CimInstance -ClassName MSFT_TaskEventTrigger -Namespace Root/Microsoft/Windows/TaskScheduler `
+    -Property @{Enabled=$true; Subscription=$subscription; Delay='PT5S'} -ClientOnly
+$network.PSTypeNames.Insert(0, 'Microsoft.Management.Infrastructure.CimInstance#MSFT_TaskTrigger')
+$action = New-ScheduledTaskAction -Execute $python -Argument $arguments -WorkingDirectory $project
+$principal = New-ScheduledTaskPrincipal -UserId $user -LogonType Interactive -RunLevel Limited
+$settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries `
+    -StartWhenAvailable -MultipleInstances IgnoreNew -ExecutionTimeLimit (New-TimeSpan -Minutes 10)
+Register-ScheduledTask -TaskName $name -Action $action -Trigger @($timer,$signIn,$network) `
+    -Settings $settings -Principal $principal -Force `
+    -Description 'Read-only, display-only recovery of missed shadow forecasts. Never a trial issue.' | Out-Null
 Start-ScheduledTask -TaskName $name
 Get-ScheduledTaskInfo -TaskName $name | Select-Object TaskName,LastRunTime,NextRunTime,LastTaskResult
